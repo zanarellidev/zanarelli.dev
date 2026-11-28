@@ -10,6 +10,8 @@
   <meta property="og:description" content="Ferramentas, leituras e referência rápida para engenharia de software.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'none'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <style>
     :root {
       --bg: #ffffff;
@@ -425,11 +427,19 @@ ps aux --sort=-%mem | head</pre>
       } catch (e) { setStatus('jwtStatus', e.message, 'err'); }
     }
 
+    function bytesToB64(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+
     function runCodec(m) {
       const v = $('codecIn').value;
       try {
         let r;
-        if (m === 'b64e') r = btoa(String.fromCharCode(...new TextEncoder().encode(v)));
+        if (m === 'b64e') r = bytesToB64(new TextEncoder().encode(v));
         if (m === 'b64d') r = new TextDecoder().decode(Uint8Array.from(atob(v.trim()), c => c.charCodeAt(0)));
         if (m === 'urle') r = encodeURIComponent(v);
         if (m === 'urld') r = decodeURIComponent(v);
@@ -454,9 +464,15 @@ ps aux --sort=-%mem | head</pre>
       if (!pat) { $('rxOut').value = ''; return setStatus('rxStatus', '', ''); }
       try {
         const rx = new RegExp(pat, flags.includes('g') ? flags : flags + 'g');
-        const out = [...txt.matchAll(rx)].map(m => `${m.index}\t${m[0]}`);
-        $('rxOut').value = out.join('\n');
-        setStatus('rxStatus', out.length + (out.length === 1 ? ' correspondência' : ' correspondências'), out.length ? 'ok' : '');
+        const out = [];
+        let total = 0;
+        for (const m of txt.matchAll(rx)) {
+          total++;
+          if (out.length < 500) out.push(`${m.index}\t${m[0]}`);
+          if (total >= 5000) break;
+        }
+        $('rxOut').value = out.join('\n') + (total > 500 ? `\n... (${total - 500} omitidas)` : '');
+        setStatus('rxStatus', total + (total === 1 ? ' correspondência' : ' correspondências'), total ? 'ok' : '');
       } catch (e) { setStatus('rxStatus', e.message, 'err'); }
     }
     ['rxPattern', 'rxFlags', 'rxText'].forEach(id => $(id).addEventListener('input', runRegex));
@@ -478,6 +494,12 @@ ps aux --sort=-%mem | head</pre>
 
     // Leituras
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => {
+      try {
+        const p = new URL(String(u || ''));
+        return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#';
+      } catch { return '#'; }
+    };
     const fmtDate = (ts) => {
       if (!ts) return '';
       const d = new Date(ts * 1000);
@@ -501,7 +523,7 @@ ps aux --sort=-%mem | head</pre>
         <li>
           <div class="meta"><strong>${esc(it.source)}</strong>${esc(fmtDate(it.published_ts))}</div>
           <div>
-            <h4><a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h4>
+            <h4><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h4>
             ${it.summary ? `<p>${esc(it.summary)}</p>` : ''}
           </div>
         </li>`).join('') : '<li class="empty">Nada encontrado.</li>';
