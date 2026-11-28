@@ -1,537 +1,530 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="zanarelli.dev | Portal para Devs: ferramentas client-side (JSON, JWT, Base64, Hash, Regex), radar de engenharia de software e cheat-sheets.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="zanarelli.dev | Portal para Devs">
-    <meta property="og:description" content="Dev Toolbox 100% privado no navegador, feed de engenharia de software e comandos rapidos.">
-    <meta property="og:url" content="https://zanarelli.dev/">
-    <link rel="canonical" href="https://zanarelli.dev/">
-    <title>zanarelli.dev | Portal para Devs</title>
-    <style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zanarelli.dev</title>
+  <meta name="description" content="Ferramentas, leituras e referência rápida para engenharia de software.">
+  <link rel="canonical" href="https://zanarelli.dev/">
+  <meta property="og:title" content="zanarelli.dev">
+  <meta property="og:description" content="Ferramentas, leituras e referência rápida para engenharia de software.">
+  <meta property="og:url" content="https://zanarelli.dev/">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f7f5;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --faint: #9a9a9a;
+      --line: #e8e8e4;
+      --accent: #1f4fd8;
+      --code-bg: #f4f4f1;
+      --ok: #1d7a46;
+      --err: #b42318;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
-        --surface: #111827;
-        --surface-2: #1a2436;
-        --line: #263348;
-        --ink: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #38bdf8;
-        --green: #34d399;
-        --red: #f87171;
-        --amber: #fbbf24;
-        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --bg: #111111;
+        --bg-soft: #181818;
+        --text: #ececec;
+        --muted: #a0a0a0;
+        --faint: #6f6f6f;
+        --line: #262626;
+        --accent: #7aa2ff;
+        --code-bg: #1a1a1a;
+        --ok: #4ade80;
+        --err: #f87171;
       }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-      a { color: var(--accent); text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      .wrap { width: min(1140px, calc(100% - 36px)); margin: auto; }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-      header.topbar {
-        background: #070c17;
-        border-bottom: 1px solid var(--line);
-        padding: 22px 0;
-      }
-      .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand h1 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-family: var(--mono); letter-spacing: -.03em; }
-      .pill-dev {
-        background: rgba(56, 189, 248, .14);
-        color: var(--accent);
-        border: 1px solid rgba(56, 189, 248, .35);
-        padding: 2px 10px;
-        border-radius: 999px;
-        font-size: .75rem;
-        font-weight: 700;
-        font-family: var(--mono);
-      }
-      .sub { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
-      .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-      .nav-links a {
-        color: var(--ink);
-        font-size: .86rem;
-        font-weight: 600;
-        padding: 6px 12px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--surface);
-      }
-      .nav-links a:hover { border-color: var(--accent); text-decoration: none; }
+    /* Header */
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .wordmark { font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .wordmark span { color: var(--faint); font-weight: 400; }
+    .nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+    .nav a:hover { color: var(--text); }
 
-      main { padding: 26px 0 54px; display: grid; gap: 34px; }
-      .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-      .sec-head h2 { margin: 0; font-size: 1.25rem; }
-      .sec-note { font-size: .84rem; color: var(--muted); }
+    /* Intro */
+    .intro { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+    .intro h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 650; max-width: 720px; }
+    .intro p { margin: 0; max-width: 600px; font-size: 18px; color: var(--muted); }
 
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 18px;
-      }
+    /* Sections */
+    section.block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .block-head h2 { margin: 0; font-size: 22px; letter-spacing: -0.015em; font-weight: 600; }
+    .block-head .aside { font-size: 13px; color: var(--faint); }
 
-      /* Toolbox */
-      .tool-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-      .tab-btn {
-        background: var(--surface-2);
-        color: var(--muted);
-        border: 1px solid var(--line);
-        padding: 8px 14px;
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: .88rem;
-        cursor: pointer;
-      }
-      .tab-btn.active {
-        background: var(--accent);
-        color: #06121f;
-        border-color: var(--accent);
-      }
-      .tool-pane { display: none; }
-      .tool-pane.active { display: block; }
-      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      textarea, input[type="text"], input[type="search"] {
-        width: 100%;
-        background: var(--bg);
-        color: var(--ink);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 10px 12px;
-        font-family: var(--mono);
-        font-size: .86rem;
-        outline: none;
-      }
-      textarea { min-height: 170px; resize: vertical; }
-      textarea:focus, input:focus { border-color: var(--accent); }
-      .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
-      .btn {
-        background: var(--surface-2);
-        color: var(--ink);
-        border: 1px solid var(--line);
-        padding: 7px 13px;
-        border-radius: 8px;
-        font-size: .85rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .btn:hover { border-color: var(--accent); }
-      .btn-accent { background: var(--accent); color: #06121f; border-color: var(--accent); }
-      .status-ok { color: var(--green); font-size: .84rem; font-family: var(--mono); }
-      .status-err { color: var(--red); font-size: .84rem; font-family: var(--mono); }
+    /* Tools */
+    .tools { display: grid; grid-template-columns: 200px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 420px; }
+    .tool-list { border-right: 1px solid var(--line); background: var(--bg-soft); padding: 8px 0; }
+    .tool-list button {
+      display: block; width: 100%; text-align: left; background: none; border: 0;
+      padding: 10px 18px; font: 14px var(--sans); color: var(--muted); cursor: pointer;
+      border-left: 2px solid transparent;
+    }
+    .tool-list button:hover { color: var(--text); }
+    .tool-list button.active { color: var(--text); border-left-color: var(--accent); background: var(--bg); font-weight: 500; }
+    .tool-panel { padding: 24px; display: none; }
+    .tool-panel.active { display: block; }
+    .tool-panel h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+    .tool-panel .desc { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label.lbl { display: block; font-size: 12px; color: var(--faint); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+    textarea, input[type="text"], input[type="search"] {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+      font: 13px/1.55 var(--mono); outline: none;
+    }
+    textarea { min-height: 200px; resize: vertical; }
+    textarea:focus, input:focus { border-color: var(--accent); }
+    textarea[readonly], input[readonly] { background: var(--code-bg); }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      font: 500 13px var(--sans); padding: 7px 14px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    }
+    .btn:hover { border-color: var(--faint); }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn.primary:hover { opacity: .88; }
+    .status { font: 12px var(--mono); color: var(--muted); }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .row { display: flex; gap: 8px; }
+    .row > input { flex: 1; }
+    .stack { display: grid; gap: 10px; }
 
-      /* Dev Feed */
-      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
-      .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-      .pill {
-        background: var(--surface);
-        color: var(--muted);
-        border: 1px solid var(--line);
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: .84rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .pill.active { background: var(--accent); color: #06121f; border-color: var(--accent); }
-      .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-      .feed-card {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 10px;
-      }
-      .feed-card:hover { border-color: rgba(56, 189, 248, .45); }
-      .feed-meta { display: flex; justify-content: space-between; font-size: .78rem; font-family: var(--mono); color: var(--accent); }
-      .feed-card h3 { margin: 0; font-size: .98rem; line-height: 1.38; }
-      .feed-card h3 a { color: var(--ink); }
-      .feed-card p { margin: 0; font-size: .87rem; color: var(--muted); }
-      .feed-foot { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+    /* Reading list */
+    .tabs { display: flex; gap: 22px; font-size: 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; flex-wrap: wrap; }
+    .tabs button {
+      background: none; border: 0; padding: 0 0 12px; margin-bottom: -1px; cursor: pointer;
+      font: 14px var(--sans); color: var(--muted); border-bottom: 2px solid transparent;
+    }
+    .tabs button:hover { color: var(--text); }
+    .tabs button.active { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
+    .reading-tools { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 4px; flex-wrap: wrap; }
+    .reading-tools input { max-width: 260px; font-family: var(--sans); font-size: 14px; }
+    .reads { list-style: none; margin: 0; padding: 0; }
+    .reads li { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .reads li:last-child { border-bottom: 0; }
+    .reads .meta { font-size: 13px; color: var(--faint); line-height: 1.5; }
+    .reads .meta strong { display: block; color: var(--muted); font-weight: 500; }
+    .reads h4 { margin: 0 0 4px; font-size: 16px; font-weight: 550; line-height: 1.4; }
+    .reads h4 a:hover { color: var(--accent); }
+    .reads p { margin: 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .empty { padding: 32px 0; color: var(--faint); font-size: 14px; }
+    .more { margin-top: 20px; }
 
-      /* Cheat sheets */
-      .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-      pre {
-        margin: 8px 0 0;
-        padding: 12px;
-        background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        font-family: var(--mono);
-        font-size: .8rem;
-        overflow-x: auto;
-        color: #cbd5e1;
-      }
+    /* Reference */
+    .ref { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 40px; }
+    .ref h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+    pre {
+      margin: 0; padding: 14px 16px; background: var(--code-bg); border: 1px solid var(--line);
+      border-radius: 6px; font: 12.5px/1.65 var(--mono); overflow-x: auto; color: var(--text);
+    }
+    pre .c { color: var(--faint); }
 
-      footer {
-        padding: 22px 0 40px;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: .85rem;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 10px;
-      }
+    /* Footer */
+    .site-footer { padding: 32px 0 48px; font-size: 13px; color: var(--faint); }
+    .site-footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .site-footer a:hover { color: var(--text); }
+    .site-footer nav { display: flex; gap: 20px; }
 
-      @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
-    </style>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="wrap">
-        <div class="top-row">
-          <div class="brand">
-            <h1>zanarelli.dev</h1>
-            <span class="pill-dev">DEV PORTAL</span>
-          </div>
-          <nav class="nav-links" aria-label="Portais">
-            <a href="https://zanarelli.tech">Portal Tech (zanarelli.tech)</a>
-            <a href="https://zanarellidev.github.io">Autor</a>
-          </nav>
-        </div>
-        <p class="sub">Ferramentas rapidas 100% client-side (nada sai do navegador), radar diario de engenharia de software e cheat-sheets praticos.</p>
+    @media (max-width: 760px) {
+      .nav { gap: 18px; }
+      .nav .hide-sm { display: none; }
+      .tools { grid-template-columns: 1fr; }
+      .tool-list { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 0; }
+      .tool-list button { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; }
+      .tool-list button.active { border-bottom-color: var(--accent); }
+      .cols, .ref { grid-template-columns: 1fr; }
+      .reads li { grid-template-columns: 1fr; gap: 6px; }
+      .intro { padding: 48px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/">zanarelli<span>.dev</span></a>
+      <nav class="nav">
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#leituras">Leituras</a>
+        <a href="#referencia" class="hide-sm">Referência</a>
+        <a href="https://github.com/zanarellidev">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div class="container">
+        <h1>Ferramentas e leituras para quem escreve software.</h1>
+        <p>Utilitários que rodam no seu navegador, uma seleção diária do que está sendo publicado em engenharia e uma referência curta de comandos do dia a dia.</p>
       </div>
-    </header>
+    </div>
 
-    <main class="wrap">
-      <!-- 1. DEV TOOLBOX -->
-      <section>
-        <div class="sec-head">
-          <h2>Dev Toolbox</h2>
-          <span class="sec-note">Execucao 100% local no navegador · zero telemetria</span>
+    <section class="block" id="ferramentas">
+      <div class="container">
+        <div class="block-head">
+          <h2>Ferramentas</h2>
+          <span class="aside">Processamento local. Nenhum dado é enviado.</span>
         </div>
-        <div class="card">
-          <div class="tool-tabs" id="toolTabs">
-            <button class="tab-btn active" data-tab="json">JSON Format</button>
-            <button class="tab-btn" data-tab="jwt">JWT Decoder</button>
-            <button class="tab-btn" data-tab="codec">Base64 &amp; URL</button>
-            <button class="tab-btn" data-tab="hash">UUID &amp; SHA-256</button>
-            <button class="tab-btn" data-tab="regex">Regex Tester</button>
+
+        <div class="tools">
+          <div class="tool-list" id="toolList">
+            <button class="active" data-tool="json">JSON</button>
+            <button data-tool="jwt">JWT</button>
+            <button data-tool="codec">Base64 / URL</button>
+            <button data-tool="hash">Hash e UUID</button>
+            <button data-tool="regex">Regex</button>
+            <button data-tool="time">Timestamp</button>
           </div>
 
-          <!-- JSON -->
-          <div class="tool-pane active" id="pane-json">
-            <div class="split">
-              <div>
-                <textarea id="jsonIn" placeholder='{"service":"edge-api","status":"ok","items":[1,2,3]}'></textarea>
-              </div>
-              <div>
-                <textarea id="jsonOut" readonly placeholder="Resultado formatado ou minificado..."></textarea>
-              </div>
+          <div class="tool-panel active" id="tool-json">
+            <h3>JSON</h3>
+            <p class="desc">Valide, formate ou minifique.</p>
+            <div class="cols">
+              <div><label class="lbl">Entrada</label><textarea id="jsonIn" spellcheck="false" placeholder='{"name":"api","replicas":3}'></textarea></div>
+              <div><label class="lbl">Saída</label><textarea id="jsonOut" readonly spellcheck="false"></textarea></div>
             </div>
-            <div class="btn-row">
-              <button class="btn btn-accent" onclick="fmtJson(2)">Formatar (2 espacos)</button>
+            <div class="actions">
+              <button class="btn primary" onclick="fmtJson(2)">Formatar</button>
               <button class="btn" onclick="fmtJson(0)">Minificar</button>
-              <button class="btn" onclick="copyEl('jsonOut')">Copiar</button>
-              <span id="jsonStatus"></span>
+              <button class="btn" onclick="copyEl('jsonOut', this)">Copiar</button>
+              <span class="status" id="jsonStatus"></span>
             </div>
           </div>
 
-          <!-- JWT -->
-          <div class="tool-pane" id="pane-jwt">
-            <textarea id="jwtIn" style="min-height:90px;" placeholder="Cole aqui seu JWT (eyJhbGciOi...)"></textarea>
-            <div class="btn-row">
-              <button class="btn btn-accent" onclick="decodeJwt()">Decodificar JWT</button>
-              <span id="jwtStatus"></span>
+          <div class="tool-panel" id="tool-jwt">
+            <h3>JWT</h3>
+            <p class="desc">Decodifica header e payload. A assinatura não é verificada.</p>
+            <label class="lbl">Token</label>
+            <textarea id="jwtIn" spellcheck="false" style="min-height:90px" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
+            <div class="actions">
+              <button class="btn primary" onclick="decodeJwt()">Decodificar</button>
+              <span class="status" id="jwtStatus"></span>
             </div>
-            <div class="split">
+            <div class="cols" style="margin-top:16px">
+              <div><label class="lbl">Header</label><textarea id="jwtHeader" readonly style="min-height:140px"></textarea></div>
+              <div><label class="lbl">Payload</label><textarea id="jwtPayload" readonly style="min-height:140px"></textarea></div>
+            </div>
+          </div>
+
+          <div class="tool-panel" id="tool-codec">
+            <h3>Base64 / URL</h3>
+            <p class="desc">Codificação e decodificação com suporte a UTF-8.</p>
+            <div class="cols">
+              <div><label class="lbl">Entrada</label><textarea id="codecIn" spellcheck="false"></textarea></div>
+              <div><label class="lbl">Saída</label><textarea id="codecOut" readonly spellcheck="false"></textarea></div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" onclick="runCodec('b64e')">Base64 encode</button>
+              <button class="btn" onclick="runCodec('b64d')">Base64 decode</button>
+              <button class="btn" onclick="runCodec('urle')">URL encode</button>
+              <button class="btn" onclick="runCodec('urld')">URL decode</button>
+              <button class="btn" onclick="copyEl('codecOut', this)">Copiar</button>
+              <span class="status" id="codecStatus"></span>
+            </div>
+          </div>
+
+          <div class="tool-panel" id="tool-hash">
+            <h3>Hash e UUID</h3>
+            <p class="desc">SHA-256 e SHA-512 calculados enquanto você digita. UUID v4 via Web Crypto.</p>
+            <label class="lbl">Texto</label>
+            <textarea id="hashIn" spellcheck="false" style="min-height:110px"></textarea>
+            <div class="stack" style="margin-top:12px">
+              <div><label class="lbl">SHA-256</label><input type="text" id="sha256Out" readonly></div>
+              <div><label class="lbl">SHA-512</label><input type="text" id="sha512Out" readonly></div>
               <div>
-                <div class="sec-note" style="margin-bottom:6px;">Header</div>
-                <textarea id="jwtHeader" readonly></textarea>
+                <label class="lbl">UUID v4</label>
+                <div class="row">
+                  <input type="text" id="uuidOut" readonly>
+                  <button class="btn" onclick="genUuid()">Gerar</button>
+                  <button class="btn" onclick="copyEl('uuidOut', this)">Copiar</button>
+                </div>
               </div>
-              <div>
-                <div class="sec-note" style="margin-bottom:6px;">Payload</div>
-                <textarea id="jwtPayload" readonly></textarea>
-              </div>
             </div>
           </div>
 
-          <!-- Base64 / URL -->
-          <div class="tool-pane" id="pane-codec">
-            <div class="split">
-              <textarea id="codecIn" placeholder="Texto ou valor codificado..."></textarea>
-              <textarea id="codecOut" readonly placeholder="Saida..."></textarea>
+          <div class="tool-panel" id="tool-regex">
+            <h3>Regex</h3>
+            <p class="desc">Expressões regulares JavaScript, resultado em tempo real.</p>
+            <div class="row">
+              <input type="text" id="rxPattern" placeholder="padrão, ex: CVE-\d{4}-\d+" spellcheck="false">
+              <input type="text" id="rxFlags" value="g" style="max-width:80px;flex:none" spellcheck="false">
             </div>
-            <div class="btn-row">
-              <button class="btn btn-accent" onclick="runCodec('b64e')">Base64 Encode</button>
-              <button class="btn" onclick="runCodec('b64d')">Base64 Decode</button>
-              <button class="btn" onclick="runCodec('urle')">URL Encode</button>
-              <button class="btn" onclick="runCodec('urld')">URL Decode</button>
-              <button class="btn" onclick="copyEl('codecOut')">Copiar</button>
-              <span id="codecStatus"></span>
+            <div class="cols" style="margin-top:12px">
+              <div><label class="lbl">Texto</label><textarea id="rxText" spellcheck="false"></textarea></div>
+              <div><label class="lbl">Correspondências</label><textarea id="rxOut" readonly></textarea></div>
             </div>
+            <div class="actions"><span class="status" id="rxStatus"></span></div>
           </div>
 
-          <!-- UUID & SHA-256 -->
-          <div class="tool-pane" id="pane-hash">
-            <div class="btn-row" style="margin-top:0;">
-              <button class="btn btn-accent" onclick="genUuid()">Gerar UUID v4</button>
-              <input type="text" id="uuidOut" readonly style="max-width:360px;" placeholder="Clique para gerar UUID v4">
-              <button class="btn" onclick="copyEl('uuidOut')">Copiar UUID</button>
+          <div class="tool-panel" id="tool-time">
+            <h3>Timestamp</h3>
+            <p class="desc">Converte Unix epoch (segundos ou milissegundos) e datas ISO 8601.</p>
+            <div class="row">
+              <input type="text" id="tsIn" placeholder="1795902000 ou 2026-11-28T19:00:00Z" spellcheck="false">
+              <button class="btn" onclick="tsNow()">Agora</button>
             </div>
-            <textarea id="hashIn" style="min-height:100px;margin-top:10px;" placeholder="Texto para gerar hash SHA-256 e SHA-512 em tempo real..."></textarea>
-            <div style="margin-top:10px;display:grid;gap:8px;">
-              <input type="text" id="sha256Out" readonly placeholder="SHA-256">
-              <input type="text" id="sha512Out" readonly placeholder="SHA-512">
+            <div class="stack" style="margin-top:12px">
+              <div><label class="lbl">Unix (s)</label><input type="text" id="tsUnix" readonly></div>
+              <div><label class="lbl">ISO 8601 (UTC)</label><input type="text" id="tsIso" readonly></div>
+              <div><label class="lbl">Horário local</label><input type="text" id="tsLocal" readonly></div>
             </div>
-          </div>
-
-          <!-- Regex -->
-          <div class="tool-pane" id="pane-regex">
-            <div class="btn-row" style="margin-top:0;">
-              <input type="text" id="rxPattern" placeholder="Padrao regex, ex: CVE-\d{4}-\d+" style="flex:2;">
-              <input type="text" id="rxFlags" value="gi" placeholder="flags" style="max-width:90px;">
-            </div>
-            <div class="split">
-              <textarea id="rxText" placeholder="Texto de teste..."></textarea>
-              <textarea id="rxOut" readonly placeholder="Matches encontrados..."></textarea>
-            </div>
-            <div class="btn-row"><span id="rxStatus"></span></div>
+            <div class="actions"><span class="status" id="tsStatus"></span></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 2. ENGINEERING RADAR -->
-      <section>
-        <div class="sec-head">
-          <h2>Radar de Engenharia &amp; Releases</h2>
-          <span class="sec-note" id="devFeedMeta">Carregando feed...</span>
+    <section class="block" id="leituras">
+      <div class="container">
+        <div class="block-head">
+          <h2>Leituras</h2>
+          <span class="aside" id="readsMeta"></span>
         </div>
-        <div class="filters">
-          <div class="filter-pills" id="devFilters">
-            <button class="pill active" data-cat="all">Todos</button>
-            <button class="pill" data-cat="software">Software</button>
-            <button class="pill" data-cat="cloud">Cloud &amp; Infra</button>
-            <button class="pill" data-cat="systems">Systems &amp; Linux</button>
-            <button class="pill" data-cat="architecture">Arquitetura</button>
+        <div class="reading-tools">
+          <div class="tabs" id="readTabs">
+            <button class="active" data-cat="all">Tudo</button>
+            <button data-cat="software">Software</button>
+            <button data-cat="cloud">Cloud e infra</button>
+            <button data-cat="systems">Sistemas</button>
+            <button data-cat="architecture">Arquitetura</button>
           </div>
-          <input id="devSearch" type="search" placeholder="Filtrar engenharia..." style="max-width:280px;">
+          <input type="search" id="readSearch" placeholder="Buscar">
         </div>
-        <div class="feed-grid" id="devFeedGrid"></div>
-      </section>
+        <ul class="reads" id="readList"></ul>
+        <div class="more"><button class="btn" id="moreBtn" style="display:none">Mostrar mais</button></div>
+      </div>
+    </section>
 
-      <!-- 3. CHEAT SHEETS -->
-      <section>
-        <div class="sec-head">
-          <h2>Cheat-Sheets Rapidos</h2>
-          <span class="sec-note">Comandos de verificacao e operacao</span>
+    <section class="block" id="referencia">
+      <div class="container">
+        <div class="block-head">
+          <h2>Referência</h2>
+          <span class="aside">Comandos que eu uso com frequência.</span>
         </div>
-        <div class="cheat-grid">
-          <article class="card">
-            <strong>SSL / TLS &amp; DNS Check</strong>
-            <pre>dig +short A exemplo.dev
-openssl s_client -connect exemplo.dev:443 -servername exemplo.dev &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates</pre>
-          </article>
-          <article class="card">
-            <strong>Kubernetes Debug</strong>
-            <pre>kubectl get pods -A -o wide
-kubectl logs -n ns deploy/app --tail=100 -f
-kubectl port-forward -n ns svc/app 8000:8000</pre>
-          </article>
-          <article class="card">
-            <strong>Git Seguro</strong>
-            <pre>git status -sb
-git log -n 10 --oneline --graph
-git pull --rebase --autostash origin main</pre>
-          </article>
+        <div class="ref">
+          <div>
+            <h3>Certificado TLS</h3>
+<pre><span class="c"># emissor, validade e SANs</span>
+echo | openssl s_client -connect host:443 -servername host 2>/dev/null \
+  | openssl x509 -noout -issuer -dates -ext subjectAltName</pre>
+          </div>
+          <div>
+            <h3>DNS</h3>
+<pre><span class="c"># consultar um resolvedor específico</span>
+dig +short A dominio.dev @1.1.1.1
+dig +short CNAME www.dominio.dev
+dig +trace dominio.dev</pre>
+          </div>
+          <div>
+            <h3>Kubernetes</h3>
+<pre>kubectl get pods -A -o wide
+kubectl logs -n ns deploy/app --tail=200 -f
+kubectl rollout restart -n ns deploy/app
+kubectl port-forward -n ns svc/app 8080:80</pre>
+          </div>
+          <div>
+            <h3>Git</h3>
+<pre>git log --oneline --graph -n 20
+git pull --rebase --autostash
+git commit --fixup=&lt;sha&gt; &amp;&amp; git rebase -i --autosquash main
+git restore --staged arquivo</pre>
+          </div>
+          <div>
+            <h3>HTTP</h3>
+<pre><span class="c"># tempos de conexão</span>
+curl -so /dev/null -w "dns %{time_namelookup}  tls %{time_appconnect}  total %{time_total}\n" https://host</pre>
+          </div>
+          <div>
+            <h3>Processos e portas</h3>
+<pre>lsof -iTCP -sTCP:LISTEN -nP
+ss -tlnp
+ps aux --sort=-%mem | head</pre>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <footer class="wrap">
-      <span>zanarelli.dev · Ferramentas client-side + radar de engenharia</span>
-      <span><a href="/.well-known/security.txt">security.txt</a> · <a href="https://github.com/zanarellidev/zanarelli.dev">Repositorio</a></span>
-    </footer>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Raphael Zanarelli</span>
+      <nav>
+        <a href="https://zanarelli.tech">zanarelli.tech</a>
+        <a href="https://github.com/zanarellidev">GitHub</a>
+        <a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
+        <a href="https://github.com/zanarellidev/zanarelli.dev">Código</a>
+      </nav>
+    </div>
+  </footer>
 
-    <script>
-      // Tabs
-      document.getElementById('toolTabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-tab]');
-        if (!btn) return;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tool-pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('pane-' + btn.getAttribute('data-tab')).classList.add('active');
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const setStatus = (id, msg, kind) => { const el = $(id); el.textContent = msg; el.className = 'status' + (kind ? ' ' + kind : ''); };
+
+    $('toolList').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-tool]');
+      if (!b) return;
+      document.querySelectorAll('#toolList button').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'tool-' + b.dataset.tool));
+    });
+
+    function copyEl(id, btn) {
+      const v = $(id).value;
+      if (!v) return;
+      navigator.clipboard.writeText(v).then(() => {
+        const t = btn.textContent; btn.textContent = 'Copiado'; setTimeout(() => btn.textContent = t, 1200);
       });
+    }
 
-      function copyEl(id) {
-        const el = document.getElementById(id);
-        if (!el || !el.value) return;
-        navigator.clipboard.writeText(el.value);
-      }
+    function fmtJson(sp) {
+      try {
+        const o = JSON.parse($('jsonIn').value);
+        $('jsonOut').value = sp ? JSON.stringify(o, null, sp) : JSON.stringify(o);
+        setStatus('jsonStatus', 'válido', 'ok');
+      } catch (e) { setStatus('jsonStatus', e.message, 'err'); }
+    }
 
-      // JSON
-      function fmtJson(spaces) {
-        const st = document.getElementById('jsonStatus');
-        try {
-          const obj = JSON.parse(document.getElementById('jsonIn').value);
-          document.getElementById('jsonOut').value = spaces ? JSON.stringify(obj, null, spaces) : JSON.stringify(obj);
-          st.className = 'status-ok';
-          st.textContent = 'JSON valido';
-        } catch (err) {
-          st.className = 'status-err';
-          st.textContent = err.message;
-        }
-      }
+    function b64urlDecode(s) {
+      s = s.replace(/-/g, '+').replace(/_/g, '/');
+      s += '='.repeat((4 - s.length % 4) % 4);
+      return new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+    }
+    function decodeJwt() {
+      const parts = $('jwtIn').value.trim().split('.');
+      if (parts.length < 2) return setStatus('jwtStatus', 'formato inválido', 'err');
+      try {
+        const h = JSON.parse(b64urlDecode(parts[0]));
+        const p = JSON.parse(b64urlDecode(parts[1]));
+        $('jwtHeader').value = JSON.stringify(h, null, 2);
+        $('jwtPayload').value = JSON.stringify(p, null, 2);
+        if (p.exp) {
+          const d = new Date(p.exp * 1000);
+          const exp = Date.now() > d.getTime();
+          setStatus('jwtStatus', (exp ? 'expirado em ' : 'expira em ') + d.toLocaleString('pt-BR'), exp ? 'err' : 'ok');
+        } else setStatus('jwtStatus', 'sem claim exp', '');
+      } catch (e) { setStatus('jwtStatus', e.message, 'err'); }
+    }
 
-      // JWT
-      function b64urlDecode(str) {
-        const pad = str.length % 4 ? '='.repeat(4 - (str.length % 4)) : '';
-        const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
-        const bin = atob(b64);
-        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-        return new TextDecoder().decode(bytes);
-      }
-      function decodeJwt() {
-        const st = document.getElementById('jwtStatus');
-        const tok = document.getElementById('jwtIn').value.trim();
-        const parts = tok.split('.');
-        if (parts.length < 2) {
-          st.className = 'status-err'; st.textContent = 'Formato JWT invalido (esperado header.payload.sig)'; return;
-        }
-        try {
-          const h = JSON.parse(b64urlDecode(parts[0]));
-          const p = JSON.parse(b64urlDecode(parts[1]));
-          document.getElementById('jwtHeader').value = JSON.stringify(h, null, 2);
-          document.getElementById('jwtPayload').value = JSON.stringify(p, null, 2);
-          if (p.exp) {
-            const expDate = new Date(p.exp * 1000);
-            const expired = Date.now() > p.exp * 1000;
-            st.className = expired ? 'status-err' : 'status-ok';
-            st.textContent = (expired ? 'EXPIRADO em ' : 'Valido ate ') + expDate.toLocaleString();
-          } else {
-            st.className = 'status-ok'; st.textContent = 'Decodificado (sem claim exp)';
-          }
-        } catch (err) {
-          st.className = 'status-err'; st.textContent = 'Erro ao decodificar: ' + err.message;
-        }
-      }
+    function runCodec(m) {
+      const v = $('codecIn').value;
+      try {
+        let r;
+        if (m === 'b64e') r = btoa(String.fromCharCode(...new TextEncoder().encode(v)));
+        if (m === 'b64d') r = new TextDecoder().decode(Uint8Array.from(atob(v.trim()), c => c.charCodeAt(0)));
+        if (m === 'urle') r = encodeURIComponent(v);
+        if (m === 'urld') r = decodeURIComponent(v);
+        $('codecOut').value = r;
+        setStatus('codecStatus', '', '');
+      } catch (e) { setStatus('codecStatus', e.message, 'err'); }
+    }
 
-      // Base64 & URL
-      function runCodec(mode) {
-        const inp = document.getElementById('codecIn').value;
-        const out = document.getElementById('codecOut');
-        const st = document.getElementById('codecStatus');
-        try {
-          if (mode === 'b64e') {
-            const bytes = new TextEncoder().encode(inp);
-            out.value = btoa(String.fromCharCode(...bytes));
-          } else if (mode === 'b64d') {
-            const bin = atob(inp.trim());
-            out.value = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
-          } else if (mode === 'urle') {
-            out.value = encodeURIComponent(inp);
-          } else if (mode === 'urld') {
-            out.value = decodeURIComponent(inp);
-          }
-          st.className = 'status-ok'; st.textContent = 'OK';
-        } catch (err) {
-          st.className = 'status-err'; st.textContent = err.message;
-        }
-      }
+    const hex = (buf) => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    $('hashIn').addEventListener('input', async () => {
+      const v = $('hashIn').value;
+      if (!v) { $('sha256Out').value = ''; $('sha512Out').value = ''; return; }
+      const d = new TextEncoder().encode(v);
+      $('sha256Out').value = hex(await crypto.subtle.digest('SHA-256', d));
+      $('sha512Out').value = hex(await crypto.subtle.digest('SHA-512', d));
+    });
+    function genUuid() { $('uuidOut').value = crypto.randomUUID(); }
+    genUuid();
 
-      // UUID & SHA
-      function genUuid() {
-        document.getElementById('uuidOut').value = crypto.randomUUID();
-      }
-      async function updateHashes() {
-        const txt = document.getElementById('hashIn').value;
-        if (!txt) { document.getElementById('sha256Out').value = ''; document.getElementById('sha512Out').value = ''; return; }
-        const data = new TextEncoder().encode(txt);
-        const h256 = await crypto.subtle.digest('SHA-256', data);
-        const h512 = await crypto.subtle.digest('SHA-512', data);
-        const hex = buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        document.getElementById('sha256Out').value = 'SHA-256: ' + hex(h256);
-        document.getElementById('sha512Out').value = 'SHA-512: ' + hex(h512);
-      }
-      document.getElementById('hashIn').addEventListener('input', updateHashes);
+    function runRegex() {
+      const pat = $('rxPattern').value, flags = $('rxFlags').value, txt = $('rxText').value;
+      if (!pat) { $('rxOut').value = ''; return setStatus('rxStatus', '', ''); }
+      try {
+        const rx = new RegExp(pat, flags.includes('g') ? flags : flags + 'g');
+        const out = [...txt.matchAll(rx)].map(m => `${m.index}\t${m[0]}`);
+        $('rxOut').value = out.join('\n');
+        setStatus('rxStatus', out.length + (out.length === 1 ? ' correspondência' : ' correspondências'), out.length ? 'ok' : '');
+      } catch (e) { setStatus('rxStatus', e.message, 'err'); }
+    }
+    ['rxPattern', 'rxFlags', 'rxText'].forEach(id => $(id).addEventListener('input', runRegex));
 
-      // Regex
-      function runRegex() {
-        const pat = document.getElementById('rxPattern').value;
-        const flags = document.getElementById('rxFlags').value;
-        const txt = document.getElementById('rxText').value;
-        const out = document.getElementById('rxOut');
-        const st = document.getElementById('rxStatus');
-        if (!pat) { out.value = ''; st.textContent = ''; return; }
-        try {
-          const rx = new RegExp(pat, flags);
-          const matches = [];
-          if (flags.includes('g')) {
-            for (const m of txt.matchAll(rx)) matches.push(`[${m.index}] ${m[0]}`);
-          } else {
-            const m = txt.match(rx);
-            if (m) matches.push(`[${m.index}] ${m[0]}`);
-          }
-          out.value = matches.join('\n') || '(sem matches)';
-          st.className = 'status-ok'; st.textContent = `${matches.length} match(es)`;
-        } catch (err) {
-          st.className = 'status-err'; st.textContent = err.message;
-        }
-      }
-      ['rxPattern', 'rxFlags', 'rxText'].forEach(id => document.getElementById(id).addEventListener('input', runRegex));
+    function tsConvert() {
+      const v = $('tsIn').value.trim();
+      if (!v) { ['tsUnix', 'tsIso', 'tsLocal'].forEach(i => $(i).value = ''); return setStatus('tsStatus', '', ''); }
+      let d;
+      if (/^-?\d+$/.test(v)) d = new Date(v.length > 11 ? Number(v) : Number(v) * 1000);
+      else d = new Date(v);
+      if (isNaN(d.getTime())) return setStatus('tsStatus', 'valor não reconhecido', 'err');
+      $('tsUnix').value = Math.floor(d.getTime() / 1000);
+      $('tsIso').value = d.toISOString();
+      $('tsLocal').value = d.toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'long' });
+      setStatus('tsStatus', '', '');
+    }
+    function tsNow() { $('tsIn').value = Math.floor(Date.now() / 1000); tsConvert(); }
+    $('tsIn').addEventListener('input', tsConvert);
 
-      // Dev Feed
-      let DEV_DATA = { items: [] };
-      let devCat = 'all';
-      function esc(s) {
-        return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-      }
-      function renderDevFeed() {
-        const q = (document.getElementById('devSearch').value || '').trim().toLowerCase();
-        const grid = document.getElementById('devFeedGrid');
-        const list = (DEV_DATA.items || []).filter(it => {
-          const cat = (it.category || '').toLowerCase();
-          if (devCat === 'cloud' && !['cloud', 'infra'].includes(cat)) return false;
-          if (devCat !== 'all' && devCat !== 'cloud' && cat !== devCat) return false;
-          if (!q) return true;
-          return (it.title || '').toLowerCase().includes(q) || (it.source || '').toLowerCase().includes(q) || (it.summary || '').toLowerCase().includes(q);
-        });
-        grid.innerHTML = list.length ? list.map(it => `
-          <article class="feed-card">
-            <div>
-              <div class="feed-meta"><span>${esc(it.source)}</span><span>${esc(it.category)}</span></div>
-              <h3 style="margin-top:8px;"><a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h3>
-              ${it.summary ? `<p style="margin-top:6px;">${esc(it.summary)}</p>` : ''}
-            </div>
-            <div class="feed-foot">
-              <span>${esc(it.published_iso || '')}</span>
-              <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-            </div>
-          </article>
-        `).join('') : '<div class="card">Nenhum item encontrado.</div>';
-      }
-      document.getElementById('devFilters').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-cat]');
-        if (!btn) return;
-        document.querySelectorAll('#devFilters .pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        devCat = btn.getAttribute('data-cat');
-        renderDevFeed();
+    // Leituras
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtDate = (ts) => {
+      if (!ts) return '';
+      const d = new Date(ts * 1000);
+      const h = (Date.now() - d.getTime()) / 36e5;
+      if (h < 1) return 'há menos de 1 h';
+      if (h < 24) return 'há ' + Math.floor(h) + ' h';
+      return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+    };
+    let READS = [], cat = 'all', limit = 12;
+    function renderReads() {
+      const q = $('readSearch').value.trim().toLowerCase();
+      const list = READS.filter(it => {
+        const c = (it.category || '').toLowerCase();
+        if (cat === 'cloud' && !['cloud', 'infra'].includes(c)) return false;
+        if (cat !== 'all' && cat !== 'cloud' && c !== cat) return false;
+        if (!q) return true;
+        return [it.title, it.source, it.summary].join(' ').toLowerCase().includes(q);
       });
-      document.getElementById('devSearch').addEventListener('input', renderDevFeed);
+      const shown = list.slice(0, limit);
+      $('readList').innerHTML = shown.length ? shown.map(it => `
+        <li>
+          <div class="meta"><strong>${esc(it.source)}</strong>${esc(fmtDate(it.published_ts))}</div>
+          <div>
+            <h4><a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h4>
+            ${it.summary ? `<p>${esc(it.summary)}</p>` : ''}
+          </div>
+        </li>`).join('') : '<li class="empty">Nada encontrado.</li>';
+      $('moreBtn').style.display = list.length > limit ? 'inline-block' : 'none';
+    }
+    $('readTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-cat]');
+      if (!b) return;
+      document.querySelectorAll('#readTabs button').forEach(x => x.classList.toggle('active', x === b));
+      cat = b.dataset.cat; limit = 12; renderReads();
+    });
+    $('readSearch').addEventListener('input', () => { limit = 12; renderReads(); });
+    $('moreBtn').addEventListener('click', () => { limit += 12; renderReads(); });
 
-      fetch('/data/dev-feed.json', { cache: 'no-store' })
-        .then(r => r.json())
-        .then(json => {
-          DEV_DATA = json;
-          document.getElementById('devFeedMeta').textContent = `Atualizado: ${json.updated_at || '-'} · ${json.feeds_ok || 0}/${json.feeds_total || 12} fontes`;
-          renderDevFeed();
-        })
-        .catch(() => {
-          document.getElementById('devFeedMeta').textContent = 'Feed indisponivel no momento';
-        });
-    </script>
-  </body>
+    fetch('/data/dev-feed.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        READS = (d.items || []).sort((a, b) => (b.published_ts || 0) - (a.published_ts || 0));
+        const when = d.updated_at ? new Date(d.updated_at.replace(' UTC', 'Z').replace(' ', 'T')) : null;
+        $('readsMeta').textContent = `${d.feeds_total || ''} fontes` + (when && !isNaN(when) ? ` · atualizado em ${when.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}` : '');
+        renderReads();
+      })
+      .catch(() => { $('readList').innerHTML = '<li class="empty">Não foi possível carregar as leituras.</li>'; });
+  </script>
+</body>
 </html>
