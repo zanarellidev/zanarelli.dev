@@ -3,274 +3,535 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="zanarelli.dev | Engenharia de Software, Contribuições CNCF/Open Source, Segurança e Sistemas Distribuídos.">
+    <meta name="description" content="zanarelli.dev | Portal para Devs: ferramentas client-side (JSON, JWT, Base64, Hash, Regex), radar de engenharia de software e cheat-sheets.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="zanarelli.dev | Raphael Zanarelli">
-    <meta property="og:description" content="Engenharia de software, contribuições upstream em projetos CNCF/Apache, pesquisa em segurança (CVEs publicadas) e infraestrutura distribuída.">
+    <meta property="og:title" content="zanarelli.dev | Portal para Devs">
+    <meta property="og:description" content="Dev Toolbox 100% privado no navegador, feed de engenharia de software e comandos rapidos.">
     <meta property="og:url" content="https://zanarelli.dev/">
     <link rel="canonical" href="https://zanarelli.dev/">
-    <title>zanarelli.dev | Software &amp; Open Source</title>
+    <title>zanarelli.dev | Portal para Devs</title>
     <style>
       :root {
-        --ink: #16202b;
-        --muted: #5a6877;
-        --line: #dfe5eb;
-        --paper: #ffffff;
-        --ground: #f6f8fa;
-        --accent: #007b75;
-        --accent-soft: #eaf7f5;
-        --navy: #123047;
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1a2436;
+        --line: #263348;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --green: #34d399;
+        --red: #f87171;
+        --amber: #fbbf24;
         --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background: var(--ground);
+        background: var(--bg);
         color: var(--ink);
-        font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
-      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      a:hover { color: #005b57; }
-      .wrap { width: min(1060px, calc(100% - 40px)); margin: auto; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { width: min(1140px, calc(100% - 36px)); margin: auto; }
 
-      header {
-        background: var(--navy);
-        color: #fff;
-        padding: 72px 0 60px;
+      header.topbar {
+        background: #070c17;
+        border-bottom: 1px solid var(--line);
+        padding: 22px 0;
       }
-      .head {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 32px;
-        align-items: end;
-      }
-      .eyebrow {
-        margin: 0 0 12px;
-        color: #86e1d9;
-        font-family: var(--mono);
-        font-size: .84rem;
+      .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand h1 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-family: var(--mono); letter-spacing: -.03em; }
+      .pill-dev {
+        background: rgba(56, 189, 248, .14);
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, .35);
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: .75rem;
         font-weight: 700;
-        letter-spacing: .08em;
+        font-family: var(--mono);
       }
-      h1 {
-        margin: 0;
-        font-size: clamp(2.2rem, 5.5vw, 4rem);
-        letter-spacing: -.045em;
-        line-height: 1.04;
-      }
-      .lead {
-        margin: 18px 0 26px;
-        max-width: 670px;
-        color: #d5e3ed;
-        font-size: clamp(1.05rem, 2vw, 1.25rem);
-      }
-      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-      .btn {
-        display: inline-block;
-        padding: 10px 18px;
+      .sub { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+      .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+      .nav-links a {
+        color: var(--ink);
+        font-size: .86rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
         border-radius: 8px;
-        font-weight: 650;
-        text-decoration: none;
-        font-size: .95rem;
+        background: var(--surface);
       }
-      .btn-primary { background: #86e1d9; color: #0d2334; }
-      .btn-primary:hover { background: #a5ece6; color: #0d2334; }
-      .btn-ghost { border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
-      .btn-ghost:hover { border-color: #86e1d9; color: #86e1d9; }
+      .nav-links a:hover { border-color: var(--accent); text-decoration: none; }
 
-      .fact {
-        border-left: 2px solid #79d4cc;
-        padding-left: 14px;
-        margin: 0 0 12px;
-        color: #d5e3ed;
-        font-size: .9rem;
-        line-height: 1.4;
-      }
-      .fact:last-child { margin-bottom: 0; }
-      .fact strong { display: block; color: #fff; font-size: 1.08rem; }
+      main { padding: 26px 0 54px; display: grid; gap: 34px; }
+      .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .sec-head h2 { margin: 0; font-size: 1.25rem; }
+      .sec-note { font-size: .84rem; color: var(--muted); }
 
-      main { padding: 36px 0 64px; }
-      section { padding: 42px 0; border-top: 1px solid var(--line); }
-      section:first-child { border-top: 0; padding-top: 12px; }
-      h2 {
-        margin: 0 0 20px;
-        color: var(--navy);
-        font-size: 1.55rem;
-        letter-spacing: -.025em;
-      }
-      h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--navy); }
-      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .card {
-        padding: 22px;
+        background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 12px;
-        background: var(--paper);
+        padding: 18px;
       }
-      .card p { margin: 8px 0 0; color: var(--muted); font-size: .96rem; }
-      .pr-list { list-style: none; padding: 0; margin: 0; }
-      .pr-list li {
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .pr-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-      .pr-title { font-weight: 600; color: var(--navy); }
-      .pr-desc { width: 100%; font-size: .92rem; color: var(--muted); }
-      .mono { font-family: var(--mono); font-size: .85rem; }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .chip {
-        padding: 7px 13px;
+
+      /* Toolbox */
+      .tool-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .tab-btn {
+        background: var(--surface-2);
+        color: var(--muted);
         border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--paper);
-        color: var(--navy);
-        font-size: .9rem;
+        padding: 8px 14px;
+        border-radius: 8px;
         font-weight: 600;
-        text-decoration: none;
+        font-size: .88rem;
+        cursor: pointer;
       }
-      a.chip:hover { border-color: #75c9c2; color: var(--navy); }
+      .tab-btn.active {
+        background: var(--accent);
+        color: #06121f;
+        border-color: var(--accent);
+      }
+      .tool-pane { display: none; }
+      .tool-pane.active { display: block; }
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      textarea, input[type="text"], input[type="search"] {
+        width: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-family: var(--mono);
+        font-size: .86rem;
+        outline: none;
+      }
+      textarea { min-height: 170px; resize: vertical; }
+      textarea:focus, input:focus { border-color: var(--accent); }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+      .btn {
+        background: var(--surface-2);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: .85rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn-accent { background: var(--accent); color: #06121f; border-color: var(--accent); }
+      .status-ok { color: var(--green); font-size: .84rem; font-family: var(--mono); }
+      .status-err { color: var(--red); font-size: .84rem; font-family: var(--mono); }
+
+      /* Dev Feed */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+      .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+      .pill {
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: .84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill.active { background: var(--accent); color: #06121f; border-color: var(--accent); }
+      .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+      .feed-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .feed-card:hover { border-color: rgba(56, 189, 248, .45); }
+      .feed-meta { display: flex; justify-content: space-between; font-size: .78rem; font-family: var(--mono); color: var(--accent); }
+      .feed-card h3 { margin: 0; font-size: .98rem; line-height: 1.38; }
+      .feed-card h3 a { color: var(--ink); }
+      .feed-card p { margin: 0; font-size: .87rem; color: var(--muted); }
+      .feed-foot { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+
+      /* Cheat sheets */
+      .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      pre {
+        margin: 8px 0 0;
+        padding: 12px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-size: .8rem;
+        overflow-x: auto;
+        color: #cbd5e1;
+      }
 
       footer {
-        padding: 26px 0 44px;
+        padding: 22px 0 40px;
         border-top: 1px solid var(--line);
         color: var(--muted);
-        font-size: .9rem;
+        font-size: .85rem;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
       }
 
-      @media (max-width: 820px) {
-        header { padding: 52px 0 44px; }
-        .head, .grid-2 { grid-template-columns: 1fr; }
-      }
+      @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap head">
-        <div>
-          <p class="eyebrow">zanarelli.dev</p>
-          <h1>Engenharia &amp; Open Source</h1>
-          <p class="lead">Hub técnico de Raphael Zanarelli: contribuições upstream em infraestrutura cloud-native, pesquisa de vulnerabilidades e sistemas distribuídos.</p>
-          <nav class="cta-row" aria-label="Links principais">
-            <a class="btn btn-primary" href="https://github.com/zanarellidev">GitHub @zanarellidev</a>
-            <a class="btn btn-ghost" href="https://zanarelli.tech">zanarelli.tech</a>
-            <a class="btn btn-ghost" href="https://zanarellidev.github.io">Currículo</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="top-row">
+          <div class="brand">
+            <h1>zanarelli.dev</h1>
+            <span class="pill-dev">DEV PORTAL</span>
+          </div>
+          <nav class="nav-links" aria-label="Portais">
+            <a href="https://zanarelli.tech">Portal Tech (zanarelli.tech)</a>
+            <a href="https://zanarellidev.github.io">Autor</a>
           </nav>
         </div>
-        <div>
-          <p class="fact"><strong>20+ PRs upstream</strong> mergeados em CNCF &amp; Apache</p>
-          <p class="fact"><strong>5+ CVEs públicas</strong> reportadas com crédito oficial</p>
-          <p class="fact"><strong>Go · Python · Java</strong> Kubernetes, Istio, OPA, OTel</p>
-        </div>
+        <p class="sub">Ferramentas rapidas 100% client-side (nada sai do navegador), radar diario de engenharia de software e cheat-sheets praticos.</p>
       </div>
     </header>
 
     <main class="wrap">
-      <section id="upstream">
-        <h2>Destaques em código aberto (Upstream)</h2>
-        <div class="grid-2">
-          <article class="card">
-            <h3>Infraestrutura &amp; Cloud-Native</h3>
-            <ul class="pr-list">
-              <li>
-                <span class="pr-title">KEDA</span>
-                <a class="mono" href="https://github.com/kedacore/keda/pull/8126">PR #8126</a>
-                <span class="pr-desc">Reconstrução de pool CA na rotação mTLS do Metrics Service, eliminando race condition e vazamento de memória.</span>
-              </li>
-              <li>
-                <span class="pr-title">Istio</span>
-                <a class="mono" href="https://github.com/istio/istio/pull/61024">PR #61024</a>
-                <span class="pr-desc">Correção no CNI ambient mode impedindo alternância indevida entre backends legacy e nftables entre restarts.</span>
-              </li>
-              <li>
-                <span class="pr-title">Open Policy Agent (OPA)</span>
-                <a class="mono" href="https://github.com/open-policy-agent/opa/pull/8962">PR #8962</a>
-                <span class="pr-desc">Correção de reuso de buffer na análise AST (reorderBodyForSafety) evitando falsos vazios em compreensões.</span>
-              </li>
-              <li>
-                <span class="pr-title">Envoy Gateway</span>
-                <a class="mono" href="https://github.com/envoyproxy/gateway/pull/9634">PR #9634</a>
-                <span class="pr-desc">Reconciliação automática de ListenerSet quando o Secret TLS referenciado é renovado.</span>
-              </li>
-              <li>
-                <span class="pr-title">Dapr</span>
-                <a class="mono" href="https://github.com/dapr/dapr/pull/10307">PR #10307</a>
-                <span class="pr-desc">Resolução de race condition de cancelamento e conclusão em workflows distribuídos.</span>
-              </li>
-            </ul>
-          </article>
+      <!-- 1. DEV TOOLBOX -->
+      <section>
+        <div class="sec-head">
+          <h2>Dev Toolbox</h2>
+          <span class="sec-note">Execucao 100% local no navegador · zero telemetria</span>
+        </div>
+        <div class="card">
+          <div class="tool-tabs" id="toolTabs">
+            <button class="tab-btn active" data-tab="json">JSON Format</button>
+            <button class="tab-btn" data-tab="jwt">JWT Decoder</button>
+            <button class="tab-btn" data-tab="codec">Base64 &amp; URL</button>
+            <button class="tab-btn" data-tab="hash">UUID &amp; SHA-256</button>
+            <button class="tab-btn" data-tab="regex">Regex Tester</button>
+          </div>
 
-          <article class="card">
-            <h3>Observabilidade, Dados &amp; Segurança</h3>
-            <ul class="pr-list">
-              <li>
-                <span class="pr-title">OpenTelemetry Collector</span>
-                <a class="mono" href="https://github.com/open-telemetry/opentelemetry-collector/pull/15679">PR #15679</a>
-                <span class="pr-desc">Validação estrita de IDs de feature gates contra segmentos vazios.</span>
-              </li>
-              <li>
-                <span class="pr-title">Fluent Bit</span>
-                <a class="mono" href="https://github.com/fluent/fluent-bit/pull/12222">PR #12222</a>
-                <span class="pr-desc">Correção de parsing inseguro de MessagePack em eventos do Kubernetes.</span>
-              </li>
-              <li>
-                <span class="pr-title">klauspost/compress</span>
-                <a class="mono" href="https://github.com/klauspost/compress/pull/1182">PR #1182</a>
-                <span class="pr-desc">Correção de race condition no encoder zstd, limites de BuildDict e integração OpenSSF Scorecard.</span>
-              </li>
-              <li>
-                <span class="pr-title">Apache Hop</span>
-                <a class="mono" href="https://github.com/apache/hop/pull/8094">PR #8094</a>
-                <span class="pr-desc">Mascaramento seguro de credenciais e parâmetros sensíveis em logs e serialização JSON.</span>
-              </li>
-              <li>
-                <span class="pr-title">Pika (RabbitMQ)</span>
-                <a class="mono" href="https://github.com/pika/pika/pull/1697">PR #1697</a>
-                <span class="pr-desc">Eliminação de self-deadlock em Connection.close() dentro de callbacks e workers.</span>
-              </li>
-            </ul>
-          </article>
+          <!-- JSON -->
+          <div class="tool-pane active" id="pane-json">
+            <div class="split">
+              <div>
+                <textarea id="jsonIn" placeholder='{"service":"edge-api","status":"ok","items":[1,2,3]}'></textarea>
+              </div>
+              <div>
+                <textarea id="jsonOut" readonly placeholder="Resultado formatado ou minificado..."></textarea>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-accent" onclick="fmtJson(2)">Formatar (2 espacos)</button>
+              <button class="btn" onclick="fmtJson(0)">Minificar</button>
+              <button class="btn" onclick="copyEl('jsonOut')">Copiar</button>
+              <span id="jsonStatus"></span>
+            </div>
+          </div>
+
+          <!-- JWT -->
+          <div class="tool-pane" id="pane-jwt">
+            <textarea id="jwtIn" style="min-height:90px;" placeholder="Cole aqui seu JWT (eyJhbGciOi...)"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-accent" onclick="decodeJwt()">Decodificar JWT</button>
+              <span id="jwtStatus"></span>
+            </div>
+            <div class="split">
+              <div>
+                <div class="sec-note" style="margin-bottom:6px;">Header</div>
+                <textarea id="jwtHeader" readonly></textarea>
+              </div>
+              <div>
+                <div class="sec-note" style="margin-bottom:6px;">Payload</div>
+                <textarea id="jwtPayload" readonly></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Base64 / URL -->
+          <div class="tool-pane" id="pane-codec">
+            <div class="split">
+              <textarea id="codecIn" placeholder="Texto ou valor codificado..."></textarea>
+              <textarea id="codecOut" readonly placeholder="Saida..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-accent" onclick="runCodec('b64e')">Base64 Encode</button>
+              <button class="btn" onclick="runCodec('b64d')">Base64 Decode</button>
+              <button class="btn" onclick="runCodec('urle')">URL Encode</button>
+              <button class="btn" onclick="runCodec('urld')">URL Decode</button>
+              <button class="btn" onclick="copyEl('codecOut')">Copiar</button>
+              <span id="codecStatus"></span>
+            </div>
+          </div>
+
+          <!-- UUID & SHA-256 -->
+          <div class="tool-pane" id="pane-hash">
+            <div class="btn-row" style="margin-top:0;">
+              <button class="btn btn-accent" onclick="genUuid()">Gerar UUID v4</button>
+              <input type="text" id="uuidOut" readonly style="max-width:360px;" placeholder="Clique para gerar UUID v4">
+              <button class="btn" onclick="copyEl('uuidOut')">Copiar UUID</button>
+            </div>
+            <textarea id="hashIn" style="min-height:100px;margin-top:10px;" placeholder="Texto para gerar hash SHA-256 e SHA-512 em tempo real..."></textarea>
+            <div style="margin-top:10px;display:grid;gap:8px;">
+              <input type="text" id="sha256Out" readonly placeholder="SHA-256">
+              <input type="text" id="sha512Out" readonly placeholder="SHA-512">
+            </div>
+          </div>
+
+          <!-- Regex -->
+          <div class="tool-pane" id="pane-regex">
+            <div class="btn-row" style="margin-top:0;">
+              <input type="text" id="rxPattern" placeholder="Padrao regex, ex: CVE-\d{4}-\d+" style="flex:2;">
+              <input type="text" id="rxFlags" value="gi" placeholder="flags" style="max-width:90px;">
+            </div>
+            <div class="split">
+              <textarea id="rxText" placeholder="Texto de teste..."></textarea>
+              <textarea id="rxOut" readonly placeholder="Matches encontrados..."></textarea>
+            </div>
+            <div class="btn-row"><span id="rxStatus"></span></div>
+          </div>
         </div>
       </section>
 
-      <section id="seguranca">
-        <h2>Advisories e CVEs publicados</h2>
-        <div class="chips">
-          <a class="chip" href="https://discuss.hashicorp.com/t/hcsec-2026-34-consul-vulnerable-to-an-authorization-bypass-in-the-catalog-node-write-path/77736">HashiCorp Consul · CVE-2026-87090 (CVSS 8.3)</a>
-          <a class="chip" href="https://www.cve.org/CVERecord?id=CVE-2026-100704">Kyverno · CVE-2026-100704</a>
-          <a class="chip" href="https://www.cve.org/CVERecord?id=CVE-2026-68970">Apache Airflow · CVE-2026-68970</a>
-          <a class="chip" href="https://www.cve.org/CVERecord?id=CVE-2026-71183">Apache DolphinScheduler · CVE-2026-71183</a>
-          <a class="chip" href="https://www.cve.org/CVERecord?id=CVE-2026-66083">Apache DolphinScheduler · CVE-2026-66083</a>
-          <a class="chip" href="https://istio.io/latest/news/releases/1.31.x/announcing-1.31.1/">Istio 1.31.1 · ServiceEntry Isolation Bypass</a>
+      <!-- 2. ENGINEERING RADAR -->
+      <section>
+        <div class="sec-head">
+          <h2>Radar de Engenharia &amp; Releases</h2>
+          <span class="sec-note" id="devFeedMeta">Carregando feed...</span>
         </div>
+        <div class="filters">
+          <div class="filter-pills" id="devFilters">
+            <button class="pill active" data-cat="all">Todos</button>
+            <button class="pill" data-cat="software">Software</button>
+            <button class="pill" data-cat="cloud">Cloud &amp; Infra</button>
+            <button class="pill" data-cat="systems">Systems &amp; Linux</button>
+            <button class="pill" data-cat="architecture">Arquitetura</button>
+          </div>
+          <input id="devSearch" type="search" placeholder="Filtrar engenharia..." style="max-width:280px;">
+        </div>
+        <div class="feed-grid" id="devFeedGrid"></div>
       </section>
 
-      <section id="stack">
-        <h2>Stack &amp; Projetos</h2>
-        <div class="chips">
-          <span class="chip">Kubernetes / k3s</span>
-          <span class="chip">Istio &amp; Envoy</span>
-          <span class="chip">Go &amp; Python</span>
-          <span class="chip">Java / Spring</span>
-          <span class="chip">OpenTelemetry &amp; Prometheus</span>
-          <span class="chip">Application Security</span>
-          <span class="chip">GitOps (Flux)</span>
-          <span class="chip">Agentes IA com Grounding</span>
+      <!-- 3. CHEAT SHEETS -->
+      <section>
+        <div class="sec-head">
+          <h2>Cheat-Sheets Rapidos</h2>
+          <span class="sec-note">Comandos de verificacao e operacao</span>
+        </div>
+        <div class="cheat-grid">
+          <article class="card">
+            <strong>SSL / TLS &amp; DNS Check</strong>
+            <pre>dig +short A exemplo.dev
+openssl s_client -connect exemplo.dev:443 -servername exemplo.dev &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates</pre>
+          </article>
+          <article class="card">
+            <strong>Kubernetes Debug</strong>
+            <pre>kubectl get pods -A -o wide
+kubectl logs -n ns deploy/app --tail=100 -f
+kubectl port-forward -n ns svc/app 8000:8000</pre>
+          </article>
+          <article class="card">
+            <strong>Git Seguro</strong>
+            <pre>git status -sb
+git log -n 10 --oneline --graph
+git pull --rebase --autostash origin main</pre>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="wrap">
-      <span>© 2026 Raphael Zanarelli · zanarelli.dev</span>
-      <span><a href="/.well-known/security.txt">security.txt</a> · <a href="mailto:zanarelli.dev@gmail.com">zanarelli.dev@gmail.com</a> · <a href="https://github.com/zanarellidev/zanarelli.dev">Código-fonte</a></span>
+      <span>zanarelli.dev · Ferramentas client-side + radar de engenharia</span>
+      <span><a href="/.well-known/security.txt">security.txt</a> · <a href="https://github.com/zanarellidev/zanarelli.dev">Repositorio</a></span>
     </footer>
+
+    <script>
+      // Tabs
+      document.getElementById('toolTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tool-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.getAttribute('data-tab')).classList.add('active');
+      });
+
+      function copyEl(id) {
+        const el = document.getElementById(id);
+        if (!el || !el.value) return;
+        navigator.clipboard.writeText(el.value);
+      }
+
+      // JSON
+      function fmtJson(spaces) {
+        const st = document.getElementById('jsonStatus');
+        try {
+          const obj = JSON.parse(document.getElementById('jsonIn').value);
+          document.getElementById('jsonOut').value = spaces ? JSON.stringify(obj, null, spaces) : JSON.stringify(obj);
+          st.className = 'status-ok';
+          st.textContent = 'JSON valido';
+        } catch (err) {
+          st.className = 'status-err';
+          st.textContent = err.message;
+        }
+      }
+
+      // JWT
+      function b64urlDecode(str) {
+        const pad = str.length % 4 ? '='.repeat(4 - (str.length % 4)) : '';
+        const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      }
+      function decodeJwt() {
+        const st = document.getElementById('jwtStatus');
+        const tok = document.getElementById('jwtIn').value.trim();
+        const parts = tok.split('.');
+        if (parts.length < 2) {
+          st.className = 'status-err'; st.textContent = 'Formato JWT invalido (esperado header.payload.sig)'; return;
+        }
+        try {
+          const h = JSON.parse(b64urlDecode(parts[0]));
+          const p = JSON.parse(b64urlDecode(parts[1]));
+          document.getElementById('jwtHeader').value = JSON.stringify(h, null, 2);
+          document.getElementById('jwtPayload').value = JSON.stringify(p, null, 2);
+          if (p.exp) {
+            const expDate = new Date(p.exp * 1000);
+            const expired = Date.now() > p.exp * 1000;
+            st.className = expired ? 'status-err' : 'status-ok';
+            st.textContent = (expired ? 'EXPIRADO em ' : 'Valido ate ') + expDate.toLocaleString();
+          } else {
+            st.className = 'status-ok'; st.textContent = 'Decodificado (sem claim exp)';
+          }
+        } catch (err) {
+          st.className = 'status-err'; st.textContent = 'Erro ao decodificar: ' + err.message;
+        }
+      }
+
+      // Base64 & URL
+      function runCodec(mode) {
+        const inp = document.getElementById('codecIn').value;
+        const out = document.getElementById('codecOut');
+        const st = document.getElementById('codecStatus');
+        try {
+          if (mode === 'b64e') {
+            const bytes = new TextEncoder().encode(inp);
+            out.value = btoa(String.fromCharCode(...bytes));
+          } else if (mode === 'b64d') {
+            const bin = atob(inp.trim());
+            out.value = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+          } else if (mode === 'urle') {
+            out.value = encodeURIComponent(inp);
+          } else if (mode === 'urld') {
+            out.value = decodeURIComponent(inp);
+          }
+          st.className = 'status-ok'; st.textContent = 'OK';
+        } catch (err) {
+          st.className = 'status-err'; st.textContent = err.message;
+        }
+      }
+
+      // UUID & SHA
+      function genUuid() {
+        document.getElementById('uuidOut').value = crypto.randomUUID();
+      }
+      async function updateHashes() {
+        const txt = document.getElementById('hashIn').value;
+        if (!txt) { document.getElementById('sha256Out').value = ''; document.getElementById('sha512Out').value = ''; return; }
+        const data = new TextEncoder().encode(txt);
+        const h256 = await crypto.subtle.digest('SHA-256', data);
+        const h512 = await crypto.subtle.digest('SHA-512', data);
+        const hex = buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        document.getElementById('sha256Out').value = 'SHA-256: ' + hex(h256);
+        document.getElementById('sha512Out').value = 'SHA-512: ' + hex(h512);
+      }
+      document.getElementById('hashIn').addEventListener('input', updateHashes);
+
+      // Regex
+      function runRegex() {
+        const pat = document.getElementById('rxPattern').value;
+        const flags = document.getElementById('rxFlags').value;
+        const txt = document.getElementById('rxText').value;
+        const out = document.getElementById('rxOut');
+        const st = document.getElementById('rxStatus');
+        if (!pat) { out.value = ''; st.textContent = ''; return; }
+        try {
+          const rx = new RegExp(pat, flags);
+          const matches = [];
+          if (flags.includes('g')) {
+            for (const m of txt.matchAll(rx)) matches.push(`[${m.index}] ${m[0]}`);
+          } else {
+            const m = txt.match(rx);
+            if (m) matches.push(`[${m.index}] ${m[0]}`);
+          }
+          out.value = matches.join('\n') || '(sem matches)';
+          st.className = 'status-ok'; st.textContent = `${matches.length} match(es)`;
+        } catch (err) {
+          st.className = 'status-err'; st.textContent = err.message;
+        }
+      }
+      ['rxPattern', 'rxFlags', 'rxText'].forEach(id => document.getElementById(id).addEventListener('input', runRegex));
+
+      // Dev Feed
+      let DEV_DATA = { items: [] };
+      let devCat = 'all';
+      function esc(s) {
+        return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+      function renderDevFeed() {
+        const q = (document.getElementById('devSearch').value || '').trim().toLowerCase();
+        const grid = document.getElementById('devFeedGrid');
+        const list = (DEV_DATA.items || []).filter(it => {
+          const cat = (it.category || '').toLowerCase();
+          if (devCat === 'cloud' && !['cloud', 'infra'].includes(cat)) return false;
+          if (devCat !== 'all' && devCat !== 'cloud' && cat !== devCat) return false;
+          if (!q) return true;
+          return (it.title || '').toLowerCase().includes(q) || (it.source || '').toLowerCase().includes(q) || (it.summary || '').toLowerCase().includes(q);
+        });
+        grid.innerHTML = list.length ? list.map(it => `
+          <article class="feed-card">
+            <div>
+              <div class="feed-meta"><span>${esc(it.source)}</span><span>${esc(it.category)}</span></div>
+              <h3 style="margin-top:8px;"><a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h3>
+              ${it.summary ? `<p style="margin-top:6px;">${esc(it.summary)}</p>` : ''}
+            </div>
+            <div class="feed-foot">
+              <span>${esc(it.published_iso || '')}</span>
+              <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+            </div>
+          </article>
+        `).join('') : '<div class="card">Nenhum item encontrado.</div>';
+      }
+      document.getElementById('devFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        document.querySelectorAll('#devFilters .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        devCat = btn.getAttribute('data-cat');
+        renderDevFeed();
+      });
+      document.getElementById('devSearch').addEventListener('input', renderDevFeed);
+
+      fetch('/data/dev-feed.json', { cache: 'no-store' })
+        .then(r => r.json())
+        .then(json => {
+          DEV_DATA = json;
+          document.getElementById('devFeedMeta').textContent = `Atualizado: ${json.updated_at || '-'} · ${json.feeds_ok || 0}/${json.feeds_total || 12} fontes`;
+          renderDevFeed();
+        })
+        .catch(() => {
+          document.getElementById('devFeedMeta').textContent = 'Feed indisponivel no momento';
+        });
+    </script>
   </body>
 </html>

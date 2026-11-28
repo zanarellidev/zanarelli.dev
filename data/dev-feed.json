@@ -1,0 +1,228 @@
+{
+  "updated_at": "2026-11-28 21:23 UTC",
+  "feeds_ok": 7,
+  "feeds_total": 12,
+  "items": [
+    {
+      "id": "N1",
+      "title": "Security updates for Friday",
+      "url": "https://lwn.net/Articles/1110189/",
+      "source": "LWN.net",
+      "region": "EUA/Europa",
+      "category": "systems",
+      "published_iso": "2026-11-27 14:22 UTC",
+      "summary": "Security updates have been issued by AlmaLinux (gdm, ghostscript, gnome-remote-desktop, grafana, kernel, kernel-rt, mariadb10.11, and virt:rhel and virt-devel:rhel), Debian (exim4, kernel, node-dompurify, and pam), Fedora (chromium, cockpit, forgejo, haveged, jupyterlab, kernel, mariadb10.11, mariadb11.8, mkvtoolnix, mosquitto, mozilla-ublock-origin, node...",
+      "corroborated_by": [
+        "LWN.net"
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "Knuth: Moratorium on Bug Reports",
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "source": "Lobste.rs",
+      "region": "Global",
+      "category": "software",
+      "published_iso": "2026-11-28 21:55 UTC",
+      "summary": "Comments",
+      "corroborated_by": [
+        "Lobste.rs"
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "CloudBolt wants to show which Kubernetes pods run up the GPU bill",
+      "url": "https://thenewstack.io/cloudbolt-gpu-cost-kubernetes/",
+      "source": "The New Stack",
+      "region": "EUA",
+      "category": "cloud",
+      "published_iso": "2026-11-28 20:51 UTC",
+      "summary": "A cloud bill can tell you what you spent on GPUs. It’s less helpful when finance asks which workload drove The post CloudBolt wants to show which Kubernetes pods run up the GPU bill appeared first on The New Stack .",
+      "corroborated_by": [
+        "The New Stack"
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "Native regions: a borrow-checked sublanguage inside Clojure",
+      "url": "https://yogthos.net/posts/2026-11-28-native-regions.html",
+      "source": "Lobste.rs",
+      "region": "Global",
+      "category": "software",
+      "published_iso": "2026-11-28 20:50 UTC",
+      "summary": "Comments",
+      "corroborated_by": [
+        "Lobste.rs"
+      ]
+    },
+    {
+      "id": "N5",
+      "title": "Memory Tagging Extension (MTE) exploit mitigation for Mastodon",
+      "url": "https://yawn.net/blog/mte-for-mastodon/",
+      "source": "Lobste.rs",
+      "region": "Global",
+      "category": "software",
+      "published_iso": "2026-11-28 19:57 UTC",
+      "summary": "Comments",
+      "corroborated_by": [
+        "Lobste.rs"
+      ]
+    },
+    {
+      "id": "N6",
+      "title": "Moratorium",
+      "url": "https://cs.stanford.edu/~knuth/moratorium.html",
+      "source": "Hacker News",
+      "region": "EUA/Global",
+      "category": "software",
+      "published_iso": "2026-11-28 17:53 UTC",
+      "summary": "",
+      "corroborated_by": [
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "N7",
+      "title": "Computer Disease (2020)",
+      "url": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/",
+      "source": "Hacker News",
+      "region": "EUA/Global",
+      "category": "software",
+      "published_iso": "2026-11-28 17:12 UTC",
+      "summary": "",
+      "corroborated_by": [
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "N9",
+      "title": "CISA adds a flaw to its exploited vulnerabilities list. How fast can you tell if you’re exposed?",
+      "url": "https://thenewstack.io/cisa-kev-vulnerability-exposure/",
+      "source": "The New Stack",
+      "region": "EUA",
+      "category": "cloud",
+      "published_iso": "2026-11-28 17:00 UTC",
+      "summary": "One of the most important sources of vulnerability intelligence for security teams is CISA’s Known Exploited Vulnerabilities (KEV) Catalog. It’s The post CISA adds a flaw to its exploited vulnerabilities list. How fast can you tell if you’re exposed? appeared first on The New Stack .",
+      "corroborated_by": [
+        "The New Stack"
+      ]
+    },
+    {
+      "id": "N10",
+      "title": "Shadow AI is not just a tech problem; it’s a people problem, too",
+      "url": "https://thenewstack.io/shadow-ai-employee-retention/",
+      "source": "The New Stack",
+      "region": "EUA",
+      "category": "cloud",
+      "published_iso": "2026-11-28 16:00 UTC",
+      "summary": "Unsanctioned AI use is now a major cybersecurity and governance challenge for organizations. Last year, Gartner estimated that 69% of The post Shadow AI is not just a tech problem; it’s a people problem, too appeared first on The New Stack .",
+      "corroborated_by": [
+        "The New Stack"
+      ]
+    },
+    {
+      "id": "N11",
+      "title": "Google Enhances its Open-Source MaxText Training Framework for Long-Context Training",
+      "url": "https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "region": "EUA/Global",
+      "category": "software",
+      "published_iso": "2026-11-28 16:00 UTC",
+      "summary": "To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM training with context lengths up to 14 million tokens on Cloud TPUs. By Sergio De Simone",
+      "corroborated_by": [
+        "InfoQ"
+      ]
+    },
+    {
+      "id": "N12",
+      "title": "Silently degrading the model's capabilities IS sabotage",
+      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+      "source": "Hacker News",
+      "region": "EUA/Global",
+      "category": "software",
+      "published_iso": "2026-11-28 15:55 UTC",
+      "summary": "",
+      "corroborated_by": [
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "N17",
+      "title": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy",
+      "url": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "region": "EUA/Global",
+      "category": "software",
+      "published_iso": "2026-11-28 10:08 UTC",
+      "summary": "Anthropic has introduced Claude Ship, a set of agents that can review GitHub pull requests, push fixes, and approve the changes a team's policy allows, on Claude Team and Enterprise plans. By Daniel Dominguez",
+      "corroborated_by": [
+        "InfoQ"
+      ]
+    },
+    {
+      "id": "N18",
+      "title": "Quantum: 'Five years, that's all we got…'",
+      "url": "https://www.theregister.com/hpc/2026/11/28/quantum-five-years-thats-all-we-got/5312034",
+      "source": "The Register",
+      "region": "Europa (UK)",
+      "category": "tech",
+      "published_iso": "2026-11-28 09:24 UTC",
+      "summary": "Futuristic computing had a major presence in Chicago supercomputer show this year",
+      "corroborated_by": [
+        "The Register"
+      ]
+    },
+    {
+      "id": "N19",
+      "title": "Unkernel and Trynix just transported computing to 2035",
+      "url": "https://www.theregister.com/software/2026/11/28/unkernel-and-trynix-just-transported-computing-to-2035/5313200",
+      "source": "The Register",
+      "region": "Europa (UK)",
+      "category": "tech",
+      "published_iso": "2026-11-28 08:34 UTC",
+      "summary": "A fun demo has the potential to flip computing inside-out",
+      "corroborated_by": [
+        "The Register"
+      ]
+    },
+    {
+      "id": "N20",
+      "title": "AWS Introduces Centralized Workforce Access to IAM Roles Across Accounts",
+      "url": "https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "region": "EUA/Global",
+      "category": "software",
+      "published_iso": "2026-11-28 07:57 UTC",
+      "summary": "AWS recently introduced Account Access Manager to centrally assign workforce users and groups to existing IAM roles across an organization, preserving custom trust policies and ABAC configurations while improving individual identity attribution and auditability. By Renato Losio",
+      "corroborated_by": [
+        "InfoQ"
+      ]
+    },
+    {
+      "id": "N22",
+      "title": "Smartphone shipments face another bleak year before modest 2028 comeback",
+      "url": "https://www.theregister.com/personal-tech/2026/11/27/smartphone-shipments-face-another-bleak-year-before-modest-2028-comeback/5312580",
+      "source": "The Register",
+      "region": "Europa (UK)",
+      "category": "tech",
+      "published_iso": "2026-11-27 15:33 UTC",
+      "summary": "Counterpoint forecasts another 6% shipment drop in 2027, with volumes still below 2025 levels by decade's end",
+      "corroborated_by": [
+        "The Register"
+      ]
+    },
+    {
+      "id": "N36",
+      "title": "This ER Doctor Became a Hospital’s First Clinical AI Engineer",
+      "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
+      "source": "IEEE Spectrum",
+      "region": "EUA",
+      "category": "engineering",
+      "published_iso": "2026-11-27 14:00 UTC",
+      "summary": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by generative AI. Companies wanted people who knew how to coax the best answers from large language models (LLMs) by carefully...",
+      "corroborated_by": [
+        "IEEE Spectrum"
+      ]
+    }
+  ]
+}

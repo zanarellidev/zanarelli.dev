@@ -1,3 +1,3 @@
 # zanarelli.dev
 
-Hub técnico e open source de Raphael Zanarelli (`https://zanarelli.dev`), publicado via GitHub Pages com HTTPS/TLS automático (obrigatório para `.dev` via HSTS).
+Portal prático para desenvolvedores (`https://zanarelli.dev`) com Dev Toolbox 100% client-side, radar diário de engenharia de software e cheat-sheets rápidos, atualizado via GitHub Actions.
