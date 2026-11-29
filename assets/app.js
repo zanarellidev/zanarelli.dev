@@ -5,50 +5,98 @@ const setStatus = (id, msg, kind) => {
   el.className = 'status' + (kind ? ' ' + kind : '');
 };
 
+const tabs = [...document.querySelectorAll('#toolList button')];
+function selectTool(name) {
+  if (!tabs.some(t => t.dataset.tool === name)) return false;
+  tabs.forEach(t => {
+    const on = t.dataset.tool === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'tool-' + name));
+  return true;
+}
 $('toolList').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tool]');
   if (!b) return;
-  document.querySelectorAll('#toolList button').forEach(x => x.classList.toggle('active', x === b));
-  document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'tool-' + b.dataset.tool));
+  selectTool(b.dataset.tool);
+  history.replaceState(null, '', '#' + b.dataset.tool);
 });
+$('toolList').addEventListener('keydown', (e) => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  const i = tabs.indexOf(document.activeElement);
+  if (!step || i < 0) return;
+  e.preventDefault();
+  const next = tabs[(i + step + tabs.length) % tabs.length];
+  next.focus();
+  next.click();
+});
+// #jwt, #regex, ... open the matching tool.
+function openFromHash() {
+  if (selectTool(location.hash.slice(1))) $('ferramentas').scrollIntoView();
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
 
-function copyEl(id, btn) {
-  const v = $(id).value;
-  if (!v || !navigator.clipboard) return;
-  navigator.clipboard.writeText(v).then(() => {
-    const t = btn.textContent;
-    btn.textContent = 'Copiado';
-    setTimeout(() => { btn.textContent = t; }, 1200);
-  }).catch(() => {});
+function copyText(value, btn) {
+  if (!value) return;
+  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  const flash = (msg) => {
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = label; }, 1200);
+  };
+  if (!navigator.clipboard) return flash('Indisponível');
+  navigator.clipboard.writeText(value).then(() => flash('Copiado'), () => flash('Falhou'));
+}
+
+// JSON.parse silently rounds integers beyond 2^53; tell the user.
+function hasUnsafeInteger(src) {
+  const bare = src.replace(/"(?:[^"\\]|\\.)*"/g, '""');
+  return (bare.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) || [])
+    .some(n => /^-?\d+$/.test(n) && !Number.isSafeInteger(Number(n)));
 }
 
 function fmtJson(sp) {
+  const src = $('jsonIn').value;
   try {
-    const o = JSON.parse($('jsonIn').value);
+    const o = JSON.parse(src);
     $('jsonOut').value = sp ? JSON.stringify(o, null, sp) : JSON.stringify(o);
-    setStatus('jsonStatus', 'válido', 'ok');
-  } catch (e) { setStatus('jsonStatus', e.message, 'err'); }
+    if (hasUnsafeInteger(src)) setStatus('jsonStatus', 'válido, mas há inteiros acima de 2^53 que perderam precisão', 'err');
+    else setStatus('jsonStatus', 'válido', 'ok');
+  } catch (e) {
+    $('jsonOut').value = '';
+    setStatus('jsonStatus', e.message, 'err');
+  }
 }
 
-function b64urlDecode(s) {
-  s = s.replace(/-/g, '+').replace(/_/g, '/');
+// Accepts standard and URL-safe Base64; throws on bytes that are not UTF-8 text.
+function b64Decode(s) {
+  s = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
   s += '='.repeat((4 - s.length % 4) % 4);
-  return new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+  let bytes;
+  try { bytes = Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+  catch { throw new Error('Base64 inválido'); }
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch { throw new Error('conteúdo não é texto UTF-8'); }
 }
 
 function decodeJwt() {
-  const parts = $('jwtIn').value.trim().split('.');
-  if (parts.length < 2) return setStatus('jwtStatus', 'formato inválido', 'err');
+  $('jwtHeader').value = '';
+  $('jwtPayload').value = '';
+  const parts = $('jwtIn').value.trim().replace(/^Bearer\s+/i, '').split('.');
+  if (parts.length !== 3) return setStatus('jwtStatus', 'formato inválido: um JWT tem 3 partes separadas por ponto', 'err');
   try {
-    const h = JSON.parse(b64urlDecode(parts[0]));
-    const p = JSON.parse(b64urlDecode(parts[1]));
+    const h = JSON.parse(b64Decode(parts[0]));
+    const p = JSON.parse(b64Decode(parts[1]));
     $('jwtHeader').value = JSON.stringify(h, null, 2);
     $('jwtPayload').value = JSON.stringify(p, null, 2);
-    if (p.exp) {
-      const d = new Date(p.exp * 1000);
-      const exp = Date.now() > d.getTime();
-      setStatus('jwtStatus', (exp ? 'expirado em ' : 'expira em ') + d.toLocaleString('pt-BR'), exp ? 'err' : 'ok');
-    } else setStatus('jwtStatus', 'sem claim exp', '');
+    const now = Date.now() / 1000;
+    const when = (t) => new Date(t * 1000).toLocaleString('pt-BR');
+    if (typeof p?.exp === 'number' && now >= p.exp) setStatus('jwtStatus', 'expirado em ' + when(p.exp), 'err');
+    else if (typeof p?.nbf === 'number' && now < p.nbf) setStatus('jwtStatus', 'válido somente a partir de ' + when(p.nbf), 'err');
+    else if (typeof p?.exp === 'number') setStatus('jwtStatus', 'expira em ' + when(p.exp), 'ok');
+    else setStatus('jwtStatus', 'sem claim exp', '');
   } catch (e) { setStatus('jwtStatus', e.message, 'err'); }
 }
 
@@ -65,12 +113,15 @@ function runCodec(m) {
   try {
     let r = '';
     if (m === 'b64e') r = bytesToB64(new TextEncoder().encode(v));
-    if (m === 'b64d') r = new TextDecoder().decode(Uint8Array.from(atob(v.trim()), c => c.charCodeAt(0)));
+    if (m === 'b64d') r = b64Decode(v);
     if (m === 'urle') r = encodeURIComponent(v);
     if (m === 'urld') r = decodeURIComponent(v);
     $('codecOut').value = r;
     setStatus('codecStatus', '', '');
-  } catch (e) { setStatus('codecStatus', e.message, 'err'); }
+  } catch (e) {
+    $('codecOut').value = '';
+    setStatus('codecStatus', e.message, 'err');
+  }
 }
 
 const hex = (buf) => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -78,8 +129,10 @@ $('hashIn').addEventListener('input', async () => {
   const v = $('hashIn').value;
   if (!v) { $('sha256Out').value = ''; $('sha512Out').value = ''; return; }
   const d = new TextEncoder().encode(v);
-  $('sha256Out').value = hex(await crypto.subtle.digest('SHA-256', d));
-  $('sha512Out').value = hex(await crypto.subtle.digest('SHA-512', d));
+  const [a, b] = await Promise.all(['SHA-256', 'SHA-512'].map(alg => crypto.subtle.digest(alg, d)));
+  if ($('hashIn').value !== v) return; // a newer keystroke owns the output
+  $('sha256Out').value = hex(a);
+  $('sha512Out').value = hex(b);
 });
 
 function genUuid() { $('uuidOut').value = crypto.randomUUID(); }
@@ -105,15 +158,17 @@ function runRegex() {
 
 function tsConvert() {
   const v = $('tsIn').value.trim();
-  if (!v) { ['tsUnix', 'tsIso', 'tsLocal'].forEach(i => { $(i).value = ''; }); return setStatus('tsStatus', '', ''); }
-  let d;
-  if (/^-?\d+$/.test(v)) d = new Date(v.length > 11 ? Number(v) : Number(v) * 1000);
-  else d = new Date(v);
-  if (isNaN(d.getTime())) return setStatus('tsStatus', 'valor não reconhecido', 'err');
+  const clear = () => ['tsUnix', 'tsIso', 'tsLocal'].forEach(i => { $(i).value = ''; });
+  if (!v) { clear(); return setStatus('tsStatus', '', ''); }
+  const numeric = /^-?\d+$/.test(v);
+  // Epoch values of 1e11 or more are milliseconds (1e11 seconds is past year 5000).
+  const ms = numeric && Math.abs(Number(v)) >= 1e11;
+  const d = numeric ? new Date(ms ? Number(v) : Number(v) * 1000) : new Date(v);
+  if (isNaN(d.getTime())) { clear(); return setStatus('tsStatus', 'valor não reconhecido', 'err'); }
   $('tsUnix').value = Math.floor(d.getTime() / 1000);
   $('tsIso').value = d.toISOString();
   $('tsLocal').value = d.toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'long' });
-  setStatus('tsStatus', '', '');
+  setStatus('tsStatus', numeric ? 'interpretado como ' + (ms ? 'milissegundos' : 'segundos') : '', '');
 }
 function tsNow() { $('tsIn').value = Math.floor(Date.now() / 1000); tsConvert(); }
 $('tsIn').addEventListener('input', tsConvert);
@@ -124,11 +179,16 @@ document.getElementById('ferramentas').addEventListener('click', (e) => {
   if (!btn) return;
   const act = btn.dataset.act;
   if (act === 'fmtJson') fmtJson(Number(btn.dataset.arg || 0));
-  else if (act === 'copy') copyEl(btn.dataset.target, btn);
+  else if (act === 'copy') copyText($(btn.dataset.target).value, btn);
   else if (act === 'decodeJwt') decodeJwt();
   else if (act === 'codec') runCodec(btn.dataset.arg);
   else if (act === 'genUuid') genUuid();
   else if (act === 'tsNow') tsNow();
+});
+
+$('referencia').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-copy-pre]');
+  if (btn) copyText(btn.closest('.ref-card').querySelector('pre').textContent, btn);
 });
 
 // Leituras
@@ -139,6 +199,12 @@ const safeUrl = (u) => {
     return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#';
   } catch { return '#'; }
 };
+// Epoch seconds from published_ts, falling back to "YYYY-MM-DD HH:MM UTC".
+const itemTs = (it) => {
+  if (Number.isFinite(it.published_ts)) return it.published_ts;
+  const t = Date.parse(String(it.published_iso || '').replace(' UTC', 'Z').replace(' ', 'T'));
+  return Number.isNaN(t) ? 0 : t / 1000;
+};
 const fmtDate = (ts) => {
   if (!ts) return '';
   const d = new Date(ts * 1000);
@@ -147,6 +213,8 @@ const fmtDate = (ts) => {
   if (h < 24) return 'há ' + Math.floor(h) + ' h';
   return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
 };
+// Aggregator feeds send placeholders such as "Comments" instead of a summary.
+const hasSummary = (it) => !['', 'comments', 'comment', 'read more'].includes(String(it.summary || '').trim().toLowerCase());
 let READS = [], cat = 'all', limit = 12;
 function renderReads() {
   const q = $('readSearch').value.trim().toLowerCase();
@@ -160,10 +228,10 @@ function renderReads() {
   const shown = list.slice(0, limit);
   $('readList').innerHTML = shown.length ? shown.map(it => `
     <li>
-      <div class="meta"><strong>${esc(it.source)}</strong>${esc(fmtDate(it.published_ts))}</div>
+      <div class="meta"><strong>${esc(it.source)}</strong>${esc(fmtDate(itemTs(it)))}</div>
       <div>
         <h4><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h4>
-        ${it.summary ? `<p>${esc(it.summary)}</p>` : ''}
+        ${hasSummary(it) ? `<p>${esc(it.summary)}</p>` : ''}
       </div>
     </li>`).join('') : '<li class="empty">Nada encontrado.</li>';
   $('moreBtn').hidden = list.length <= limit;
@@ -171,7 +239,10 @@ function renderReads() {
 $('readTabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-cat]');
   if (!b) return;
-  document.querySelectorAll('#readTabs button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('#readTabs button').forEach(x => {
+    x.classList.toggle('active', x === b);
+    x.setAttribute('aria-pressed', String(x === b));
+  });
   cat = b.dataset.cat; limit = 12; renderReads();
 });
 $('readSearch').addEventListener('input', () => { limit = 12; renderReads(); });
@@ -183,7 +254,7 @@ fetch('/data/dev-feed.json', { cache: 'no-store' })
     return r.json();
   })
   .then(d => {
-    READS = (d.items || []).sort((a, b) => (b.published_ts || 0) - (a.published_ts || 0));
+    READS = (d.items || []).sort((a, b) => itemTs(b) - itemTs(a));
     const when = d.updated_at ? new Date(d.updated_at.replace(' UTC', 'Z').replace(' ', 'T')) : null;
     $('readsMeta').textContent = `${d.feeds_total || ''} fontes` + (when && !isNaN(when) ? ` · atualizado em ${when.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}` : '');
     renderReads();
