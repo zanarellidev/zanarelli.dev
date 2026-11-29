@@ -1,228 +1,247 @@
 {
-  "updated_at": "2026-11-28 21:23 UTC",
-  "feeds_ok": 7,
+  "updated_at": "2026-11-29 23:46 UTC",
+  "feeds_ok": 12,
   "feeds_total": 12,
   "items": [
     {
-      "id": "N1",
-      "title": "Security updates for Friday",
-      "url": "https://lwn.net/Articles/1110189/",
+      "title": "Kernel prepatch 7.4-rc5",
+      "url": "https://lwn.net/Articles/1110302/",
       "source": "LWN.net",
-      "region": "EUA/Europa",
       "category": "systems",
-      "published_iso": "2026-11-27 14:22 UTC",
-      "summary": "Security updates have been issued by AlmaLinux (gdm, ghostscript, gnome-remote-desktop, grafana, kernel, kernel-rt, mariadb10.11, and virt:rhel and virt-devel:rhel), Debian (exim4, kernel, node-dompurify, and pam), Fedora (chromium, cockpit, forgejo, haveged, jupyterlab, kernel, mariadb10.11, mariadb11.8, mkvtoolnix, mosquitto, mozilla-ublock-origin, node...",
-      "corroborated_by": [
-        "LWN.net"
-      ]
+      "published_ts": 1795995871.0,
+      "published_iso": "2026-11-29 23:44 UTC",
+      "summary": "The 7.4-rc5 kernel prepatch is out for testing. A little bit of everything, in other words. Or, to put it more accurately, not so much \"little\" bit. Nothing looks particularly strange - there's a *lot* if small fixes for error paths etc....",
+      "hash": "d07c533ea09494b5"
     },
     {
-      "id": "N2",
-      "title": "Knuth: Moratorium on Bug Reports",
-      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "title": "Gram 3.6.1 released",
+      "url": "https://gram-editor.com/posts/release-3.6.1/",
       "source": "Lobste.rs",
-      "region": "Global",
       "category": "software",
-      "published_iso": "2026-11-28 21:55 UTC",
-      "summary": "Comments",
-      "corroborated_by": [
-        "Lobste.rs"
-      ]
+      "published_ts": 1795995570.0,
+      "published_iso": "2026-11-29 23:39 UTC",
+      "summary": "",
+      "hash": "69b58d3118ef1eaa"
     },
     {
-      "id": "N3",
+      "title": "A `fork(2)` in the road",
+      "url": "https://brandur.org/fragments/fork-in-the-road",
+      "source": "Lobste.rs",
+      "category": "software",
+      "published_ts": 1795995447.0,
+      "published_iso": "2026-11-29 23:37 UTC",
+      "summary": "",
+      "hash": "2e42eaf63dbc7cef"
+    },
+    {
+      "title": "I ported my Vulkan game engine to macOS in one day",
+      "url": "https://gamesbymason.com/blog/2026/porting-nyc-to-macos/",
+      "source": "Lobste.rs",
+      "category": "software",
+      "published_ts": 1795991811.0,
+      "published_iso": "2026-11-29 22:36 UTC",
+      "summary": "",
+      "hash": "5646bdc3bfc5b1b3"
+    },
+    {
+      "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+      "url": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
+      "source": "Hacker News",
+      "category": "software",
+      "published_ts": 1795988762.0,
+      "published_iso": "2026-11-29 21:46 UTC",
+      "summary": "",
+      "hash": "22889601925107a2"
+    },
+    {
+      "title": "Why I can't sell you a €1 email inbox",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "source": "Lobste.rs",
+      "category": "software",
+      "published_ts": 1795983492.0,
+      "published_iso": "2026-11-29 20:18 UTC",
+      "summary": "",
+      "hash": "d08af9f81f26e42b"
+    },
+    {
+      "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "source": "Hacker News",
+      "category": "software",
+      "published_ts": 1795976891.0,
+      "published_iso": "2026-11-29 18:28 UTC",
+      "summary": "",
+      "hash": "400c8653c5003f6b"
+    },
+    {
+      "title": "Nearly 2B credentials exposed in a publicly accessible database",
+      "url": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+      "source": "Hacker News",
+      "category": "software",
+      "published_ts": 1795973169.0,
+      "published_iso": "2026-11-29 17:26 UTC",
+      "summary": "",
+      "hash": "7a9742a2d62130aa"
+    },
+    {
+      "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "url": "https://arxiv.org/abs/2611.27425",
+      "source": "Hacker News",
+      "category": "software",
+      "published_ts": 1795972322.0,
+      "published_iso": "2026-11-29 17:12 UTC",
+      "summary": "",
+      "hash": "e83e3f33e3f554d7"
+    },
+    {
+      "title": "Three AI agents share one IAM role. Which one ran up the bill?",
+      "url": "https://thenewstack.io/attribute-aws-ai-spend/",
+      "source": "The New Stack",
+      "category": "cloud",
+      "published_ts": 1795968000.0,
+      "published_iso": "2026-11-29 16:00 UTC",
+      "summary": "Since April, AWS has been able to charge Bedrock inference to an IAM user or role, so Cost Explorer can The post Three AI agents share one IAM role. Which one ran up the bill? appeared first on The New Stack .",
+      "hash": "a1a3ae89114cbda5"
+    },
+    {
+      "title": "Why giving AI agents more data can actually make them less reliable",
+      "url": "https://thenewstack.io/ai-agent-data-reliability/",
+      "source": "The New Stack",
+      "category": "cloud",
+      "published_ts": 1795964400.0,
+      "published_iso": "2026-11-29 15:00 UTC",
+      "summary": "There’s a common assumption in agent design: If the model can read everything, give it everything. Load the wiki, the The post Why giving AI agents more data can actually make them less reliable appeared first on The New Stack .",
+      "hash": "23fa0f38c249b8b6"
+    },
+    {
+      "title": "Bus display knows its name, but not when any services are arriving",
+      "url": "https://www.theregister.com/offbeat/2026/11/29/bus-display-knows-its-name-but-not-when-any-services-are-arriving/5312337",
+      "source": "The Register",
+      "category": "systems",
+      "published_ts": 1795947180.0,
+      "published_iso": "2026-11-29 10:13 UTC",
+      "summary": "The modern world is great: even bus stops can get stuck booting",
+      "hash": "8c7a0632ecd4df66"
+    },
+    {
+      "title": "BOFH: I've started, so I'll blame someone else",
+      "url": "https://www.theregister.com/bofh/2026/11/29/bofh-ive-started-so-ill-blame-someone-else/5312478",
+      "source": "The Register",
+      "category": "systems",
+      "published_ts": 1795943280.0,
+      "published_iso": "2026-11-29 09:08 UTC",
+      "summary": "Our unfriendly neighborhood sysadmin takes the hot seat for two minutes",
+      "hash": "ea3c393b1f2e50b2"
+    },
+    {
+      "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL",
+      "url": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "category": "software",
+      "published_ts": 1795939680.0,
+      "published_iso": "2026-11-29 08:08 UTC",
+      "summary": "Pinecone has announced pg_pinecone, an open source PostgreSQL extension that adds vector search to existing pgvector columns without requiring a Pinecone account. Its native engine uses an IVF index with RaBitQ quantization and applies f...",
+      "hash": "89f93018787f925b"
+    },
+    {
       "title": "CloudBolt wants to show which Kubernetes pods run up the GPU bill",
       "url": "https://thenewstack.io/cloudbolt-gpu-cost-kubernetes/",
       "source": "The New Stack",
-      "region": "EUA",
       "category": "cloud",
+      "published_ts": 1795899079.0,
       "published_iso": "2026-11-28 20:51 UTC",
       "summary": "A cloud bill can tell you what you spent on GPUs. It’s less helpful when finance asks which workload drove The post CloudBolt wants to show which Kubernetes pods run up the GPU bill appeared first on The New Stack .",
-      "corroborated_by": [
-        "The New Stack"
-      ]
+      "hash": "6949ad225f020e73"
     },
     {
-      "id": "N4",
-      "title": "Native regions: a borrow-checked sublanguage inside Clojure",
-      "url": "https://yogthos.net/posts/2026-11-28-native-regions.html",
-      "source": "Lobste.rs",
-      "region": "Global",
-      "category": "software",
-      "published_iso": "2026-11-28 20:50 UTC",
-      "summary": "Comments",
-      "corroborated_by": [
-        "Lobste.rs"
-      ]
-    },
-    {
-      "id": "N5",
-      "title": "Memory Tagging Extension (MTE) exploit mitigation for Mastodon",
-      "url": "https://yawn.net/blog/mte-for-mastodon/",
-      "source": "Lobste.rs",
-      "region": "Global",
-      "category": "software",
-      "published_iso": "2026-11-28 19:57 UTC",
-      "summary": "Comments",
-      "corroborated_by": [
-        "Lobste.rs"
-      ]
-    },
-    {
-      "id": "N6",
-      "title": "Moratorium",
-      "url": "https://cs.stanford.edu/~knuth/moratorium.html",
-      "source": "Hacker News",
-      "region": "EUA/Global",
-      "category": "software",
-      "published_iso": "2026-11-28 17:53 UTC",
-      "summary": "",
-      "corroborated_by": [
-        "Hacker News"
-      ]
-    },
-    {
-      "id": "N7",
-      "title": "Computer Disease (2020)",
-      "url": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/",
-      "source": "Hacker News",
-      "region": "EUA/Global",
-      "category": "software",
-      "published_iso": "2026-11-28 17:12 UTC",
-      "summary": "",
-      "corroborated_by": [
-        "Hacker News"
-      ]
-    },
-    {
-      "id": "N9",
       "title": "CISA adds a flaw to its exploited vulnerabilities list. How fast can you tell if you’re exposed?",
       "url": "https://thenewstack.io/cisa-kev-vulnerability-exposure/",
       "source": "The New Stack",
-      "region": "EUA",
       "category": "cloud",
+      "published_ts": 1795885200.0,
       "published_iso": "2026-11-28 17:00 UTC",
-      "summary": "One of the most important sources of vulnerability intelligence for security teams is CISA’s Known Exploited Vulnerabilities (KEV) Catalog. It’s The post CISA adds a flaw to its exploited vulnerabilities list. How fast can you tell if you’re exposed? appeared first on The New Stack .",
-      "corroborated_by": [
-        "The New Stack"
-      ]
+      "summary": "One of the most important sources of vulnerability intelligence for security teams is CISA’s Known Exploited Vulnerabilities (KEV) Catalog. It’s The post CISA adds a flaw to its exploited vulnerabilities list. How fast can you tell if yo...",
+      "hash": "c43853fe3ea96531"
     },
     {
-      "id": "N10",
-      "title": "Shadow AI is not just a tech problem; it’s a people problem, too",
-      "url": "https://thenewstack.io/shadow-ai-employee-retention/",
-      "source": "The New Stack",
-      "region": "EUA",
-      "category": "cloud",
-      "published_iso": "2026-11-28 16:00 UTC",
-      "summary": "Unsanctioned AI use is now a major cybersecurity and governance challenge for organizations. Last year, Gartner estimated that 69% of The post Shadow AI is not just a tech problem; it’s a people problem, too appeared first on The New Stack .",
-      "corroborated_by": [
-        "The New Stack"
-      ]
-    },
-    {
-      "id": "N11",
       "title": "Google Enhances its Open-Source MaxText Training Framework for Long-Context Training",
       "url": "https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
       "source": "InfoQ",
-      "region": "EUA/Global",
       "category": "software",
+      "published_ts": 1795881600.0,
       "published_iso": "2026-11-28 16:00 UTC",
-      "summary": "To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM training with context lengths up to 14 million tokens on Cloud TPUs. By Sergio De Simone",
-      "corroborated_by": [
-        "InfoQ"
-      ]
+      "summary": "To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM training with cont...",
+      "hash": "67ee5f8a79a370a0"
     },
     {
-      "id": "N12",
-      "title": "Silently degrading the model's capabilities IS sabotage",
-      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-      "source": "Hacker News",
-      "region": "EUA/Global",
-      "category": "software",
-      "published_iso": "2026-11-28 15:55 UTC",
-      "summary": "",
-      "corroborated_by": [
-        "Hacker News"
-      ]
+      "title": "Poetry for Engineers: Prompt Engineering for Odysseus",
+      "url": "https://spectrum.ieee.org/poetry-for-engineers-odysseus",
+      "source": "IEEE Spectrum",
+      "category": "systems",
+      "published_ts": 1795874401.0,
+      "published_iso": "2026-11-28 14:00 UTC",
+      "summary": "I. Odysseus asks the oracle: Shortest route to Ithaca? Avoid Cyclops. Avoid Sirens. Prefer ferries with Wi-Fi. The oracle thinks for three seconds: Recalculating... Thinking... Would you like a more scenic route? II. Odysseus tries again...",
+      "hash": "ef4c6d9545597841"
     },
     {
-      "id": "N17",
       "title": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy",
       "url": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
       "source": "InfoQ",
-      "region": "EUA/Global",
       "category": "software",
+      "published_ts": 1795860480.0,
       "published_iso": "2026-11-28 10:08 UTC",
       "summary": "Anthropic has introduced Claude Ship, a set of agents that can review GitHub pull requests, push fixes, and approve the changes a team's policy allows, on Claude Team and Enterprise plans. By Daniel Dominguez",
-      "corroborated_by": [
-        "InfoQ"
-      ]
+      "hash": "93d00131d0c409e5"
     },
     {
-      "id": "N18",
       "title": "Quantum: 'Five years, that's all we got…'",
       "url": "https://www.theregister.com/hpc/2026/11/28/quantum-five-years-thats-all-we-got/5312034",
       "source": "The Register",
-      "region": "Europa (UK)",
-      "category": "tech",
+      "category": "systems",
+      "published_ts": 1795857840.0,
       "published_iso": "2026-11-28 09:24 UTC",
       "summary": "Futuristic computing had a major presence in Chicago supercomputer show this year",
-      "corroborated_by": [
-        "The Register"
-      ]
+      "hash": "764e7d5d7a7f3318"
     },
     {
-      "id": "N19",
       "title": "Unkernel and Trynix just transported computing to 2035",
       "url": "https://www.theregister.com/software/2026/11/28/unkernel-and-trynix-just-transported-computing-to-2035/5313200",
       "source": "The Register",
-      "region": "Europa (UK)",
-      "category": "tech",
+      "category": "systems",
+      "published_ts": 1795854840.0,
       "published_iso": "2026-11-28 08:34 UTC",
       "summary": "A fun demo has the potential to flip computing inside-out",
-      "corroborated_by": [
-        "The Register"
-      ]
+      "hash": "3d1afd9f3d732106"
     },
     {
-      "id": "N20",
       "title": "AWS Introduces Centralized Workforce Access to IAM Roles Across Accounts",
       "url": "https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
       "source": "InfoQ",
-      "region": "EUA/Global",
       "category": "software",
+      "published_ts": 1795852620.0,
       "published_iso": "2026-11-28 07:57 UTC",
-      "summary": "AWS recently introduced Account Access Manager to centrally assign workforce users and groups to existing IAM roles across an organization, preserving custom trust policies and ABAC configurations while improving individual identity attribution and auditability. By Renato Losio",
-      "corroborated_by": [
-        "InfoQ"
-      ]
+      "summary": "AWS recently introduced Account Access Manager to centrally assign workforce users and groups to existing IAM roles across an organization, preserving custom trust policies and ABAC configurations while improving individual identity attr...",
+      "hash": "df85135cc5103113"
     },
     {
-      "id": "N22",
-      "title": "Smartphone shipments face another bleak year before modest 2028 comeback",
-      "url": "https://www.theregister.com/personal-tech/2026/11/27/smartphone-shipments-face-another-bleak-year-before-modest-2028-comeback/5312580",
-      "source": "The Register",
-      "region": "Europa (UK)",
-      "category": "tech",
-      "published_iso": "2026-11-27 15:33 UTC",
-      "summary": "Counterpoint forecasts another 6% shipment drop in 2027, with volumes still below 2025 levels by decade's end",
-      "corroborated_by": [
-        "The Register"
-      ]
+      "title": "Security updates for Friday",
+      "url": "https://lwn.net/Articles/1110189/",
+      "source": "LWN.net",
+      "category": "systems",
+      "published_ts": 1795789367.0,
+      "published_iso": "2026-11-27 14:22 UTC",
+      "summary": "Security updates have been issued by AlmaLinux (gdm, ghostscript, gnome-remote-desktop, grafana, kernel, kernel-rt, mariadb10.11, and virt:rhel and virt-devel:rhel), Debian (exim4, kernel, node-dompurify, and pam), Fedora (chromium, cock...",
+      "hash": "b22d82c4c79b1c08"
     },
     {
-      "id": "N36",
       "title": "This ER Doctor Became a Hospital’s First Clinical AI Engineer",
       "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
       "source": "IEEE Spectrum",
-      "region": "EUA",
-      "category": "engineering",
+      "category": "systems",
+      "published_ts": 1795788001.0,
       "published_iso": "2026-11-27 14:00 UTC",
-      "summary": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by generative AI. Companies wanted people who knew how to coax the best answers from large language models (LLMs) by carefully...",
-      "corroborated_by": [
-        "IEEE Spectrum"
-      ]
+      "summary": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by gene...",
+      "hash": "a046ba0d9cacb338"
     }
   ]
 }
