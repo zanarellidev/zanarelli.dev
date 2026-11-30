@@ -10,6 +10,7 @@ import hashlib
 import html
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -106,7 +107,7 @@ def fetch_feed(meta: Dict[str, str]) -> List[Dict[str, Any]]:
     return out
 
 
-def main():
+def main(out_path: Path | None = None):
     items: List[Dict[str, Any]] = []
     feeds_ok = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -115,8 +116,11 @@ def main():
             try:
                 items.extend(f.result())
                 feeds_ok += 1
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"Warning: {futs[f]['name']} feed failed: {exc}", file=sys.stderr)
+
+    if not items:
+        raise RuntimeError("No usable RSS items were collected; retaining the existing feed.")
 
     seen: Set[str] = set()
     deduped = []
@@ -128,7 +132,8 @@ def main():
         per_source[it["source"]] = per_source.get(it["source"], 0) + 1
         deduped.append(it)
 
-    out_path = Path(__file__).resolve().parent.parent / "data" / "dev-feed.json"
+    if out_path is None:
+        out_path = Path(__file__).resolve().parent.parent / "data" / "dev-feed.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
