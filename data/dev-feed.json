@@ -243,5 +243,157 @@
       "summary": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by gene...",
       "hash": "a046ba0d9cacb338"
     }
+  ],
+  "contributions": [
+    {
+      "repo": "go-jose/go-jose",
+      "title": "jwk: return ErrUnsupportedEllipticCurve for unknown EC curves",
+      "url": "https://github.com/go-jose/go-jose/pull/279",
+      "merged_at": "2026-11-03T20:49:23Z"
+    },
+    {
+      "repo": "kyverno/website",
+      "title": "docs: fix broken CEL example in NamespacedImageValidatingPolicy",
+      "url": "https://github.com/kyverno/website/pull/2118",
+      "merged_at": "2026-11-01T04:07:26Z"
+    },
+    {
+      "repo": "kubernetes-sigs/headlamp",
+      "title": "backend: serviceproxy: Preserve URIPrefix base path and guard escape",
+      "url": "https://github.com/kubernetes-sigs/headlamp/pull/7594",
+      "merged_at": "2026-10-14T15:38:14Z"
+    },
+    {
+      "repo": "fluxcd/notification-controller",
+      "title": "Use commit status as Bitbucket Name",
+      "url": "https://github.com/fluxcd/notification-controller/pull/1357",
+      "merged_at": "2026-10-08T01:16:03Z"
+    },
+    {
+      "repo": "open-telemetry/opentelemetry-collector-contrib",
+      "title": "receiver/statsdreceiver: close TCP connection on client disconnect and bound unterminated line size",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/50124",
+      "merged_at": "2026-10-05T13:25:19Z"
+    },
+    {
+      "repo": "kedacore/keda",
+      "title": "Metrics Service: Rebuild CA cert pool on rotation to prevent data race and monotonic growth",
+      "url": "https://github.com/kedacore/keda/pull/8126",
+      "merged_at": "2026-09-23T10:00:23Z"
+    },
+    {
+      "repo": "kubernetes-sigs/external-dns",
+      "title": "fix(pdns): add request timeout and context cancellation for PowerDNS API calls",
+      "url": "https://github.com/kubernetes-sigs/external-dns/pull/6694",
+      "merged_at": "2026-09-16T10:27:21Z"
+    },
+    {
+      "repo": "spring-projects/spring-session",
+      "title": "Annotate DefaultCookieSerializer.setCookiePath as @Nullable",
+      "url": "https://github.com/spring-projects/spring-session/pull/3884",
+      "merged_at": "2026-09-15T00:51:25Z"
+    },
+    {
+      "repo": "open-telemetry/opentelemetry-collector",
+      "title": "[featuregate] Reject IDs with empty dot-separated segments",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15679",
+      "merged_at": "2026-09-10T10:45:15Z"
+    },
+    {
+      "repo": "pika/pika",
+      "title": "Fix `Connection.close()` self-deadlock from a consumer callback",
+      "url": "https://github.com/pika/pika/pull/1697",
+      "merged_at": "2026-09-02T17:15:49Z"
+    },
+    {
+      "repo": "open-policy-agent/opa",
+      "title": "ast: clear shared output buffer in outputVarsForExprEq",
+      "url": "https://github.com/open-policy-agent/opa/pull/8962",
+      "merged_at": "2026-08-31T13:08:52Z"
+    },
+    {
+      "repo": "crossplane/docs",
+      "title": "docs: replace stale feature flag install example",
+      "url": "https://github.com/crossplane/docs/pull/1130",
+      "merged_at": "2026-08-30T09:46:49Z"
+    },
+    {
+      "repo": "prometheus/procfs",
+      "title": "procfs: fix parseStat comment and reuse line variable",
+      "url": "https://github.com/prometheus/procfs/pull/855",
+      "merged_at": "2026-08-28T14:52:28Z"
+    },
+    {
+      "repo": "apache/hop",
+      "title": "feat(action): support hidden arguments in Shell action to prevent credential leaks in execution logs (#4935)",
+      "url": "https://github.com/apache/hop/pull/8094",
+      "merged_at": "2026-08-27T13:29:53Z"
+    },
+    {
+      "repo": "istio/istio",
+      "title": "cni: fix iptables backend flip-flopping across restarts in ambient mode",
+      "url": "https://github.com/istio/istio/pull/61024",
+      "merged_at": "2026-08-26T15:39:19Z"
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "title": "docs: pt: add localization for polling-publisher, money, delegation",
+      "url": "https://github.com/iluwatar/java-design-patterns/pull/3583",
+      "merged_at": "2026-08-25T04:51:26Z"
+    },
+    {
+      "repo": "kubernetes-sigs/external-dns",
+      "title": "fix(source): collect annotation hostnames before FQDN template",
+      "url": "https://github.com/kubernetes-sigs/external-dns/pull/6644",
+      "merged_at": "2026-08-22T20:13:19Z"
+    },
+    {
+      "repo": "kubernetes-sigs/external-dns",
+      "title": "fix(source): evaluate FQDN templates on typed objects like unstructured",
+      "url": "https://github.com/kubernetes-sigs/external-dns/pull/6611",
+      "merged_at": "2026-08-21T15:57:15Z"
+    },
+    {
+      "repo": "apache/hop",
+      "title": "fix(execution): exclude parameterValues from Execution JSON serialization",
+      "url": "https://github.com/apache/hop/pull/8027",
+      "merged_at": "2026-08-21T07:15:43Z"
+    },
+    {
+      "repo": "kubernetes-sigs/cluster-api",
+      "title": "📖 docs: clarify full-replace semantics of labels/annotations JSON patches",
+      "url": "https://github.com/kubernetes-sigs/cluster-api/pull/14022",
+      "merged_at": "2026-08-17T10:14:21Z"
+    },
+    {
+      "repo": "envoyproxy/gateway",
+      "title": "fix: reconcile ListenerSet when referenced TLS Secret changes",
+      "url": "https://github.com/envoyproxy/gateway/pull/9634",
+      "merged_at": "2026-08-13T08:32:31Z"
+    },
+    {
+      "repo": "klauspost/compress",
+      "title": "zstd: keep BuildDict recent-offsets positive and loadable",
+      "url": "https://github.com/klauspost/compress/pull/1184",
+      "merged_at": "2026-08-05T08:22:54Z"
+    },
+    {
+      "repo": "klauspost/compress",
+      "title": "zstd: avoid racing MaxDecodedSize write on shared dict litEnc",
+      "url": "https://github.com/klauspost/compress/pull/1182",
+      "merged_at": "2026-08-05T07:47:10Z"
+    },
+    {
+      "repo": "fluxcd/notification-controller",
+      "title": "test: cover 2xx webhook responses including 204",
+      "url": "https://github.com/fluxcd/notification-controller/pull/1358",
+      "merged_at": "2026-08-05T07:08:06Z"
+    },
+    {
+      "repo": "klauspost/compress",
+      "title": "chore: add OpenSSF Scorecard GitHub Action",
+      "url": "https://github.com/klauspost/compress/pull/1183",
+      "merged_at": "2026-08-04T09:17:56Z"
+    }
   ]
 }

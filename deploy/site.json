@@ -12,11 +12,17 @@
   "data": {
     "path": "data/dev-feed.json",
     "min_items": 5,
-    "item_keys": ["title", "url", "source", "category", "published_iso"]
+    "item_keys": [
+      "title",
+      "url",
+      "source",
+      "category",
+      "published_iso"
+    ]
   },
   "smoke": [
-    "<section class=\"view\" id=\"view-json\">",
-    "id=\"tsRows\"><div class=\"row\">",
-    "id=\"readList\"><li><a href=\"https?://"
+    "id=\"statPrs\">\\d+<",
+    "id=\"radarList\"><li><a href=\"https?://",
+    "id=\"contribList\"><li><a href=\"https://github\\.com/"
   ]
 }

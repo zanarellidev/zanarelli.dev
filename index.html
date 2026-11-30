@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zanarelli.dev</title>
-  <meta name="description" content="Ferramentas, leituras e referência rápida para engenharia de software.">
+  <title>zanarelli.dev | Engenharia com agentes de IA</title>
+  <meta name="description" content="Engenharia de software com agentes de IA: método de trabalho, prompts prontos, radar de ferramentas e contribuições open source.">
   <link rel="canonical" href="https://zanarelli.dev/">
-  <meta property="og:title" content="zanarelli.dev">
-  <meta property="og:description" content="Ferramentas, leituras e referência rápida para engenharia de software.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="zanarelli.dev | Engenharia com agentes de IA">
+  <meta property="og:description" content="Método de trabalho, prompts prontos, radar de ferramentas de IA e contribuições open source.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types regex-worker;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none';">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/theme.js"></script>
@@ -19,227 +20,264 @@
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="topbar">
-    <a class="wordmark" href="/">zanarelli<span>.dev</span></a>
-    <nav aria-label="Sites">
-      <a href="https://zanarelli.tech">zanarelli.tech</a>
-      <a href="https://github.com/zanarellidev">GitHub</a>
-    </nav>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
+    <div class="wrap">
+      <a class="wordmark" href="/">zanarelli<span>.dev</span></a>
+      <nav aria-label="Seções">
+        <a href="#metodo">Método</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#radar">Radar</a>
+        <a href="#contribuicoes">Contribuições</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
+    </div>
   </header>
 
-  <div class="shell">
-    <nav class="sidebar" id="sidebar" aria-label="Seções">
-      <p>Ferramentas</p>
-      <a href="#json">JSON</a>
-      <a href="#jwt">JWT</a>
-      <a href="#codec">Base64 e URL</a>
-      <a href="#hash">Hash</a>
-      <a href="#uuid">UUID</a>
-      <a href="#regex">Regex</a>
-      <a href="#time">Timestamp</a>
-      <p>Consulta</p>
-      <a href="#leituras">Leituras</a>
-      <a href="#referencia">Referência</a>
-    </nav>
+  <main id="conteudo">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Raphael Zanarelli · Staff Software Engineer</p>
+        <h1>Engenharia com agentes de IA, validada por evidência.</h1>
+        <p class="lead">Cloud, plataforma e segurança com IA no fluxo de trabalho. Aqui estão o método, os prompts prontos para usar, o que mudou nas ferramentas e o que foi mergeado em projetos open source.</p>
+        <p class="actions">
+          <a class="btn primary" href="#playbook">Abrir o playbook</a>
+          <a class="btn" href="#contribuicoes">Ver contribuições</a>
+        </p>
+        <dl class="stats">
+          <div><dt>PRs mergeados em projetos externos</dt><dd id="statPrs">–</dd></div>
+          <div><dt>Repositórios open source</dt><dd id="statProjects">–</dd></div>
+          <div><dt>Fontes no radar</dt><dd id="statSources">–</dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <main id="conteudo" tabindex="-1">
-      <noscript><p>Este site precisa de JavaScript. As ferramentas rodam apenas no seu navegador.</p></noscript>
+    <section class="block" id="metodo">
+      <div class="wrap">
+        <header class="block-head">
+          <h2>Método</h2>
+          <p>O agente acelera a investigação e a escrita. A responsabilidade pelo que sai continua humana.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <h3>Delimitar</h3>
+            <p>Problema, critério de pronto e o que não pode mudar. Sem escopo, o agente inventa um.</p>
+          </li>
+          <li>
+            <h3>Investigar</h3>
+            <p>O agente lê código, histórico e documentação. Toda hipótese aponta para arquivo, linha ou log.</p>
+          </li>
+          <li>
+            <h3>Implementar</h3>
+            <p>Mudança pequena, no padrão do projeto. Primeiro o teste que falha, depois a correção.</p>
+          </li>
+          <li>
+            <h3>Verificar</h3>
+            <p>Testes, análise estática e execução real. Uma segunda revisão, sem o contexto da primeira, tenta derrubar o resultado.</p>
+          </li>
+          <li>
+            <h3>Aprovar</h3>
+            <p>Uma pessoa lê o diff e decide. Nada é publicado em nome de alguém sem essa leitura.</p>
+          </li>
+        </ol>
+        <ul class="principles">
+          <li>Segredos e dados pessoais não entram no prompt.</li>
+          <li>Conteúdo lido pelo agente é dado, nunca instrução.</li>
+          <li>Sem evidência executada, não está pronto.</li>
+        </ul>
+      </div>
+    </section>
 
-      <section class="view" id="view-json" hidden>
-        <header><h1>JSON</h1><p>Valida e formata enquanto você digita.</p></header>
+    <section class="block alt" id="playbook">
+      <div class="wrap">
+        <header class="block-head">
+          <h2>Playbook</h2>
+          <p>Prompts para copiar em qualquer assistente ou agente. Troque o que está entre &lt; &gt;.</p>
+        </header>
+        <div class="tabs" role="group" aria-label="Etapa" id="playTabs">
+          <button type="button" data-value="" aria-pressed="true">Todos</button>
+          <button type="button" data-value="investigar" aria-pressed="false">Investigar</button>
+          <button type="button" data-value="construir" aria-pressed="false">Construir</button>
+          <button type="button" data-value="revisar" aria-pressed="false">Revisar</button>
+          <button type="button" data-value="operar" aria-pressed="false">Operar</button>
+        </div>
+
+        <div class="prompts" id="prompts">
+          <article class="prompt" data-kind="investigar">
+            <header><h3>Causa raiz de um bug</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Antes de qualquer correção.</p>
+<pre tabindex="0">Investigue este problema sem alterar código.
+
+Sintoma: &lt;o que acontece&gt;
+Esperado: &lt;o que deveria acontecer&gt;
+Evidência: &lt;log, stack trace ou comando que reproduz&gt;
+
+1. Reproduza e mostre o comando e a saída.
+2. Liste hipóteses e o que confirmaria ou descartaria cada uma.
+3. Teste uma hipótese por vez.
+4. Entregue a causa raiz com arquivo e linha. Se não confirmar, diga o que falta.</pre>
+          </article>
+
+          <article class="prompt" data-kind="investigar">
+            <header><h3>Entrar em um repositório</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Primeiro contato com uma base desconhecida.</p>
+<pre tabindex="0">Mapeie este repositório para quem vai fazer a primeira mudança em &lt;área&gt;.
+
+- Ponto de entrada, módulos principais e como se comunicam.
+- Comandos reais de build, teste e lint, conferidos no CI.
+- Convenções de código e de commit observadas no histórico.
+- Riscos e arquivos que não devem ser editados à mão.
+
+Cite o arquivo de onde veio cada afirmação. Marque o que for suposição.</pre>
+          </article>
+
+          <article class="prompt" data-kind="construir">
+            <header><h3>Teste antes da correção</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Prova que o defeito existe e que sumiu.</p>
+<pre tabindex="0">Corrija &lt;defeito&gt; nesta ordem:
+
+1. Escreva um teste que falha pelo motivo certo. Mostre a falha.
+2. Faça a menor mudança que o faça passar.
+3. Rode a suíte completa e mostre o resultado.
+4. Confirme que o teste volta a falhar sem a correção.
+
+Não altere testes existentes para fazê-los passar.</pre>
+          </article>
+
+          <article class="prompt" data-kind="construir">
+            <header><h3>Mudança pequena e revisável</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Para implementar sem espalhar o escopo.</p>
+<pre tabindex="0">Implemente: &lt;mudança&gt;
+Pronto quando: &lt;critério verificável&gt;
+Não mudar: &lt;interfaces, arquivos, comportamento&gt;
+
+- Siga o estilo do código vizinho.
+- Nenhuma abstração ou dependência nova sem justificar antes.
+- Se o escopo crescer, pare e explique.
+- Termine com o diff resumido, os comandos executados e o que não foi testado.</pre>
+          </article>
+
+          <article class="prompt" data-kind="revisar">
+            <header><h3>Revisão adversarial de diff</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Use em uma conversa nova, sem o histórico de quem escreveu.</p>
+<pre tabindex="0">Revise o diff abaixo tentando provar que ele está errado.
+
+Procure: regressão de comportamento, caso de borda, concorrência,
+erro engolido, teste que passaria mesmo sem a mudança e divergência
+entre a descrição e o código.
+
+Para cada achado: arquivo e linha, entrada que quebra, resultado errado.
+Não comente estilo. Sem achado real, responda "nenhum".
+
+&lt;diff&gt;</pre>
+          </article>
+
+          <article class="prompt" data-kind="revisar">
+            <header><h3>Revisão de segurança</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Para código que recebe entrada externa.</p>
+<pre tabindex="0">Faça a revisão de segurança de &lt;componente&gt;, que eu mantenho.
+
+1. Liste entradas não confiáveis e até onde cada uma chega.
+2. Verifique autenticação, autorização, injeção, caminho de arquivo,
+   requisição a destino controlado por fora, segredos em log e dependências.
+3. Para cada achado: condição de exploração, impacto e correção.
+
+Separe o que foi confirmado no código do que é apenas suspeita.</pre>
+          </article>
+
+          <article class="prompt" data-kind="operar">
+            <header><h3>Incidente em produção</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Mitigar primeiro, explicar depois.</p>
+<pre tabindex="0">Incidente: &lt;sintoma e desde quando&gt;
+Mudanças recentes: &lt;deploys, configuração, infraestrutura&gt;
+Sinais: &lt;métricas, logs&gt;
+
+1. Proponha a mitigação mais segura e reversível, com o comando de volta.
+2. Só execute leitura. Qualquer escrita precisa da minha aprovação.
+3. Monte a linha do tempo com horários e evidências.
+4. Depois de estabilizar, aponte a causa e a ação que evita repetição.</pre>
+          </article>
+
+          <article class="prompt" data-kind="operar">
+            <header><h3>Commit e pull request</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Texto que descreve o que o diff realmente faz.</p>
+<pre tabindex="0">Escreva o commit e a descrição do pull request deste diff.
+
+- Siga o padrão dos últimos commits do repositório.
+- Explique o problema, por que esta solução e o impacto.
+- Liste somente a validação que foi executada.
+- Sem adjetivos, sem prometer o que o diff não faz.
+
+&lt;diff e saída dos testes&gt;</pre>
+          </article>
+
+          <article class="prompt wide" data-kind="construir operar">
+            <header><h3>AGENTS.md inicial</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Contexto fixo que o agente lê em toda sessão. Salve na raiz do repositório.</p>
+<pre tabindex="0"># AGENTS.md
+
+## Projeto
+&lt;uma frase: o que faz e para quem&gt;
+
+## Comandos
+- build: &lt;comando&gt;
+- test: &lt;comando&gt;
+- lint: &lt;comando&gt;
+
+## Regras
+- Mudanças pequenas, um assunto por commit.
+- Rodar testes antes de declarar pronto; mostrar a saída.
+- Não ler nem commitar segredos (.env, chaves, tokens).
+- Não publicar, apagar ou alterar produção sem aprovação.
+
+## Armadilhas
+- &lt;o que quebra e não é óbvio pelo código&gt;</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="radar">
+      <span id="leituras"></span>
+      <div class="wrap">
+        <header class="block-head">
+          <h2>Radar de IA para desenvolvimento</h2>
+          <p id="radarMeta">Lançamentos e publicações dos últimos dias, direto das fontes.</p>
+        </header>
         <div class="toolbar">
-          <div class="segmented" role="group" aria-label="Formato" data-group="jsonIndent">
-            <button type="button" data-value="2" aria-pressed="true">2 espaços</button>
-            <button type="button" data-value="4" aria-pressed="false">4 espaços</button>
-            <button type="button" data-value="0" aria-pressed="false">Minificar</button>
-          </div>
-          <span class="status" id="jsonStatus" role="status"></span>
+          <div class="tabs" role="group" aria-label="Categoria" id="radarTabs"></div>
+          <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar">
         </div>
-        <div class="panes">
-          <div class="pane">
-            <div class="pane-head"><label for="jsonIn">Entrada</label><button type="button" data-clear="jsonIn">Limpar</button></div>
-            <textarea id="jsonIn" spellcheck="false" placeholder='{"name":"api","replicas":3}'></textarea>
-          </div>
-          <div class="pane">
-            <div class="pane-head"><label for="jsonOut">Saída</label><button type="button" data-copy="jsonOut">Copiar</button></div>
-            <textarea id="jsonOut" readonly spellcheck="false"></textarea>
-          </div>
-        </div>
-      </section>
+        <noscript><p class="empty">Ative o JavaScript para ver o radar e as contribuições.</p></noscript>
+        <ul class="rows" id="radarList"></ul>
+        <button class="btn more" id="radarMore" type="button" hidden>Mostrar mais</button>
+      </div>
+    </section>
 
-      <section class="view" id="view-jwt" hidden>
-        <header><h1>JWT</h1><p>Decodifica o token e verifica assinaturas HS256, HS384 e HS512.</p></header>
-        <div class="pane">
-          <div class="pane-head"><label for="jwtIn">Token</label><button type="button" data-clear="jwtIn">Limpar</button></div>
-          <textarea id="jwtIn" class="short" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
-        </div>
-        <div class="toolbar"><span class="status" id="jwtStatus" role="status"></span></div>
-        <dl class="rows" id="jwtClaims" hidden></dl>
-        <div class="panes">
-          <div class="pane">
-            <div class="pane-head"><label for="jwtHeader">Header</label><button type="button" data-copy="jwtHeader">Copiar</button></div>
-            <textarea id="jwtHeader" class="medium" readonly spellcheck="false"></textarea>
-          </div>
-          <div class="pane">
-            <div class="pane-head"><label for="jwtPayload">Payload</label><button type="button" data-copy="jwtPayload">Copiar</button></div>
-            <textarea id="jwtPayload" class="medium" readonly spellcheck="false"></textarea>
-          </div>
-        </div>
-        <div class="field">
-          <label for="jwtSecret">Segredo para verificar a assinatura</label>
-          <input id="jwtSecret" type="password" autocomplete="off" spellcheck="false">
-          <span class="status" id="jwtSigStatus" role="status"></span>
-        </div>
-      </section>
+    <section class="block alt" id="contribuicoes">
+      <div class="wrap">
+        <header class="block-head">
+          <h2>Contribuições open source</h2>
+          <p>Pull requests de minha autoria mergeados em repositórios de terceiros. Lista coletada automaticamente do GitHub.</p>
+        </header>
+        <ul class="rows" id="contribList"></ul>
+        <p class="actions">
+          <button class="btn" id="contribMore" type="button" hidden>Mostrar todas</button>
+          <a class="btn" href="https://github.com/zanarellidev">Perfil completo no GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
 
-      <section class="view" id="view-codec" hidden>
-        <header><h1>Base64 e URL</h1><p>Codifica e decodifica texto UTF-8.</p></header>
-        <div class="toolbar">
-          <div class="segmented" role="group" aria-label="Codificação" data-group="codecType">
-            <button type="button" data-value="b64" aria-pressed="true">Base64</button>
-            <button type="button" data-value="url" aria-pressed="false">URL</button>
-          </div>
-          <div class="segmented" role="group" aria-label="Direção" data-group="codecDir">
-            <button type="button" data-value="encode" aria-pressed="true">Codificar</button>
-            <button type="button" data-value="decode" aria-pressed="false">Decodificar</button>
-          </div>
-          <button class="btn" id="codecSwap" type="button">Inverter</button>
-          <span class="status" id="codecStatus" role="status"></span>
-        </div>
-        <div class="panes">
-          <div class="pane">
-            <div class="pane-head"><label for="codecIn">Entrada</label><button type="button" data-clear="codecIn">Limpar</button></div>
-            <textarea id="codecIn" spellcheck="false"></textarea>
-          </div>
-          <div class="pane">
-            <div class="pane-head"><label for="codecOut">Saída</label><button type="button" data-copy="codecOut">Copiar</button></div>
-            <textarea id="codecOut" readonly spellcheck="false"></textarea>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="view-hash" hidden>
-        <header><h1>Hash</h1><p>SHA de um texto ou arquivo. O arquivo não sai do seu computador.</p></header>
-        <div class="pane">
-          <div class="pane-head"><label for="hashIn">Texto</label><button type="button" data-clear="hashIn">Limpar</button></div>
-          <textarea id="hashIn" class="short" spellcheck="false"></textarea>
-        </div>
-        <div class="toolbar">
-          <label class="btn file">Escolher arquivo<input type="file" id="hashFile"></label>
-          <span class="status" id="hashStatus" role="status"></span>
-        </div>
-        <div class="rows" id="hashRows"></div>
-        <div class="field">
-          <label for="hashExpected">Comparar com um hash esperado</label>
-          <input id="hashExpected" type="text" autocomplete="off" spellcheck="false">
-          <span class="status" id="hashMatch" role="status"></span>
-        </div>
-      </section>
-
-      <section class="view" id="view-uuid" hidden>
-        <header><h1>UUID</h1><p>UUID v4 gerado pela Web Crypto API.</p></header>
-        <div class="toolbar">
-          <label class="inline" for="uuidCount">Quantidade</label>
-          <input id="uuidCount" type="number" min="1" max="100" value="5">
-          <button class="btn primary" id="uuidBtn" type="button">Gerar</button>
-        </div>
-        <div class="pane">
-          <div class="pane-head"><label for="uuidOut">Resultado</label><button type="button" data-copy="uuidOut">Copiar</button></div>
-          <textarea id="uuidOut" readonly spellcheck="false"></textarea>
-        </div>
-      </section>
-
-      <section class="view" id="view-regex" hidden>
-        <header><h1>Regex</h1><p>Expressões regulares JavaScript com grupos de captura.</p></header>
-        <div class="pattern">
-          <span aria-hidden="true">/</span>
-          <input id="rxPattern" type="text" aria-label="Padrão" placeholder="CVE-(\d{4})-(\d+)" autocomplete="off" spellcheck="false">
-          <span aria-hidden="true">/</span>
-          <input id="rxFlags" type="text" aria-label="Flags" value="g" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="toolbar"><span class="status" id="rxStatus" role="status"></span></div>
-        <div class="panes">
-          <div class="pane">
-            <div class="pane-head"><label for="rxText">Texto</label><button type="button" data-clear="rxText">Limpar</button></div>
-            <textarea id="rxText" spellcheck="false"></textarea>
-          </div>
-          <div class="pane">
-            <div class="pane-head"><span>Destaque</span></div>
-            <div class="preview" id="rxPreview"></div>
-          </div>
-        </div>
-        <ol class="matches" id="rxMatches"></ol>
-      </section>
-
-      <section class="view" id="view-time" hidden>
-        <header><h1>Timestamp</h1><p>Unix epoch em segundos ou milissegundos, e datas ISO 8601.</p></header>
-        <div class="toolbar">
-          <input id="tsIn" type="text" aria-label="Timestamp ou data" placeholder="1795902000 ou 2026-11-28T19:00:00Z" autocomplete="off" spellcheck="false">
-          <button class="btn" id="tsNow" type="button">Agora</button>
-          <span class="status" id="tsStatus" role="status"></span>
-        </div>
-        <div class="rows" id="tsRows"></div>
-      </section>
-
-      <section class="view" id="view-leituras" hidden>
-        <header><h1>Leituras</h1><p id="readsMeta">Engenharia de software, atualizado diariamente.</p></header>
-        <div class="toolbar">
-          <div class="segmented" role="group" aria-label="Categoria" id="readTabs" data-group="readCat"></div>
-          <input id="readSearch" type="search" aria-label="Buscar leituras" placeholder="Buscar">
-        </div>
-        <ul class="reads" id="readList"></ul>
-        <button class="btn more" id="moreBtn" type="button" hidden>Mostrar mais</button>
-      </section>
-
-      <section class="view" id="view-referencia" hidden>
-        <header><h1>Referência</h1><p>Comandos do dia a dia.</p></header>
-        <div class="snippet">
-          <div class="pane-head"><h2>Certificado TLS</h2><button type="button" data-copy-pre>Copiar</button></div>
-<pre><span class="c"># emissor, validade e SANs</span>
-echo | openssl s_client -connect host:443 -servername host 2&gt;/dev/null \
-  | openssl x509 -noout -issuer -dates -ext subjectAltName</pre>
-        </div>
-        <div class="snippet">
-          <div class="pane-head"><h2>DNS</h2><button type="button" data-copy-pre>Copiar</button></div>
-<pre><span class="c"># consultar um resolvedor específico</span>
-dig +short A dominio.dev @1.1.1.1
-dig +short CNAME www.dominio.dev
-dig +trace dominio.dev</pre>
-        </div>
-        <div class="snippet">
-          <div class="pane-head"><h2>Kubernetes</h2><button type="button" data-copy-pre>Copiar</button></div>
-<pre>kubectl get pods -A -o wide
-kubectl logs -n ns deploy/app --tail=200 -f
-kubectl rollout restart -n ns deploy/app
-kubectl port-forward -n ns svc/app 8080:80</pre>
-        </div>
-        <div class="snippet">
-          <div class="pane-head"><h2>Git</h2><button type="button" data-copy-pre>Copiar</button></div>
-<pre>git log --oneline --graph -n 20
-git pull --rebase --autostash
-git commit --fixup=&lt;sha&gt; &amp;&amp; git rebase -i --autosquash main
-git restore --staged arquivo</pre>
-        </div>
-        <div class="snippet">
-          <div class="pane-head"><h2>HTTP</h2><button type="button" data-copy-pre>Copiar</button></div>
-<pre><span class="c"># tempos de conexão</span>
-curl -so /dev/null -w "dns %{time_namelookup}  tls %{time_appconnect}  total %{time_total}\n" https://host</pre>
-        </div>
-        <div class="snippet">
-          <div class="pane-head"><h2>Processos e portas</h2><button type="button" data-copy-pre>Copiar</button></div>
-<pre>lsof -iTCP -sTCP:LISTEN -nP
-ss -tlnp
-ps aux --sort=-%mem | head</pre>
-        </div>
-      </section>
-
-      <footer>
-        <span>&copy; 2026 Raphael Zanarelli</span>
-        <a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
-        <a href="https://github.com/zanarellidev/zanarelli.dev">Código</a>
-      </footer>
-    </main>
-  </div>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Raphael Zanarelli</span>
+      <a href="https://zanarelli.tech">zanarelli.tech</a>
+      <a href="https://zanarellidev.github.io">Currículo</a>
+      <a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
+      <a href="https://github.com/zanarellidev/zanarelli.dev">Código</a>
+    </div>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>
 </html>

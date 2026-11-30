@@ -29,6 +29,8 @@ jobs:
           pip install --no-cache-dir --require-hashes
           --only-binary :all: -r requirements.txt
       - name: Collect and validate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python "$(python -c 'import json; print(json.load(open("deploy/site.json"))["feed"])')"
           python deploy/pipeline.py check-data
