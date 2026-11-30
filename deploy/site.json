@@ -1,0 +1,22 @@
+{
+  "url": "https://zanarelli.dev",
+  "feed": "scripts/update_dev_feed.py",
+  "publish": [
+    "index.html",
+    "assets",
+    ".well-known",
+    "robots.txt",
+    "sitemap.xml"
+  ],
+  "restore_also": [],
+  "data": {
+    "path": "data/dev-feed.json",
+    "min_items": 5,
+    "item_keys": ["title", "url", "source", "category", "published_iso"]
+  },
+  "smoke": [
+    "<section class=\"view\" id=\"view-json\">",
+    "id=\"tsRows\"><div class=\"row\">",
+    "id=\"readList\"><li><a href=\"https?://"
+  ]
+}
