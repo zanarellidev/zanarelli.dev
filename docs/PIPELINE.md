@@ -2,7 +2,7 @@
 
 `main` é o estado desejado de produção. Todo deploy parte de um commit de `main`, e toda correção, inclusive rollback, é um commit em `main`.
 
-Este arquivo, `deploy/pipeline.py` e os workflows são iguais em `zanarelli.dev` e `zanarelli.tech`. O que muda por site fica em `deploy/site.json`. Altere os dois repositórios juntos.
+Este arquivo, `deploy/pipeline.py` e os workflows são iguais em `zanarelli.dev` e `zanarelli.tech`. O que muda por site fica em `deploy/site.json`. Altere os dois repositórios juntos. Exceção: o `feed.yml` do `zanarelli.dev` entrega o `GITHUB_TOKEN` ao coletor, que consulta as contribuições pela API do GitHub.
 
 ## Fluxo
 
