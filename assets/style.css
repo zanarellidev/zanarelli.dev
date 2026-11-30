@@ -108,7 +108,7 @@ input[type="search"] { width: min(260px, 100%); min-height: 36px; padding: 0 12p
 .rows a:hover .title { color: var(--accent); }
 .origin { overflow: hidden; color: var(--muted); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .title { font-weight: 500; overflow-wrap: anywhere; }
-.summary { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.summary { margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #contribList a { grid-template-columns: 270px minmax(0, 1fr) 130px; }
 .when { color: var(--muted); font-size: 13px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .empty { padding: 24px 4px; color: var(--muted); }

@@ -166,7 +166,7 @@
   });
   $('prompts').addEventListener('click', (event) => {
     const button = event.target.closest('.copy');
-    if (button) copyPrompt(button);
+    if (button) copyPrompt(button).catch(console.error);
   });
   $('radarTabs').addEventListener('click', (event) => {
     const button = event.target.closest('button');
@@ -184,5 +184,5 @@
     renderRadar();
   });
 
-  load();
+  load().catch(console.error);
 })();

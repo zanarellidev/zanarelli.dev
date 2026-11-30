@@ -98,43 +98,44 @@ def is_safe_http_url(url: str) -> bool:
         return False
 
 
+def summarize(entry: Any, title: str) -> str:
+    raw = entry.get("summary") or entry.get("description") or ""
+    # Some feeds open the summary by repeating the title.
+    return strip_html(strip_html(raw, 600).removeprefix(title).strip(), 240)
+
+
+def to_item(entry: Any, meta: Dict[str, Any], now_ts: float) -> Dict[str, Any] | None:
+    """Return the published form of a feed entry, or None when it does not belong in the radar."""
+    release = meta.get("release", False)
+    title = strip_html(entry.get("title", ""), 200)
+    link = (entry.get("link") or "").strip()
+    ts = parse_ts(entry)
+    if not title or not is_safe_http_url(link) or not now_ts - MAX_AGE_SECONDS <= ts <= now_ts + 3600:
+        return None
+    if release:
+        if PRERELEASE.search(title):
+            return None
+        title = f"{meta['name']} {title.removeprefix('Release ')}"
+    return {
+        "title": title,
+        "url": link,
+        "source": meta["name"],
+        "category": meta["category"],
+        "published_ts": ts,
+        "published_iso": datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        # Release notes are long change lists that say little in two lines.
+        "summary": "" if release else summarize(entry, title),
+        "hash": hashlib.sha256(link.split("?", 1)[0].rstrip("/").encode()).hexdigest()[:16],
+    }
+
+
 def fetch_feed(meta: Dict[str, Any]) -> List[Dict[str, Any]]:
     req = urllib.request.Request(meta["url"], headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=12) as resp:
         raw_bytes = resp.read(4 * 1024 * 1024)
-    parsed = feedparser.parse(raw_bytes)
-    out = []
     now_ts = time.time()
-    for entry in parsed.entries[:20]:
-        title = strip_html(entry.get("title", ""), 200)
-        link = (entry.get("link") or "").strip()
-        if not title or not is_safe_http_url(link):
-            continue
-        if meta.get("release"):
-            if PRERELEASE.search(title):
-                continue
-            title = f"{meta['name']} {title.removeprefix('Release ')}"
-        ts = parse_ts(entry)
-        if ts > now_ts + 3600 or ts < now_ts - MAX_AGE_SECONDS:
-            continue
-        raw_sum = "" if meta.get("release") else entry.get("summary") or entry.get("description") or ""
-        if meta["name"] == "Hacker News" and "Comments URL:" in raw_sum:
-            raw_sum = ""
-        cleaned_sum = strip_html(raw_sum, 600).removeprefix(title).strip()
-        cleaned_sum = strip_html(cleaned_sum, 240)
-        if cleaned_sum.lower() in {"comments", "comment"} or cleaned_sum == title:
-            cleaned_sum = ""
-        out.append({
-            "title": title,
-            "url": link,
-            "source": meta["name"],
-            "category": meta["category"],
-            "published_ts": ts,
-            "published_iso": datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "summary": cleaned_sum,
-            "hash": hashlib.sha256(link.split("?", 1)[0].rstrip("/").encode()).hexdigest()[:16],
-        })
-    return out
+    items = (to_item(entry, meta, now_ts) for entry in feedparser.parse(raw_bytes).entries[:20])
+    return [item for item in items if item]
 
 
 def parse_contributions(nodes: List[Dict[str, Any]]) -> List[Dict[str, str]]:
