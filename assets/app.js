@@ -1,262 +1,443 @@
+'use strict';
+
 const $ = (id) => document.getElementById(id);
-const setStatus = (id, msg, kind) => {
-  const el = $(id);
-  el.textContent = msg;
-  el.className = 'status' + (kind ? ' ' + kind : '');
-};
 
-const tabs = [...document.querySelectorAll('#toolList button')];
-function selectTool(name) {
-  if (!tabs.some(t => t.dataset.tool === name)) return false;
-  tabs.forEach(t => {
-    const on = t.dataset.tool === name;
-    t.classList.toggle('active', on);
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-  });
-  document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'tool-' + name));
-  return true;
+function el(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
 }
-$('toolList').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-tool]');
-  if (!b) return;
-  selectTool(b.dataset.tool);
-  history.replaceState(null, '', '#' + b.dataset.tool);
-});
-$('toolList').addEventListener('keydown', (e) => {
-  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-  const i = tabs.indexOf(document.activeElement);
-  if (!step || i < 0) return;
-  e.preventDefault();
-  const next = tabs[(i + step + tabs.length) % tabs.length];
-  next.focus();
-  next.click();
-});
-// #jwt, #regex, ... open the matching tool.
-function openFromHash() {
-  if (selectTool(location.hash.slice(1))) $('ferramentas').scrollIntoView();
-}
-window.addEventListener('hashchange', openFromHash);
-openFromHash();
 
-function copyText(value, btn) {
+function setStatus(id, message, kind) {
+  $(id).textContent = message;
+  $(id).className = 'status' + (kind ? ' ' + kind : '');
+}
+
+function copyText(value, button) {
   if (!value) return;
-  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
-  const flash = (msg) => {
-    btn.textContent = msg;
-    setTimeout(() => { btn.textContent = label; }, 1200);
+  const label = button.dataset.label || (button.dataset.label = button.textContent);
+  const flash = (text) => {
+    button.textContent = text;
+    setTimeout(() => { button.textContent = label; }, 1200);
   };
   if (!navigator.clipboard) return flash('Indisponível');
   navigator.clipboard.writeText(value).then(() => flash('Copiado'), () => flash('Falhou'));
 }
 
+// Label/value lines with a copy button each.
+function renderRows(container, rows) {
+  container.replaceChildren(...rows.map(([label, value]) => {
+    const copy = el('button', { type: 'button', textContent: 'Copiar', disabled: !value });
+    copy.addEventListener('click', () => copyText(value, copy));
+    return el('div', { className: 'row' },
+      el('span', { textContent: label }),
+      el('code', { textContent: value || '—' }),
+      copy);
+  }));
+}
+
+// Segmented controls: one pressed button per group.
+const choice = (group) => document.querySelector(`[data-group="${group}"] [aria-pressed="true"]`).dataset.value;
+function press(group, value) {
+  document.querySelectorAll(`[data-group="${group}"] button`)
+    .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+}
+const onChoice = {};
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  const group = button.closest('[data-group]');
+  if (group) {
+    press(group.dataset.group, button.dataset.value);
+    onChoice[group.dataset.group]?.();
+  } else if (button.dataset.copy) {
+    copyText($(button.dataset.copy).value, button);
+  } else if (button.dataset.clear) {
+    const field = $(button.dataset.clear);
+    field.value = '';
+    field.dispatchEvent(new Event('input'));
+    field.focus();
+  } else if (button.hasAttribute('data-copy-pre')) {
+    copyText(button.closest('.snippet').querySelector('pre').textContent, button);
+  }
+});
+
+const relative = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
+function timeAgo(date) {
+  const seconds = (date.getTime() - Date.now()) / 1000;
+  const units = [['year', 31536000], ['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60]];
+  const [unit, size] = units.find(([, s]) => Math.abs(seconds) >= s) || ['second', 1];
+  return relative.format(Math.round(seconds / size), unit);
+}
+const localDate = (date) => date.toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'medium' });
+
+/* Views: one section at a time, addressed by the URL hash. */
+const views = [...document.querySelectorAll('.view')].map(v => v.id.slice('view-'.length));
+function showView() {
+  const hash = location.hash.slice(1);
+  const name = views.includes(hash) ? hash : 'json';
+  views.forEach(v => { $('view-' + v).hidden = v !== name; });
+  document.querySelectorAll('#sidebar a').forEach(a => {
+    const current = a.hash === '#' + name;
+    if (current) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+    if (current) {
+      document.title = name === 'json' && !hash ? 'zanarelli.dev' : a.textContent + ' · zanarelli.dev';
+      a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showView);
+document.querySelector('.skip').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('conteudo').focus();
+});
+
+/* JSON */
 // JSON.parse silently rounds integers beyond 2^53; tell the user.
-function hasUnsafeInteger(src) {
-  const bare = src.replace(/"(?:[^"\\]|\\.)*"/g, '""');
+function hasUnsafeInteger(source) {
+  const bare = source.replace(/"(?:[^"\\]|\\.)*"/g, '""');
   return (bare.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) || [])
     .some(n => /^-?\d+$/.test(n) && !Number.isSafeInteger(Number(n)));
 }
-
-function fmtJson(sp) {
-  const src = $('jsonIn').value;
+function jsonErrorMessage(source, error) {
+  const message = 'JSON inválido: ' + error.message;
+  const position = /position (\d+)/.exec(error.message);
+  if (!position || /line \d+/.test(error.message)) return message;
+  const before = source.slice(0, Number(position[1])).split('\n');
+  return `${message} (linha ${before.length}, coluna ${before.at(-1).length + 1})`;
+}
+function formatJson() {
+  const source = $('jsonIn').value;
+  $('jsonOut').value = '';
+  if (!source.trim()) return setStatus('jsonStatus', '');
   try {
-    const o = JSON.parse(src);
-    $('jsonOut').value = sp ? JSON.stringify(o, null, sp) : JSON.stringify(o);
-    if (hasUnsafeInteger(src)) setStatus('jsonStatus', 'válido, mas há inteiros acima de 2^53 que perderam precisão', 'err');
-    else setStatus('jsonStatus', 'válido', 'ok');
-  } catch (e) {
-    $('jsonOut').value = '';
-    setStatus('jsonStatus', e.message, 'err');
+    $('jsonOut').value = JSON.stringify(JSON.parse(source), null, Number(choice('jsonIndent')));
+  } catch (error) {
+    return setStatus('jsonStatus', jsonErrorMessage(source, error), 'err');
   }
+  if (hasUnsafeInteger(source)) return setStatus('jsonStatus', 'Válido, mas inteiros acima de 2^53 perderam precisão', 'err');
+  const bytes = new TextEncoder().encode($('jsonOut').value).length;
+  setStatus('jsonStatus', `Válido · ${bytes.toLocaleString('pt-BR')} bytes`, 'ok');
+}
+$('jsonIn').addEventListener('input', formatJson);
+onChoice.jsonIndent = formatJson;
+
+/* Base64 */
+const utf8 = new TextEncoder();
+// Accepts standard and URL-safe Base64.
+function base64ToBytes(text) {
+  let s = text.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  s += '='.repeat((4 - s.length % 4) % 4);
+  try { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+  catch { throw new Error('Base64 inválido'); }
+}
+function base64ToText(text) {
+  const bytes = base64ToBytes(text);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch { throw new Error('O conteúdo não é texto UTF-8'); }
+}
+function bytesToBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
 }
 
-// Accepts standard and URL-safe Base64; throws on bytes that are not UTF-8 text.
-function b64Decode(s) {
-  s = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
-  s += '='.repeat((4 - s.length % 4) % 4);
-  let bytes;
-  try { bytes = Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
-  catch { throw new Error('Base64 inválido'); }
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
-  catch { throw new Error('conteúdo não é texto UTF-8'); }
-}
+/* JWT */
+const HMAC = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' };
+let jwt = null;
 
 function decodeJwt() {
+  jwt = null;
   $('jwtHeader').value = '';
   $('jwtPayload').value = '';
-  const parts = $('jwtIn').value.trim().replace(/^Bearer\s+/i, '').split('.');
-  if (parts.length !== 3) return setStatus('jwtStatus', 'formato inválido: um JWT tem 3 partes separadas por ponto', 'err');
+  $('jwtClaims').hidden = true;
+  const token = $('jwtIn').value.trim().replace(/^Bearer\s+/i, '');
+  verifyJwt();
+  if (!token) return setStatus('jwtStatus', '');
+  const parts = token.split('.');
+  if (parts.length !== 3) return setStatus('jwtStatus', 'Formato inválido: um JWT tem 3 partes separadas por ponto', 'err');
+  let header, payload;
   try {
-    const h = JSON.parse(b64Decode(parts[0]));
-    const p = JSON.parse(b64Decode(parts[1]));
-    $('jwtHeader').value = JSON.stringify(h, null, 2);
-    $('jwtPayload').value = JSON.stringify(p, null, 2);
-    const now = Date.now() / 1000;
-    const when = (t) => new Date(t * 1000).toLocaleString('pt-BR');
-    if (typeof p?.exp === 'number' && now >= p.exp) setStatus('jwtStatus', 'expirado em ' + when(p.exp), 'err');
-    else if (typeof p?.nbf === 'number' && now < p.nbf) setStatus('jwtStatus', 'válido somente a partir de ' + when(p.nbf), 'err');
-    else if (typeof p?.exp === 'number') setStatus('jwtStatus', 'expira em ' + when(p.exp), 'ok');
-    else setStatus('jwtStatus', 'sem claim exp', '');
-  } catch (e) { setStatus('jwtStatus', e.message, 'err'); }
-}
-
-function bytesToB64(bytes) {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    header = JSON.parse(base64ToText(parts[0]));
+    payload = JSON.parse(base64ToText(parts[1]));
+  } catch (error) {
+    return setStatus('jwtStatus', 'Não foi possível decodificar: ' + error.message, 'err');
   }
-  return btoa(bin);
+  jwt = { header, signed: parts[0] + '.' + parts[1], signature: parts[2] };
+  $('jwtHeader').value = JSON.stringify(header, null, 2);
+  $('jwtPayload').value = JSON.stringify(payload, null, 2);
+
+  const names = { iat: 'Emitido', nbf: 'Válido a partir de', exp: 'Expira' };
+  const dated = Object.keys(names).filter(k => Number.isFinite(payload?.[k]) && !isNaN(new Date(payload[k] * 1000)));
+  $('jwtClaims').hidden = !dated.length;
+  $('jwtClaims').replaceChildren(...dated.map(k => {
+    const date = new Date(payload[k] * 1000);
+    return el('div', { className: 'row' },
+      el('dt', { textContent: names[k] }),
+      el('dd', { textContent: `${localDate(date)} (${timeAgo(date)})` }));
+  }));
+
+  const now = Date.now() / 1000;
+  if (dated.includes('exp') && now >= payload.exp) setStatus('jwtStatus', 'Token expirado', 'err');
+  else if (dated.includes('nbf') && now < payload.nbf) setStatus('jwtStatus', 'Token ainda não é válido', 'err');
+  else if (dated.includes('exp')) setStatus('jwtStatus', 'Dentro da validade', 'ok');
+  else setStatus('jwtStatus', 'Sem claim exp');
+  verifyJwt();
 }
 
-function runCodec(m) {
-  const v = $('codecIn').value;
+let verification = 0;
+async function verifyJwt() {
+  const run = ++verification;
+  const secret = $('jwtSecret').value;
+  if (!jwt || !secret) return setStatus('jwtSigStatus', '');
+  const hash = HMAC[jwt.header?.alg];
+  if (!hash) return setStatus('jwtSigStatus', 'Verificação disponível apenas para HS256, HS384 e HS512');
+  let valid = false;
   try {
-    let r = '';
-    if (m === 'b64e') r = bytesToB64(new TextEncoder().encode(v));
-    if (m === 'b64d') r = b64Decode(v);
-    if (m === 'urle') r = encodeURIComponent(v);
-    if (m === 'urld') r = decodeURIComponent(v);
-    $('codecOut').value = r;
-    setStatus('codecStatus', '', '');
-  } catch (e) {
-    $('codecOut').value = '';
-    setStatus('codecStatus', e.message, 'err');
-  }
+    const key = await crypto.subtle.importKey('raw', utf8.encode(secret), { name: 'HMAC', hash }, false, ['verify']);
+    valid = await crypto.subtle.verify('HMAC', key, base64ToBytes(jwt.signature), utf8.encode(jwt.signed));
+  } catch { /* malformed signature counts as invalid */ }
+  if (run !== verification) return;
+  setStatus('jwtSigStatus', valid ? 'Assinatura válida' : 'Assinatura inválida', valid ? 'ok' : 'err');
 }
+$('jwtIn').addEventListener('input', decodeJwt);
+$('jwtSecret').addEventListener('input', verifyJwt);
 
-const hex = (buf) => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-$('hashIn').addEventListener('input', async () => {
-  const v = $('hashIn').value;
-  if (!v) { $('sha256Out').value = ''; $('sha512Out').value = ''; return; }
-  const d = new TextEncoder().encode(v);
-  const [a, b] = await Promise.all(['SHA-256', 'SHA-512'].map(alg => crypto.subtle.digest(alg, d)));
-  if ($('hashIn').value !== v) return; // a newer keystroke owns the output
-  $('sha256Out').value = hex(a);
-  $('sha512Out').value = hex(b);
+/* Base64 and URL */
+const CODECS = {
+  b64: { encode: (v) => bytesToBase64(utf8.encode(v)), decode: base64ToText },
+  url: {
+    encode: encodeURIComponent,
+    decode: (v) => {
+      try { return decodeURIComponent(v); }
+      catch { throw new Error('Sequência % inválida'); }
+    }
+  }
+};
+function runCodec() {
+  const value = $('codecIn').value;
+  $('codecOut').value = '';
+  setStatus('codecStatus', '');
+  if (!value) return;
+  try { $('codecOut').value = CODECS[choice('codecType')][choice('codecDir')](value); }
+  catch (error) { setStatus('codecStatus', error.message, 'err'); }
+}
+$('codecIn').addEventListener('input', runCodec);
+onChoice.codecType = onChoice.codecDir = runCodec;
+$('codecSwap').addEventListener('click', () => {
+  if (!$('codecOut').value) return;
+  $('codecIn').value = $('codecOut').value;
+  press('codecDir', choice('codecDir') === 'encode' ? 'decode' : 'encode');
+  runCodec();
 });
 
-function genUuid() { $('uuidOut').value = crypto.randomUUID(); }
-genUuid();
+/* Hash */
+const ALGORITHMS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'];
+const MAX_FILE = 256 * 1024 * 1024;
+const hex = (buffer) => Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, '0')).join('');
+let hashes = [], hashRun = 0;
 
-function runRegex() {
-  const pat = $('rxPattern').value, flags = $('rxFlags').value, txt = $('rxText').value;
-  if (!pat) { $('rxOut').value = ''; return setStatus('rxStatus', '', ''); }
+function showHashes(values) {
+  hashes = values;
+  renderRows($('hashRows'), ALGORITHMS.map((name, i) => [name, values[i] || '']));
+  compareHash();
+}
+function compareHash() {
+  const expected = $('hashExpected').value.trim().toLowerCase();
+  if (!expected || !hashes.length) return setStatus('hashMatch', '');
+  const found = hashes.indexOf(expected);
+  if (found < 0) setStatus('hashMatch', 'Não confere com nenhum dos hashes', 'err');
+  else setStatus('hashMatch', 'Confere com ' + ALGORITHMS[found], 'ok');
+}
+// A newer input always owns the output, however long older digests take.
+async function digest(read, status) {
+  const run = ++hashRun;
+  showHashes([]);
+  setStatus('hashStatus', status && 'Calculando…');
   try {
-    const rx = new RegExp(pat, flags.includes('g') ? flags : flags + 'g');
-    const out = [];
-    let total = 0;
-    for (const m of txt.matchAll(rx)) {
-      total++;
-      if (out.length < 500) out.push(`${m.index}\t${m[0]}`);
-      if (total >= 5000) break;
-    }
-    $('rxOut').value = out.join('\n') + (total > 500 ? `\n... (${total - 500} omitidas)` : '');
-    setStatus('rxStatus', total + (total === 1 ? ' correspondência' : ' correspondências'), total ? 'ok' : '');
-  } catch (e) { setStatus('rxStatus', e.message, 'err'); }
+    const bytes = await read();
+    const values = await Promise.all(ALGORITHMS.map(a => crypto.subtle.digest(a, bytes)));
+    if (run !== hashRun) return;
+    showHashes(values.map(hex));
+    setStatus('hashStatus', status);
+  } catch {
+    if (run === hashRun) setStatus('hashStatus', 'Não foi possível calcular o hash', 'err');
+  }
+}
+$('hashIn').addEventListener('input', () => {
+  const value = $('hashIn').value;
+  $('hashFile').value = '';
+  if (value) return digest(async () => utf8.encode(value), '');
+  hashRun++;
+  showHashes([]);
+  setStatus('hashStatus', '');
+});
+$('hashFile').addEventListener('change', () => {
+  const file = $('hashFile').files[0];
+  if (!file) return;
+  $('hashIn').value = '';
+  if (file.size > MAX_FILE) {
+    hashRun++;
+    showHashes([]);
+    return setStatus('hashStatus', 'Arquivo acima de 256 MB', 'err');
+  }
+  digest(() => file.arrayBuffer(), `${file.name} · ${file.size.toLocaleString('pt-BR')} bytes`);
+});
+$('hashExpected').addEventListener('input', compareHash);
+
+/* UUID */
+function generateUuids() {
+  const count = Math.min(100, Math.max(1, Math.floor(Number($('uuidCount').value)) || 1));
+  $('uuidCount').value = count;
+  $('uuidOut').value = Array.from({ length: count }, () => crypto.randomUUID()).join('\n');
+}
+$('uuidBtn').addEventListener('click', generateUuids);
+
+/* Regex: runs in a worker so a runaway pattern cannot freeze the page. */
+const REGEX_TIMEOUT = 1000;
+let worker = null, regexTimer = 0;
+
+function stopRegex() {
+  clearTimeout(regexTimer);
+  worker?.terminate();
+  worker = null;
+}
+function renderMatches(text, matches, total) {
+  const preview = [];
+  let end = 0;
+  for (const m of matches) {
+    if (m.index < end || !m.value) continue;
+    preview.push(text.slice(end, m.index), el('mark', { textContent: m.value }));
+    end = m.index + m.value.length;
+  }
+  preview.push(text.slice(end));
+  $('rxPreview').replaceChildren(...preview);
+  $('rxMatches').replaceChildren(...matches.slice(0, 100).map(m => {
+    const groups = m.groups.map(([name, value]) => `${name}: ${value ?? '—'}`).join('   ');
+    return el('li', {},
+      el('code', { textContent: m.value || '(vazio)' }),
+      el('span', { textContent: `posição ${m.index}${groups ? '   ' + groups : ''}` }));
+  }));
+  const shown = total > 100 ? ' · primeiras 100 listadas' : '';
+  setStatus('rxStatus', `${total} ${total === 1 ? 'correspondência' : 'correspondências'}${shown}`, total ? 'ok' : '');
+}
+function runRegex() {
+  stopRegex();
+  const pattern = $('rxPattern').value, flags = $('rxFlags').value, text = $('rxText').value;
+  $('rxPreview').textContent = text;
+  $('rxMatches').replaceChildren();
+  if (!pattern) return setStatus('rxStatus', '');
+  worker = new Worker('/assets/regex-worker.js');
+  worker.onmessage = ({ data }) => {
+    stopRegex();
+    if (data.error) return setStatus('rxStatus', data.error, 'err');
+    renderMatches(text, data.matches, data.total);
+  };
+  worker.onerror = () => { stopRegex(); setStatus('rxStatus', 'Não foi possível executar a expressão', 'err'); };
+  regexTimer = setTimeout(() => {
+    stopRegex();
+    setStatus('rxStatus', 'Interrompido: a expressão levou mais de 1 segundo', 'err');
+  }, REGEX_TIMEOUT);
+  worker.postMessage({ pattern, flags, text });
 }
 ['rxPattern', 'rxFlags', 'rxText'].forEach(id => $(id).addEventListener('input', runRegex));
 
-function tsConvert() {
-  const v = $('tsIn').value.trim();
-  const clear = () => ['tsUnix', 'tsIso', 'tsLocal'].forEach(i => { $(i).value = ''; });
-  if (!v) { clear(); return setStatus('tsStatus', '', ''); }
-  const numeric = /^-?\d+$/.test(v);
+/* Timestamp */
+function convertTime() {
+  const value = $('tsIn').value.trim();
+  const numeric = /^-?\d+$/.test(value);
   // Epoch values of 1e11 or more are milliseconds (1e11 seconds is past year 5000).
-  const ms = numeric && Math.abs(Number(v)) >= 1e11;
-  const d = numeric ? new Date(ms ? Number(v) : Number(v) * 1000) : new Date(v);
-  if (isNaN(d.getTime())) { clear(); return setStatus('tsStatus', 'valor não reconhecido', 'err'); }
-  $('tsUnix').value = Math.floor(d.getTime() / 1000);
-  $('tsIso').value = d.toISOString();
-  $('tsLocal').value = d.toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'long' });
-  setStatus('tsStatus', numeric ? 'interpretado como ' + (ms ? 'milissegundos' : 'segundos') : '', '');
+  const millis = numeric && Math.abs(Number(value)) >= 1e11;
+  const date = numeric ? new Date(Number(value) * (millis ? 1 : 1000)) : new Date(value);
+  const valid = value !== '' && !isNaN(date.getTime());
+  renderRows($('tsRows'), [
+    ['Unix (s)', valid ? String(Math.floor(date.getTime() / 1000)) : ''],
+    ['Unix (ms)', valid ? String(date.getTime()) : ''],
+    ['ISO 8601 (UTC)', valid ? date.toISOString() : ''],
+    ['Horário local', valid ? localDate(date) : ''],
+    ['Relativo', valid ? timeAgo(date) : '']
+  ]);
+  if (value && !valid) return setStatus('tsStatus', 'Valor não reconhecido', 'err');
+  setStatus('tsStatus', valid && numeric ? 'Lido como ' + (millis ? 'milissegundos' : 'segundos') : '');
 }
-function tsNow() { $('tsIn').value = Math.floor(Date.now() / 1000); tsConvert(); }
-$('tsIn').addEventListener('input', tsConvert);
+function timeNow() {
+  $('tsIn').value = Math.floor(Date.now() / 1000);
+  convertTime();
+}
+$('tsIn').addEventListener('input', convertTime);
+$('tsNow').addEventListener('click', timeNow);
 
-// Action delegation (avoids inline onclick handlers for strict CSP)
-document.getElementById('ferramentas').addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-act]');
-  if (!btn) return;
-  const act = btn.dataset.act;
-  if (act === 'fmtJson') fmtJson(Number(btn.dataset.arg || 0));
-  else if (act === 'copy') copyText($(btn.dataset.target).value, btn);
-  else if (act === 'decodeJwt') decodeJwt();
-  else if (act === 'codec') runCodec(btn.dataset.arg);
-  else if (act === 'genUuid') genUuid();
-  else if (act === 'tsNow') tsNow();
-});
+/* Reading list */
+const CATEGORIES = [
+  ['software', 'Software', ['software']],
+  ['cloud', 'Cloud e infra', ['cloud', 'infra']],
+  ['systems', 'Sistemas', ['systems']],
+  ['architecture', 'Arquitetura', ['architecture']]
+];
+const PAGE = 20;
+let reads = [], limit = PAGE;
 
-$('referencia').addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-copy-pre]');
-  if (btn) copyText(btn.closest('.ref-card').querySelector('pre').textContent, btn);
-});
-
-// Leituras
-const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const safeUrl = (u) => {
+function safeUrl(url) {
   try {
-    const p = new URL(String(u || ''));
-    return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#';
+    const parsed = new URL(String(url || ''));
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
   } catch { return '#'; }
-};
-// Epoch seconds from published_ts, falling back to "YYYY-MM-DD HH:MM UTC".
-const itemTs = (it) => {
-  if (Number.isFinite(it.published_ts)) return it.published_ts;
-  const t = Date.parse(String(it.published_iso || '').replace(' UTC', 'Z').replace(' ', 'T'));
-  return Number.isNaN(t) ? 0 : t / 1000;
-};
-const fmtDate = (ts) => {
-  if (!ts) return '';
-  const d = new Date(ts * 1000);
-  const h = (Date.now() - d.getTime()) / 36e5;
-  if (h < 1) return 'há menos de 1 h';
-  if (h < 24) return 'há ' + Math.floor(h) + ' h';
-  return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
-};
-// Aggregator feeds send placeholders such as "Comments" instead of a summary.
-const hasSummary = (it) => !['', 'comments', 'comment', 'read more'].includes(String(it.summary || '').trim().toLowerCase());
-let READS = [], cat = 'all', limit = 12;
+}
+// published_ts when present, else "YYYY-MM-DD HH:MM UTC".
+function publishedAt(item) {
+  if (Number.isFinite(item.published_ts)) return new Date(item.published_ts * 1000);
+  return new Date(String(item.published_iso || '').replace(' UTC', 'Z').replace(' ', 'T'));
+}
 function renderReads() {
-  const q = $('readSearch').value.trim().toLowerCase();
-  const list = READS.filter(it => {
-    const c = (it.category || '').toLowerCase();
-    if (cat === 'cloud' && !['cloud', 'infra'].includes(c)) return false;
-    if (cat !== 'all' && cat !== 'cloud' && c !== cat) return false;
-    if (!q) return true;
-    return [it.title, it.source, it.summary].join(' ').toLowerCase().includes(q);
-  });
-  const shown = list.slice(0, limit);
-  $('readList').innerHTML = shown.length ? shown.map(it => `
-    <li>
-      <div class="meta"><strong>${esc(it.source)}</strong>${esc(fmtDate(itemTs(it)))}</div>
-      <div>
-        <h4><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h4>
-        ${hasSummary(it) ? `<p>${esc(it.summary)}</p>` : ''}
-      </div>
-    </li>`).join('') : '<li class="empty">Nada encontrado.</li>';
+  const query = $('readSearch').value.trim().toLowerCase();
+  const category = CATEGORIES.find(c => c[0] === choice('readCat'));
+  const list = reads.filter(it =>
+    (!category || category[2].includes(it.category)) &&
+    (!query || `${it.title} ${it.source}`.toLowerCase().includes(query)));
+  $('readList').replaceChildren(...list.slice(0, limit).map(it => {
+    const date = publishedAt(it);
+    return el('li', {},
+      el('a', { href: safeUrl(it.url), target: '_blank', rel: 'noopener noreferrer', textContent: it.title }),
+      el('span', { textContent: it.source + (isNaN(date) ? '' : ' · ' + timeAgo(date)) }));
+  }));
+  if (!list.length) $('readList').append(el('li', { className: 'empty', textContent: 'Nada encontrado.' }));
   $('moreBtn').hidden = list.length <= limit;
 }
-$('readTabs').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-cat]');
-  if (!b) return;
-  document.querySelectorAll('#readTabs button').forEach(x => {
-    x.classList.toggle('active', x === b);
-    x.setAttribute('aria-pressed', String(x === b));
-  });
-  cat = b.dataset.cat; limit = 12; renderReads();
-});
-$('readSearch').addEventListener('input', () => { limit = 12; renderReads(); });
-$('moreBtn').addEventListener('click', () => { limit += 12; renderReads(); });
+// Only categories that have items get a button.
+function renderCategories() {
+  const present = CATEGORIES.filter(c => reads.some(it => c[2].includes(it.category)));
+  $('readTabs').replaceChildren(...[['all', 'Tudo'], ...present].map(([value, label]) => {
+    const button = el('button', { type: 'button', textContent: label });
+    button.dataset.value = value;
+    button.setAttribute('aria-pressed', String(value === 'all'));
+    return button;
+  }));
+}
+onChoice.readCat = () => { limit = PAGE; renderReads(); };
+$('readSearch').addEventListener('input', onChoice.readCat);
+$('moreBtn').addEventListener('click', () => { limit += PAGE; renderReads(); });
 
-fetch('/data/dev-feed.json', { cache: 'no-store' })
-  .then(r => {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  })
-  .then(d => {
-    READS = (d.items || []).sort((a, b) => itemTs(b) - itemTs(a));
-    const when = d.updated_at ? new Date(d.updated_at.replace(' UTC', 'Z').replace(' ', 'T')) : null;
-    $('readsMeta').textContent = `${d.feeds_total || ''} fontes` + (when && !isNaN(when) ? ` · atualizado em ${when.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}` : '');
+async function loadReads() {
+  try {
+    const response = await fetch('/data/dev-feed.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    reads = (data.items || []).sort((a, b) => (publishedAt(b) - publishedAt(a)) || 0);
+    const updated = publishedAt({ published_iso: data.updated_at });
+    if (!isNaN(updated)) $('readsMeta').textContent = `${reads.length} artigos · atualizado ${timeAgo(updated)}`;
+    renderCategories();
     renderReads();
-  })
-  .catch(() => { $('readList').innerHTML = '<li class="empty">Não foi possível carregar as leituras.</li>'; });
+  } catch {
+    $('readList').replaceChildren(el('li', { className: 'empty', textContent: 'Não foi possível carregar as leituras.' }));
+  }
+}
+
+showView();
+showHashes([]);
+generateUuids();
+timeNow();
+loadReads();

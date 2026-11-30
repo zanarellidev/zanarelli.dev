@@ -11,256 +11,235 @@
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/theme.js"></script>
+  <script src="/assets/app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="container">
-      <a class="wordmark" href="/"><b aria-hidden="true">z.</b>zanarelli<span>.dev</span></a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#ferramentas">Ferramentas</a>
-        <a href="#leituras">Leituras</a>
-        <a href="#referencia">Referência</a>
-        <a href="https://github.com/zanarellidev" class="hide-sm">GitHub</a>
-      </nav>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
-    </div>
+  <header class="topbar">
+    <a class="wordmark" href="/">zanarelli<span>.dev</span></a>
+    <nav aria-label="Sites">
+      <a href="https://zanarelli.tech">zanarelli.tech</a>
+      <a href="https://github.com/zanarellidev">GitHub</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
   </header>
 
-  <main id="conteudo">
-    <div class="intro">
-      <div class="container intro-grid">
-        <div>
-          <p class="eyebrow">Bancada do desenvolvedor</p>
-          <h1>Ferramentas e leituras para quem escreve software.</h1>
-          <p class="lead">Utilitários que rodam no seu navegador, uma seleção diária do que está sendo publicado em engenharia e uma referência curta de comandos do dia a dia.</p>
-          <div class="cta">
-            <a class="btn primary" href="#ferramentas">Abrir ferramentas</a>
-            <a class="btn" href="#leituras">Ver leituras</a>
+  <div class="shell">
+    <nav class="sidebar" id="sidebar" aria-label="Seções">
+      <p>Ferramentas</p>
+      <a href="#json">JSON</a>
+      <a href="#jwt">JWT</a>
+      <a href="#codec">Base64 e URL</a>
+      <a href="#hash">Hash</a>
+      <a href="#uuid">UUID</a>
+      <a href="#regex">Regex</a>
+      <a href="#time">Timestamp</a>
+      <p>Consulta</p>
+      <a href="#leituras">Leituras</a>
+      <a href="#referencia">Referência</a>
+    </nav>
+
+    <main id="conteudo" tabindex="-1">
+      <noscript><p>Este site precisa de JavaScript. As ferramentas rodam apenas no seu navegador.</p></noscript>
+
+      <section class="view" id="view-json" hidden>
+        <header><h1>JSON</h1><p>Valida e formata enquanto você digita.</p></header>
+        <div class="toolbar">
+          <div class="segmented" role="group" aria-label="Formato" data-group="jsonIndent">
+            <button type="button" data-value="2" aria-pressed="true">2 espaços</button>
+            <button type="button" data-value="4" aria-pressed="false">4 espaços</button>
+            <button type="button" data-value="0" aria-pressed="false">Minificar</button>
           </div>
-          <ul class="facts">
-            <li>Processamento local</li>
-            <li>Sem rastreadores</li>
-            <li>Código aberto</li>
-          </ul>
+          <span class="status" id="jsonStatus" role="status"></span>
         </div>
-        <ul class="launcher" aria-label="Atalhos de ferramentas">
-          <li><a href="#json"><code>{ }</code><strong>JSON</strong><span>Formatar e validar</span></a></li>
-          <li><a href="#jwt"><code>jwt</code><strong>JWT</strong><span>Inspecionar tokens</span></a></li>
-          <li><a href="#codec"><code>b64</code><strong>Base64 / URL</strong><span>Codificar e decodificar</span></a></li>
-          <li><a href="#hash"><code>#</code><strong>Hash e UUID</strong><span>SHA-2 e UUID v4</span></a></li>
-          <li><a href="#regex"><code>.*</code><strong>Regex</strong><span>Testar em tempo real</span></a></li>
-          <li><a href="#time"><code>t</code><strong>Timestamp</strong><span>Epoch e ISO 8601</span></a></li>
-        </ul>
-      </div>
-    </div>
-
-    <section class="block" id="ferramentas">
-      <div class="container">
-        <div class="block-head">
-          <h2>Ferramentas</h2>
-          <span class="aside">Processamento local. Nenhum dado é enviado.</span>
-        </div>
-
-        <div class="tools">
-          <div class="tool-list" id="toolList" role="tablist" aria-label="Ferramentas">
-            <button id="tab-json" role="tab" aria-controls="tool-json" aria-selected="true" tabindex="0" class="active" data-tool="json" type="button">JSON<small>Formatar e validar</small></button>
-            <button id="tab-jwt" role="tab" aria-controls="tool-jwt" aria-selected="false" tabindex="-1" data-tool="jwt" type="button">JWT<small>Header e payload</small></button>
-            <button id="tab-codec" role="tab" aria-controls="tool-codec" aria-selected="false" tabindex="-1" data-tool="codec" type="button">Base64 / URL<small>Codificar</small></button>
-            <button id="tab-hash" role="tab" aria-controls="tool-hash" aria-selected="false" tabindex="-1" data-tool="hash" type="button">Hash e UUID<small>SHA-2, UUID v4</small></button>
-            <button id="tab-regex" role="tab" aria-controls="tool-regex" aria-selected="false" tabindex="-1" data-tool="regex" type="button">Regex<small>Testar padrões</small></button>
-            <button id="tab-time" role="tab" aria-controls="tool-time" aria-selected="false" tabindex="-1" data-tool="time" type="button">Timestamp<small>Converter datas</small></button>
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-head"><label for="jsonIn">Entrada</label><button type="button" data-clear="jsonIn">Limpar</button></div>
+            <textarea id="jsonIn" spellcheck="false" placeholder='{"name":"api","replicas":3}'></textarea>
           </div>
-
-          <div class="tool-panel active" id="tool-json" role="tabpanel" aria-labelledby="tab-json">
-            <h3>JSON</h3>
-            <p class="desc">Valide, formate ou minifique.</p>
-            <div class="cols">
-              <div><label class="lbl" for="jsonIn">Entrada</label><textarea id="jsonIn" spellcheck="false" placeholder='{"name":"api","replicas":3}'></textarea></div>
-              <div><label class="lbl" for="jsonOut">Saída</label><textarea id="jsonOut" readonly spellcheck="false"></textarea></div>
-            </div>
-            <div class="actions">
-              <button class="btn primary" data-act="fmtJson" data-arg="2" type="button">Formatar</button>
-              <button class="btn" data-act="fmtJson" data-arg="0" type="button">Minificar</button>
-              <button class="btn" data-act="copy" data-target="jsonOut" type="button">Copiar</button>
-              <span class="status" id="jsonStatus" role="status"></span>
-            </div>
-          </div>
-
-          <div class="tool-panel" id="tool-jwt" role="tabpanel" aria-labelledby="tab-jwt">
-            <h3>JWT</h3>
-            <p class="desc">Decodifica header e payload. A assinatura não é verificada.</p>
-            <label class="lbl" for="jwtIn">Token</label>
-            <textarea id="jwtIn" class="h-90" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
-            <div class="actions">
-              <button class="btn primary" data-act="decodeJwt" type="button">Decodificar</button>
-              <span class="status" id="jwtStatus" role="status"></span>
-            </div>
-            <div class="cols mt-16">
-              <div><label class="lbl" for="jwtHeader">Header</label><textarea id="jwtHeader" class="h-140" readonly></textarea></div>
-              <div><label class="lbl" for="jwtPayload">Payload</label><textarea id="jwtPayload" class="h-140" readonly></textarea></div>
-            </div>
-          </div>
-
-          <div class="tool-panel" id="tool-codec" role="tabpanel" aria-labelledby="tab-codec">
-            <h3>Base64 / URL</h3>
-            <p class="desc">Codificação e decodificação com suporte a UTF-8.</p>
-            <div class="cols">
-              <div><label class="lbl" for="codecIn">Entrada</label><textarea id="codecIn" spellcheck="false"></textarea></div>
-              <div><label class="lbl" for="codecOut">Saída</label><textarea id="codecOut" readonly spellcheck="false"></textarea></div>
-            </div>
-            <div class="actions">
-              <button class="btn primary" data-act="codec" data-arg="b64e" type="button">Base64 encode</button>
-              <button class="btn" data-act="codec" data-arg="b64d" type="button">Base64 decode</button>
-              <button class="btn" data-act="codec" data-arg="urle" type="button">URL encode</button>
-              <button class="btn" data-act="codec" data-arg="urld" type="button">URL decode</button>
-              <button class="btn" data-act="copy" data-target="codecOut" type="button">Copiar</button>
-              <span class="status" id="codecStatus" role="status"></span>
-            </div>
-          </div>
-
-          <div class="tool-panel" id="tool-hash" role="tabpanel" aria-labelledby="tab-hash">
-            <h3>Hash e UUID</h3>
-            <p class="desc">SHA-256 e SHA-512 calculados enquanto você digita. UUID v4 via Web Crypto.</p>
-            <label class="lbl" for="hashIn">Texto</label>
-            <textarea id="hashIn" class="h-110" spellcheck="false"></textarea>
-            <div class="stack mt-12">
-              <div><label class="lbl" for="sha256Out">SHA-256</label><input type="text" id="sha256Out" readonly></div>
-              <div><label class="lbl" for="sha512Out">SHA-512</label><input type="text" id="sha512Out" readonly></div>
-              <div>
-                <label class="lbl" for="uuidOut">UUID v4</label>
-                <div class="row">
-                  <input type="text" id="uuidOut" readonly>
-                  <button class="btn" data-act="genUuid" type="button">Gerar</button>
-                  <button class="btn" data-act="copy" data-target="uuidOut" type="button">Copiar</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tool-panel" id="tool-regex" role="tabpanel" aria-labelledby="tab-regex">
-            <h3>Regex</h3>
-            <p class="desc">Expressões regulares JavaScript, resultado em tempo real.</p>
-            <div class="row">
-              <input type="text" id="rxPattern" aria-label="Padrão" placeholder="padrão, ex: CVE-\d{4}-\d+" spellcheck="false">
-              <input type="text" id="rxFlags" aria-label="Flags" class="flags-in" value="g" spellcheck="false">
-            </div>
-            <div class="cols mt-12">
-              <div><label class="lbl" for="rxText">Texto</label><textarea id="rxText" spellcheck="false"></textarea></div>
-              <div><label class="lbl" for="rxOut">Correspondências</label><textarea id="rxOut" readonly></textarea></div>
-            </div>
-            <div class="actions"><span class="status" id="rxStatus" role="status"></span></div>
-          </div>
-
-          <div class="tool-panel" id="tool-time" role="tabpanel" aria-labelledby="tab-time">
-            <h3>Timestamp</h3>
-            <p class="desc">Converte Unix epoch (segundos ou milissegundos) e datas ISO 8601.</p>
-            <div class="row">
-              <input type="text" id="tsIn" aria-label="Timestamp ou data" placeholder="1795902000 ou 2026-11-28T19:00:00Z" spellcheck="false">
-              <button class="btn" data-act="tsNow" type="button">Agora</button>
-            </div>
-            <div class="stack mt-12">
-              <div><label class="lbl" for="tsUnix">Unix (s)</label><input type="text" id="tsUnix" readonly></div>
-              <div><label class="lbl" for="tsIso">ISO 8601 (UTC)</label><input type="text" id="tsIso" readonly></div>
-              <div><label class="lbl" for="tsLocal">Horário local</label><input type="text" id="tsLocal" readonly></div>
-            </div>
-            <div class="actions"><span class="status" id="tsStatus" role="status"></span></div>
+          <div class="pane">
+            <div class="pane-head"><label for="jsonOut">Saída</label><button type="button" data-copy="jsonOut">Copiar</button></div>
+            <textarea id="jsonOut" readonly spellcheck="false"></textarea>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="block" id="leituras">
-      <div class="container">
-        <div class="block-head">
-          <h2>Leituras</h2>
-          <span class="aside" id="readsMeta"></span>
+      <section class="view" id="view-jwt" hidden>
+        <header><h1>JWT</h1><p>Decodifica o token e verifica assinaturas HS256, HS384 e HS512.</p></header>
+        <div class="pane">
+          <div class="pane-head"><label for="jwtIn">Token</label><button type="button" data-clear="jwtIn">Limpar</button></div>
+          <textarea id="jwtIn" class="short" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
         </div>
-        <div class="reading-tools">
-          <div class="tabs" id="readTabs">
-            <button class="active" aria-pressed="true" data-cat="all" type="button">Tudo</button>
-            <button aria-pressed="false" data-cat="software" type="button">Software</button>
-            <button aria-pressed="false" data-cat="cloud" type="button">Cloud e infra</button>
-            <button aria-pressed="false" data-cat="systems" type="button">Sistemas</button>
-            <button aria-pressed="false" data-cat="architecture" type="button">Arquitetura</button>
+        <div class="toolbar"><span class="status" id="jwtStatus" role="status"></span></div>
+        <dl class="rows" id="jwtClaims" hidden></dl>
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-head"><label for="jwtHeader">Header</label><button type="button" data-copy="jwtHeader">Copiar</button></div>
+            <textarea id="jwtHeader" class="medium" readonly spellcheck="false"></textarea>
           </div>
-          <input type="search" id="readSearch" placeholder="Buscar título ou fonte" aria-label="Buscar leituras">
+          <div class="pane">
+            <div class="pane-head"><label for="jwtPayload">Payload</label><button type="button" data-copy="jwtPayload">Copiar</button></div>
+            <textarea id="jwtPayload" class="medium" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label for="jwtSecret">Segredo para verificar a assinatura</label>
+          <input id="jwtSecret" type="password" autocomplete="off" spellcheck="false">
+          <span class="status" id="jwtSigStatus" role="status"></span>
+        </div>
+      </section>
+
+      <section class="view" id="view-codec" hidden>
+        <header><h1>Base64 e URL</h1><p>Codifica e decodifica texto UTF-8.</p></header>
+        <div class="toolbar">
+          <div class="segmented" role="group" aria-label="Codificação" data-group="codecType">
+            <button type="button" data-value="b64" aria-pressed="true">Base64</button>
+            <button type="button" data-value="url" aria-pressed="false">URL</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Direção" data-group="codecDir">
+            <button type="button" data-value="encode" aria-pressed="true">Codificar</button>
+            <button type="button" data-value="decode" aria-pressed="false">Decodificar</button>
+          </div>
+          <button class="btn" id="codecSwap" type="button">Inverter</button>
+          <span class="status" id="codecStatus" role="status"></span>
+        </div>
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-head"><label for="codecIn">Entrada</label><button type="button" data-clear="codecIn">Limpar</button></div>
+            <textarea id="codecIn" spellcheck="false"></textarea>
+          </div>
+          <div class="pane">
+            <div class="pane-head"><label for="codecOut">Saída</label><button type="button" data-copy="codecOut">Copiar</button></div>
+            <textarea id="codecOut" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-hash" hidden>
+        <header><h1>Hash</h1><p>SHA de um texto ou arquivo. O arquivo não sai do seu computador.</p></header>
+        <div class="pane">
+          <div class="pane-head"><label for="hashIn">Texto</label><button type="button" data-clear="hashIn">Limpar</button></div>
+          <textarea id="hashIn" class="short" spellcheck="false"></textarea>
+        </div>
+        <div class="toolbar">
+          <label class="btn file">Escolher arquivo<input type="file" id="hashFile"></label>
+          <span class="status" id="hashStatus" role="status"></span>
+        </div>
+        <div class="rows" id="hashRows"></div>
+        <div class="field">
+          <label for="hashExpected">Comparar com um hash esperado</label>
+          <input id="hashExpected" type="text" autocomplete="off" spellcheck="false">
+          <span class="status" id="hashMatch" role="status"></span>
+        </div>
+      </section>
+
+      <section class="view" id="view-uuid" hidden>
+        <header><h1>UUID</h1><p>UUID v4 gerado pela Web Crypto API.</p></header>
+        <div class="toolbar">
+          <label class="inline" for="uuidCount">Quantidade</label>
+          <input id="uuidCount" type="number" min="1" max="100" value="5">
+          <button class="btn primary" id="uuidBtn" type="button">Gerar</button>
+        </div>
+        <div class="pane">
+          <div class="pane-head"><label for="uuidOut">Resultado</label><button type="button" data-copy="uuidOut">Copiar</button></div>
+          <textarea id="uuidOut" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <section class="view" id="view-regex" hidden>
+        <header><h1>Regex</h1><p>Expressões regulares JavaScript com grupos de captura.</p></header>
+        <div class="pattern">
+          <span aria-hidden="true">/</span>
+          <input id="rxPattern" type="text" aria-label="Padrão" placeholder="CVE-(\d{4})-(\d+)" autocomplete="off" spellcheck="false">
+          <span aria-hidden="true">/</span>
+          <input id="rxFlags" type="text" aria-label="Flags" value="g" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="toolbar"><span class="status" id="rxStatus" role="status"></span></div>
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-head"><label for="rxText">Texto</label><button type="button" data-clear="rxText">Limpar</button></div>
+            <textarea id="rxText" spellcheck="false"></textarea>
+          </div>
+          <div class="pane">
+            <div class="pane-head"><span>Destaque</span></div>
+            <div class="preview" id="rxPreview"></div>
+          </div>
+        </div>
+        <ol class="matches" id="rxMatches"></ol>
+      </section>
+
+      <section class="view" id="view-time" hidden>
+        <header><h1>Timestamp</h1><p>Unix epoch em segundos ou milissegundos, e datas ISO 8601.</p></header>
+        <div class="toolbar">
+          <input id="tsIn" type="text" aria-label="Timestamp ou data" placeholder="1795902000 ou 2026-11-28T19:00:00Z" autocomplete="off" spellcheck="false">
+          <button class="btn" id="tsNow" type="button">Agora</button>
+          <span class="status" id="tsStatus" role="status"></span>
+        </div>
+        <div class="rows" id="tsRows"></div>
+      </section>
+
+      <section class="view" id="view-leituras" hidden>
+        <header><h1>Leituras</h1><p id="readsMeta">Engenharia de software, atualizado diariamente.</p></header>
+        <div class="toolbar">
+          <div class="segmented" role="group" aria-label="Categoria" id="readTabs" data-group="readCat"></div>
+          <input id="readSearch" type="search" aria-label="Buscar leituras" placeholder="Buscar">
         </div>
         <ul class="reads" id="readList"></ul>
-        <div class="more"><button class="btn" id="moreBtn" type="button" hidden>Mostrar mais</button></div>
-      </div>
-    </section>
+        <button class="btn more" id="moreBtn" type="button" hidden>Mostrar mais</button>
+      </section>
 
-    <section class="block" id="referencia">
-      <div class="container">
-        <div class="block-head">
-          <h2>Referência</h2>
-          <span class="aside">Comandos que eu uso com frequência.</span>
-        </div>
-        <div class="ref">
-          <div class="ref-card">
-            <div class="ref-head"><h3>Certificado TLS</h3><button class="btn small" data-copy-pre type="button" aria-label="Copiar comandos: Certificado TLS">Copiar</button></div>
+      <section class="view" id="view-referencia" hidden>
+        <header><h1>Referência</h1><p>Comandos do dia a dia.</p></header>
+        <div class="snippet">
+          <div class="pane-head"><h2>Certificado TLS</h2><button type="button" data-copy-pre>Copiar</button></div>
 <pre><span class="c"># emissor, validade e SANs</span>
 echo | openssl s_client -connect host:443 -servername host 2&gt;/dev/null \
   | openssl x509 -noout -issuer -dates -ext subjectAltName</pre>
-          </div>
-          <div class="ref-card">
-            <div class="ref-head"><h3>DNS</h3><button class="btn small" data-copy-pre type="button" aria-label="Copiar comandos: DNS">Copiar</button></div>
+        </div>
+        <div class="snippet">
+          <div class="pane-head"><h2>DNS</h2><button type="button" data-copy-pre>Copiar</button></div>
 <pre><span class="c"># consultar um resolvedor específico</span>
 dig +short A dominio.dev @1.1.1.1
 dig +short CNAME www.dominio.dev
 dig +trace dominio.dev</pre>
-          </div>
-          <div class="ref-card">
-            <div class="ref-head"><h3>Kubernetes</h3><button class="btn small" data-copy-pre type="button" aria-label="Copiar comandos: Kubernetes">Copiar</button></div>
+        </div>
+        <div class="snippet">
+          <div class="pane-head"><h2>Kubernetes</h2><button type="button" data-copy-pre>Copiar</button></div>
 <pre>kubectl get pods -A -o wide
 kubectl logs -n ns deploy/app --tail=200 -f
 kubectl rollout restart -n ns deploy/app
 kubectl port-forward -n ns svc/app 8080:80</pre>
-          </div>
-          <div class="ref-card">
-            <div class="ref-head"><h3>Git</h3><button class="btn small" data-copy-pre type="button" aria-label="Copiar comandos: Git">Copiar</button></div>
+        </div>
+        <div class="snippet">
+          <div class="pane-head"><h2>Git</h2><button type="button" data-copy-pre>Copiar</button></div>
 <pre>git log --oneline --graph -n 20
 git pull --rebase --autostash
 git commit --fixup=&lt;sha&gt; &amp;&amp; git rebase -i --autosquash main
 git restore --staged arquivo</pre>
-          </div>
-          <div class="ref-card">
-            <div class="ref-head"><h3>HTTP</h3><button class="btn small" data-copy-pre type="button" aria-label="Copiar comandos: HTTP">Copiar</button></div>
+        </div>
+        <div class="snippet">
+          <div class="pane-head"><h2>HTTP</h2><button type="button" data-copy-pre>Copiar</button></div>
 <pre><span class="c"># tempos de conexão</span>
 curl -so /dev/null -w "dns %{time_namelookup}  tls %{time_appconnect}  total %{time_total}\n" https://host</pre>
-          </div>
-          <div class="ref-card">
-            <div class="ref-head"><h3>Processos e portas</h3><button class="btn small" data-copy-pre type="button" aria-label="Copiar comandos: Processos e portas">Copiar</button></div>
+        </div>
+        <div class="snippet">
+          <div class="pane-head"><h2>Processos e portas</h2><button type="button" data-copy-pre>Copiar</button></div>
 <pre>lsof -iTCP -sTCP:LISTEN -nP
 ss -tlnp
 ps aux --sort=-%mem | head</pre>
-          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div>
-        <a class="wordmark" href="/"><b aria-hidden="true">z.</b>zanarelli<span>.dev</span></a>
-        <p>&copy; 2026 Raphael Zanarelli</p>
-      </div>
-      <nav aria-label="Rodapé">
-        <a href="https://zanarelli.tech">zanarelli.tech</a>
-        <a href="https://github.com/zanarellidev">GitHub</a>
+      <footer>
+        <span>&copy; 2026 Raphael Zanarelli</span>
         <a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
-        <a href="/.well-known/security.txt">security.txt</a>
         <a href="https://github.com/zanarellidev/zanarelli.dev">Código</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="/assets/app.js" defer></script>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
