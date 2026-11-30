@@ -299,6 +299,11 @@ $('uuidBtn').addEventListener('click', generateUuids);
 
 /* Regex: runs in a worker so a runaway pattern cannot freeze the page. */
 const REGEX_TIMEOUT = 1000;
+// Trusted Types: the only script URL this page may load at run time.
+const WORKER_PATH = '/assets/regex-worker.js';
+const workerUrl = window.trustedTypes
+  ? window.trustedTypes.createPolicy('regex-worker', { createScriptURL: () => WORKER_PATH }).createScriptURL(WORKER_PATH)
+  : WORKER_PATH;
 let worker = null, regexTimer = 0;
 
 function stopRegex() {
@@ -331,7 +336,7 @@ function runRegex() {
   $('rxPreview').textContent = text;
   $('rxMatches').replaceChildren();
   if (!pattern) return setStatus('rxStatus', '');
-  worker = new Worker('/assets/regex-worker.js');
+  worker = new Worker(workerUrl);
   worker.onmessage = ({ data }) => {
     stopRegex();
     if (data.error) return setStatus('rxStatus', data.error, 'err');
