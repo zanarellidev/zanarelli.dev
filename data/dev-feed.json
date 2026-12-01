@@ -1,17 +1,187 @@
 {
-  "updated_at": "2026-11-30 12:19 UTC",
+  "updated_at": "2026-12-01 08:32 UTC",
   "feeds_ok": 15,
   "feeds_total": 15,
   "items": [
     {
-      "title": "Edge AI in wonderland",
-      "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+      "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps",
+      "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796079843.0,
+      "published_iso": "2026-11-30 23:04 UTC",
+      "summary": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment. If your app’s callback URL includes a fragment, remove it now… The post Deprecating redirect URI fragments for...",
+      "hash": "fdb3aa0d023d4e84"
+    },
+    {
+      "title": "Claude Code v2.1.333",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "source": "Claude Code",
+      "category": "ferramentas",
+      "published_ts": 1796077849.0,
+      "published_iso": "2026-11-30 22:30 UTC",
+      "summary": "",
+      "hash": "97174fffe966ea45"
+    },
+    {
+      "title": "State of Open Source on Hugging Face: Fall 2026",
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
       "source": "Hugging Face",
       "category": "modelos",
-      "published_ts": 1796037392.0,
-      "published_iso": "2026-11-30 11:16 UTC",
+      "published_ts": 1796076902.0,
+      "published_iso": "2026-11-30 22:15 UTC",
       "summary": "",
-      "hash": "6852b0c2f6764cdd"
+      "hash": "10d2162787d225eb"
+    },
+    {
+      "title": "From runtime alert to merge request: An AI agent that mitigates Kubernetes threats with Falco and Kyverno",
+      "url": "https://www.cncf.io/blog/2026/11/30/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-kubernetes-threats-with-falco-and-kyverno/",
+      "source": "CNCF Blog",
+      "category": "infra",
+      "published_ts": 1796073945.0,
+      "published_iso": "2026-11-30 21:25 UTC",
+      "summary": "Kubernetes has become the standard platform for running business applications, from ecommerce services to cloud-native network functions. Workloads are created, scaled and replaced every few minutes, and every container is a potential en...",
+      "hash": "154ba4b2e8337e2f"
+    },
+    {
+      "title": "Claude Opus 4.8 (fast) deprecated on November 30, 2026",
+      "url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796073147.0,
+      "published_iso": "2026-11-30 21:12 UTC",
+      "summary": "As of today, November 30, 2026, we have deprecated Claude Opus 4.8 (fast) across all GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions).… The post Claude Opus 4.8 (fast) deprecate...",
+      "hash": "ca05aa11881f9341"
+    },
+    {
+      "title": "Automation and more in GitHub Copilot for JetBrains",
+      "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796068799.0,
+      "published_iso": "2026-11-30 19:59 UTC",
+      "summary": "This update brings automation, more model options, and expanded change review to GitHub Copilot for JetBrains. It also makes settings easier to navigate and chat sessions more reliable. What’s new… The post Automation and more in GitHub...",
+      "hash": "99f1203c621dbf07"
+    },
+    {
+      "title": "Week Progress",
+      "url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796068647.0,
+      "published_iso": "2026-11-30 19:57 UTC",
+      "summary": "Tool: Week Progress Another extremely specific tool: my Anthropic subscription limits reset every Wednesday at 11am, but Claude Code reports quotas in terms of percentages. I'm currently 72% of the way through my allowance and it's Monda...",
+      "hash": "dd91bbeb33a53508"
+    },
+    {
+      "title": "GitHub Code Quality enablement and disablement fixes",
+      "url": "https://github.blog/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796067705.0,
+      "published_iso": "2026-11-30 19:41 UTC",
+      "summary": "We’ve fixed bugs that prevented your organization-level GitHub Code Quality settings from consistently taking effect across repositories. These bugs could leave Code Quality running and incurring charges after you turned… The post GitHub...",
+      "hash": "e0eb3f768cd9de5b"
+    },
+    {
+      "title": "Bringing climate risk into focus with GenFocal",
+      "url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+      "source": "Google Research",
+      "category": "modelos",
+      "published_ts": 1796066753.0,
+      "published_iso": "2026-11-30 19:25 UTC",
+      "summary": "Climate & Sustainability",
+      "hash": "e8ade8d5cf9c3da9"
+    },
+    {
+      "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+      "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
+      "source": "AWS Machine Learning",
+      "category": "infra",
+      "published_ts": 1796064954.0,
+      "published_iso": "2026-11-30 18:55 UTC",
+      "summary": "In this post, we show you how to set up FLOPs tracking during LLM fine-tuning using the open source Fine-Tuning FLOPs Meter toolkit on Amazon SageMaker AI. You learn how to determine your compliance status with a single configuration fla...",
+      "hash": "e3b34c50ac1a4b34"
+    },
+    {
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "source": "GitHub AI & ML",
+      "category": "pratica",
+      "published_ts": 1796059800.0,
+      "published_iso": "2026-11-30 17:30 UTC",
+      "summary": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog .",
+      "hash": "d62724b66bea12e5"
+    },
+    {
+      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796055459.0,
+      "published_iso": "2026-11-30 16:17 UTC",
+      "summary": "",
+      "hash": "b0781d4fb6cfd139"
+    },
+    {
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796051401.0,
+      "published_iso": "2026-11-30 15:10 UTC",
+      "summary": "",
+      "hash": "d8ce1ccdf4ac4fcb"
+    },
+    {
+      "title": "AutoFA: Towards Targeted AI Improvement",
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796046970.0,
+      "published_iso": "2026-11-30 13:56 UTC",
+      "summary": "",
+      "hash": "08fba4038b5b168c"
+    },
+    {
+      "title": "Leaving vSphere behind: Rebuilding a 2,500-VM test lab on KubeVirt with KubeVirtBMC",
+      "url": "https://www.cncf.io/blog/2026/11/30/leaving-vsphere-behind-rebuilding-a-2500-vm-test-lab-on-kubevirt-with-kubevirtbmc/",
+      "source": "CNCF Blog",
+      "category": "infra",
+      "published_ts": 1796041800.0,
+      "published_iso": "2026-11-30 12:30 UTC",
+      "summary": "One of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates...",
+      "hash": "2107d0449e9c4f51"
+    },
+    {
+      "title": "Netomi unlocks the agentic web for the enterprise",
+      "url": "https://openai.com/business/customer-stories/netomi-2026",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796025600.0,
+      "published_iso": "2026-11-30 08:00 UTC",
+      "summary": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
+      "hash": "c342853d324ffd16"
+    },
+    {
+      "title": "People must remain in control of the future",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1795996800.0,
+      "published_iso": "2026-11-30 00:00 UTC",
+      "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
+      "hash": "ed36a6f663ddfbb0"
+    },
+    {
+      "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+      "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1795996800.0,
+      "published_iso": "2026-11-30 00:00 UTC",
+      "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
+      "hash": "a435f3dde9cf1dba"
     },
     {
       "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
@@ -74,16 +244,6 @@
       "hash": "e9d4642a1f7c3555"
     },
     {
-      "title": "datasette-charts-pie 0.1a0",
-      "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1795847303.0,
-      "published_iso": "2026-11-28 06:28 UTC",
-      "summary": "Release: datasette-charts-pie 0.1a0 I don't like pie charts or donut charts, so I left them out of datasette-charts - but then I needed to build a plugin to exercise the ability to add new chart types... and here we are! Here are live de...",
-      "hash": "26a48ef67e2ddeb1"
-    },
-    {
       "title": "LiteLLM 1.108.20 (LTS)",
       "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
       "source": "LiteLLM",
@@ -104,14 +264,14 @@
       "hash": "5e7004317a04e455"
     },
     {
-      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-      "url": "https://huggingface.co/blog/video-trainium3",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1795737600.0,
-      "published_iso": "2026-11-27 00:00 UTC",
-      "summary": "",
-      "hash": "c2bd7953104652e4"
+      "title": "Control the harness, own your sovereignty",
+      "url": "https://www.cncf.io/blog/2026/11/27/control-the-harness-own-your-sovereignty/",
+      "source": "CNCF Blog",
+      "category": "infra",
+      "published_ts": 1795772640.0,
+      "published_iso": "2026-11-27 09:44 UTC",
+      "summary": "AI has grown up fast. It’s not a lab experiment anymore – it’s running in production, powering real decisions, in every industry one can name. But sit in on any conversation about scaling AI and it...",
+      "hash": "3575fd08edbda1ba"
     },
     {
       "title": "LiteLLM 1.108.18 (LTS)",
@@ -122,36 +282,6 @@
       "published_iso": "2026-11-26 21:36 UTC",
       "summary": "",
       "hash": "c26bdc217845572f"
-    },
-    {
-      "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
-      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1795693037.0,
-      "published_iso": "2026-11-26 11:37 UTC",
-      "summary": "",
-      "hash": "a734da9d3a1d8760"
-    },
-    {
-      "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
-      "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1795669536.0,
-      "published_iso": "2026-11-26 05:05 UTC",
-      "summary": "",
-      "hash": "3d2697b636d74b83"
-    },
-    {
-      "title": "Copilot code review billing will default to the organization",
-      "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1795645083.0,
-      "published_iso": "2026-11-25 22:18 UTC",
-      "summary": "If you haven’t chosen how to bill Copilot code review for members with a Copilot license, those reviews will be billed to your organization starting December 30, 2026. To keep… The post Copilot code review billing will default to the org...",
-      "hash": "69c0601d70f93f1e"
     },
     {
       "title": "Verifiable Social Reasoning for LLM Assistants",
@@ -194,16 +324,6 @@
       "hash": "d1a8a8c302ae6a4a"
     },
     {
-      "title": "More predictable notifications on GitHub.com",
-      "url": "https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1795538459.0,
-      "published_iso": "2026-11-24 16:40 UTC",
-      "summary": "Starting December 1, 2026, we’re migrating notifications on GitHub.com over the course of a week to make subscriptions more predictable, correct unexpected behavior, and support the growing scale of activity.… The post More predictable n...",
-      "hash": "7450adb57091544b"
-    },
-    {
       "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
       "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
       "source": "OpenAI",
@@ -214,16 +334,6 @@
       "hash": "ac2f786b30f6d457"
     },
     {
-      "title": "Searching for distant planets with Astra",
-      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1795518000.0,
-      "published_iso": "2026-11-24 11:00 UTC",
-      "summary": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.",
-      "hash": "7758c04a629331bf"
-    },
-    {
       "title": "Two Years of MCP Builders",
       "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
       "source": "MCP Blog",
@@ -232,106 +342,6 @@
       "published_iso": "2026-11-24 09:00 UTC",
       "summary": "This week, our little open-source project, the Model Context Protocol (MCP), turns two years old . And what better way to mark this occasion than by celebrating the people who helped us build it and everyone building with it. When MCP fi...",
       "hash": "3f43bb3c85b114d1"
-    },
-    {
-      "title": "Ollama v0.40.18",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-      "source": "Ollama",
-      "category": "infra",
-      "published_ts": 1795508864.0,
-      "published_iso": "2026-11-24 08:27 UTC",
-      "summary": "",
-      "hash": "dbf3279a2f3448f9"
-    },
-    {
-      "title": "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models",
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
-      "source": "AWS Machine Learning",
-      "category": "infra",
-      "published_ts": 1795496474.0,
-      "published_iso": "2026-11-24 05:01 UTC",
-      "summary": "Amazon Bedrock now offers a trusted access program API: one place to discover, request, and enroll in model provider programs. The first two offerings, in public preview, are Anthropic's Enterprise Frontier Safeguards (EFS) and Enterpris...",
-      "hash": "b24333cc89f9425e"
-    },
-    {
-      "title": "Gemini CLI v0.71.1",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.1",
-      "source": "Gemini CLI",
-      "category": "ferramentas",
-      "published_ts": 1795492224.0,
-      "published_iso": "2026-11-24 03:50 UTC",
-      "summary": "",
-      "hash": "20e80028cf9841fc"
-    },
-    {
-      "title": "Gemini CLI v0.71.0",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.0",
-      "source": "Gemini CLI",
-      "category": "ferramentas",
-      "published_ts": 1795483004.0,
-      "published_iso": "2026-11-24 01:16 UTC",
-      "summary": "",
-      "hash": "45a96695d7c0e997"
-    },
-    {
-      "title": "How Intentful uses dots to make more time for growth",
-      "url": "https://openai.com/business/customer-stories/intentful-dots",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1795478400.0,
-      "published_iso": "2026-11-24 00:00 UTC",
-      "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
-      "hash": "7e14b56be6744308"
-    },
-    {
-      "title": "How iFood scales coding agents across 15,000 repositories",
-      "url": "https://openai.com/business/customer-stories/ifood",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1795478400.0,
-      "published_iso": "2026-11-24 00:00 UTC",
-      "summary": "",
-      "hash": "89a905d5eae9fa3e"
-    },
-    {
-      "title": "Claude Code v2.1.331",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
-      "source": "Claude Code",
-      "category": "ferramentas",
-      "published_ts": 1795469681.0,
-      "published_iso": "2026-11-23 21:34 UTC",
-      "summary": "",
-      "hash": "a9972b90c90a6092"
-    },
-    {
-      "title": "Issue statuses and repository boards are in public preview",
-      "url": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1795466231.0,
-      "published_iso": "2026-11-23 20:37 UTC",
-      "summary": "Open or closed doesn’t always tell you where an issue stands. You can now use more specific statuses to give your team and agents shared context about what’s in flight… The post Issue statuses and repository boards are in public preview...",
-      "hash": "2c2222474a62f387"
-    },
-    {
-      "title": "Secret scanning reduces false positives for Slack",
-      "url": "https://github.blog/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1795458779.0,
-      "published_iso": "2026-11-23 18:32 UTC",
-      "summary": "Secret scanning now reduces false-positive detections for Slack secrets. False positives reduced The following detector improvements reduce false-positive matches for supported secrets. Provider Secret type Improvement Slack slack_incomi...",
-      "hash": "684e0f3bd16295e8"
-    },
-    {
-      "title": "Supercharging transformer residual connections",
-      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
-      "source": "Google Research",
-      "category": "modelos",
-      "published_ts": 1795454472.0,
-      "published_iso": "2026-11-23 17:21 UTC",
-      "summary": "Algorithms & Theory",
-      "hash": "8a952e6dea4cd375"
     }
   ],
   "contributions": [
