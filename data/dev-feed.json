@@ -1,17 +1,217 @@
 {
-  "updated_at": "2026-12-02 15:06 UTC",
+  "updated_at": "2026-12-03 19:31 UTC",
   "feeds_ok": 15,
   "feeds_total": 15,
   "items": [
     {
-      "title": "pull_request_target enforcement begins December 2",
-      "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "title": "Ollama v0.40.20",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc2",
+      "source": "Ollama",
+      "category": "infra",
+      "published_ts": 1796318758.0,
+      "published_iso": "2026-12-03 17:25 UTC",
+      "summary": "",
+      "hash": "77f96247763bceeb"
+    },
+    {
+      "title": "SHA-256 Git repositories are now in public preview",
+      "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
       "source": "GitHub Changelog",
       "category": "ferramentas",
-      "published_ts": 1796219050.0,
-      "published_iso": "2026-12-02 13:44 UTC",
-      "summary": "Starting Wednesday, December 2, 2026, GitHub Actions will block pull_request_target workflows by default in affected public repositories unless an applicable GitHub Actions event policy explicitly al… The post pull_request_target enforce...",
-      "hash": "8325e822218fbe95"
+      "published_ts": 1796317880.0,
+      "published_iso": "2026-12-03 17:11 UTC",
+      "summary": "Support for Git repositories that use SHA-256 is now available in public preview on github.com and GitHub Enterprise Cloud with data residency, giving you a more secure alternative to SHA-1 for new r… The post SHA-256 Git repositories ar...",
+      "hash": "69b4fed232c74aba"
+    },
+    {
+      "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "source": "Google Research",
+      "category": "modelos",
+      "published_ts": 1796317860.0,
+      "published_iso": "2026-12-03 17:11 UTC",
+      "summary": "Generative AI",
+      "hash": "852ae66f47e66952"
+    },
+    {
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796313332.0,
+      "published_iso": "2026-12-03 15:55 UTC",
+      "summary": "",
+      "hash": "c86dc9c84cf7f490"
+    },
+    {
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796306400.0,
+      "published_iso": "2026-12-03 14:00 UTC",
+      "summary": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+      "hash": "4cb875fa8c036c79"
+    },
+    {
+      "title": "Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC",
+      "url": "https://www.cncf.io/blog/2026/12/03/rebuilding-2500-vm-test-lab-on-kubevirt/",
+      "source": "CNCF Blog",
+      "category": "infra",
+      "published_ts": 1796301000.0,
+      "published_iso": "2026-12-03 12:30 UTC",
+      "summary": "One of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates...",
+      "hash": "d50187b669bf2472"
+    },
+    {
+      "title": "How we measure alignment",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796299200.0,
+      "published_iso": "2026-12-03 12:00 UTC",
+      "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
+      "hash": "945434b71ed25cba"
+    },
+    {
+      "title": "Pillsbury is rethinking access to its collective legal knowledge",
+      "url": "https://openai.com/business/customer-stories/pillsbury",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796284800.0,
+      "published_iso": "2026-12-03 08:00 UTC",
+      "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+      "hash": "3e66faa090f5761e"
+    },
+    {
+      "title": "Quoting Matthew Prince",
+      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796274401.0,
+      "published_iso": "2026-12-03 05:06 UTC",
+      "summary": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called...",
+      "hash": "2f13771013b3b2cb"
+    },
+    {
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796274091.0,
+      "published_iso": "2026-12-03 05:01 UTC",
+      "summary": "",
+      "hash": "cbe7fe7c43bf2c42"
+    },
+    {
+      "title": "Claude Code v2.1.335",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "source": "Claude Code",
+      "category": "ferramentas",
+      "published_ts": 1796257056.0,
+      "published_iso": "2026-12-03 00:17 UTC",
+      "summary": "",
+      "hash": "97276f5c115fb4da"
+    },
+    {
+      "title": "Datasette Charts: Datasette Advent Day 2",
+      "url": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796255943.0,
+      "published_iso": "2026-12-02 23:59 UTC",
+      "summary": "Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line...",
+      "hash": "675c26ded30521bf"
+    },
+    {
+      "title": "LiteLLM v1.112.1",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.1",
+      "source": "LiteLLM",
+      "category": "infra",
+      "published_ts": 1796247567.0,
+      "published_iso": "2026-12-02 21:39 UTC",
+      "summary": "",
+      "hash": "4d1884b8d83f9821"
+    },
+    {
+      "title": "datasette 1.0a47",
+      "url": "https://simonwillison.net/2026/Dec/2/datasette/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796242145.0,
+      "published_iso": "2026-12-02 20:09 UTC",
+      "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046 . You can now re-arrange the order in...",
+      "hash": "9fcc5748ec26c1b3"
+    },
+    {
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796241600.0,
+      "published_iso": "2026-12-02 20:00 UTC",
+      "summary": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+      "hash": "b29cd02dde08de01"
+    },
+    {
+      "title": "LiteLLM 1.108.23 (LTS)",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.23",
+      "source": "LiteLLM",
+      "category": "infra",
+      "published_ts": 1796240770.0,
+      "published_iso": "2026-12-02 19:46 UTC",
+      "summary": "",
+      "hash": "6784630e1620841e"
+    },
+    {
+      "title": "How do you build securely when AI is writing more of the code?",
+      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "source": "GitHub AI & ML",
+      "category": "pratica",
+      "published_ts": 1796236234.0,
+      "published_iso": "2026-12-02 18:30 UTC",
+      "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared...",
+      "hash": "85f785e2b7269ec7"
+    },
+    {
+      "title": "Per-model token breakdown in the AI usage REST API",
+      "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796235725.0,
+      "published_iso": "2026-12-02 18:22 UTC",
+      "summary": "You can now get a per-model breakdown of the tokens behind your AI credits from the GitHub REST API. The following AI credit usage endpoints return token counts: The post Per-model token breakdown in the AI usage REST API appeared first...",
+      "hash": "49abbdc1c6e300e0"
+    },
+    {
+      "title": "Billing usage report API limited to the past 24 months",
+      "url": "https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796229114.0,
+      "published_iso": "2026-12-02 16:31 UTC",
+      "summary": "Starting January 1, 2027, the Get billing usage report REST API endpoints return only data from the past 24 months. This matches the retention of the other billing usage report endpoints, such as the… The post Billing usage report API li...",
+      "hash": "d9bef26ad861bf04"
+    },
+    {
+      "title": "Usage reports now include a user ID column",
+      "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796227641.0,
+      "published_iso": "2026-12-02 16:07 UTC",
+      "summary": "Usage reports that include a username column now include a user_id column next to it. The column contains the ID of the account that generated the usage, including bot accounts, and it's empty for us… The post Usage reports now include a...",
+      "hash": "33604c7d1eb2ca62"
+    },
+    {
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796224007.0,
+      "published_iso": "2026-12-02 15:06 UTC",
+      "summary": "",
+      "hash": "8d911eb36001a8ea"
     },
     {
       "title": "Lessons from production: Scaling OpenTelemetry and measuring eBPF overhead",
@@ -34,26 +234,6 @@
       "hash": "ba19447e30550a3f"
     },
     {
-      "title": "Ollama v0.40.20",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc1",
-      "source": "Ollama",
-      "category": "infra",
-      "published_ts": 1796182651.0,
-      "published_iso": "2026-12-02 03:37 UTC",
-      "summary": "",
-      "hash": "1516c44e0e85458b"
-    },
-    {
-      "title": "Codex CLI 0.173.0",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
-      "source": "Codex CLI",
-      "category": "ferramentas",
-      "published_ts": 1796177946.0,
-      "published_iso": "2026-12-02 02:19 UTC",
-      "summary": "",
-      "hash": "b6b696f15133d869"
-    },
-    {
       "title": "LiteLLM 1.108.22 (LTS)",
       "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.22",
       "source": "LiteLLM",
@@ -64,14 +244,14 @@
       "hash": "aabff15882004caf"
     },
     {
-      "title": "Bringing dots to more people in ChatGPT",
-      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-      "source": "OpenAI",
+      "title": "Voice Code Bench joins the Open ASR Leaderboard",
+      "url": "https://huggingface.co/blog/voice-code-bench",
+      "source": "Hugging Face",
       "category": "modelos",
       "published_ts": 1796169600.0,
       "published_iso": "2026-12-02 00:00 UTC",
-      "summary": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
-      "hash": "02aec8b53abe4b23"
+      "summary": "",
+      "hash": "8fe571ad384ef01f"
     },
     {
       "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
@@ -94,16 +274,6 @@
       "hash": "c35378c7b9a6a93e"
     },
     {
-      "title": "datasette 1.0a46",
-      "url": "https://simonwillison.net/2026/Dec/1/datasette-2/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796166490.0,
-      "published_iso": "2026-12-01 23:08 UTC",
-      "summary": "Release: datasette 1.0a46 The big new feature in this alpha is large CSV imports, which I demonstrate in the first video in a new advent calendar series that I'm planning on running up to Christmas. Also in this release: row pages now li...",
-      "hash": "5e0ab50437b6d30a"
-    },
-    {
       "title": "Claude Code v2.1.334",
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
       "source": "Claude Code",
@@ -112,86 +282,6 @@
       "published_iso": "2026-12-01 22:12 UTC",
       "summary": "",
       "hash": "9a218bb1562c9590"
-    },
-    {
-      "title": "Targeted organization model rules are closing down",
-      "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1796163045.0,
-      "published_iso": "2026-12-01 22:10 UTC",
-      "summary": "We are closing down the preview of targeted organization model rules for Copilot Business and Copilot Enterprise on github.com and GHE.com. Support for Copilot targeted model rules ends on January 12… The post Targeted organization model...",
-      "hash": "03131219414bb036"
-    },
-    {
-      "title": "ty 1.0",
-      "url": "https://simonwillison.net/2026/Dec/1/ty/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796161989.0,
-      "published_iso": "2026-12-01 21:53 UTC",
-      "summary": "Astral's fast type checker for Python has hit 1.0, and they now \"recommend it for production use\". ty is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of lines of critical Python. I...",
-      "hash": "d55d33eb3a814097"
-    },
-    {
-      "title": "Upcoming GitHub platform limits protect the customer experience",
-      "url": "https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1796159428.0,
-      "published_iso": "2026-12-01 21:10 UTC",
-      "summary": "Starting January 5, 2027, GitHub will introduce platform limits for key enterprise and organization capabilities. These limits are intended to help maintain platform stability, availability, and perf… The post Upcoming GitHub platform li...",
-      "hash": "718642ab8559c4e4"
-    },
-    {
-      "title": "AT Protocol: The Spaces Public Beta is Now Live",
-      "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796158134.0,
-      "published_iso": "2026-12-01 20:48 UTC",
-      "summary": "Huge new feature for AT Protocol, the open protocol standard and network used by Bluesky. Up until now everything you publish on AT Protocol has been public (and extensively mirrored across the public network). This new work introduces a...",
-      "hash": "0d7d2ed84f91dc41"
-    },
-    {
-      "title": "The GitHub command palette, rebuilt",
-      "url": "https://blog.github.com/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available/",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1796155690.0,
-      "published_iso": "2026-12-01 20:08 UTC",
-      "summary": "GitHub's command palette has been rebuilt from the ground up, and it's now generally available. After five years in feature preview, the rebuilt palette brings keyboard-first navigation and search to… The post The GitHub command palette,...",
-      "hash": "e1b22ef4770e9260"
-    },
-    {
-      "title": "OpenAI and AWS expand partnership at re:Invent",
-      "url": "https://openai.com/index/openai-aws-reinvent-2026",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1796142600.0,
-      "published_iso": "2026-12-01 16:30 UTC",
-      "summary": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
-      "hash": "0578a492dd719d53"
-    },
-    {
-      "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1796140615.0,
-      "published_iso": "2026-12-01 15:56 UTC",
-      "summary": "",
-      "hash": "4429878c784dc5cc"
-    },
-    {
-      "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
-      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1796140226.0,
-      "published_iso": "2026-12-01 15:50 UTC",
-      "summary": "",
-      "hash": "167cc122864d48b1"
     },
     {
       "title": "Building secure AI agent infrastructure with OpenShell",
@@ -212,16 +302,6 @@
       "published_iso": "2026-11-30 22:30 UTC",
       "summary": "",
       "hash": "97174fffe966ea45"
-    },
-    {
-      "title": "State of Open Source on Hugging Face: Fall 2026",
-      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1796076902.0,
-      "published_iso": "2026-11-30 22:15 UTC",
-      "summary": "",
-      "hash": "10d2162787d225eb"
     },
     {
       "title": "From runtime alert to merge request: An AI agent that mitigates Kubernetes threats with Falco and Kyverno",
@@ -274,56 +354,6 @@
       "hash": "39fe5e8c675cbae7"
     },
     {
-      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1796051401.0,
-      "published_iso": "2026-11-30 15:10 UTC",
-      "summary": "",
-      "hash": "d8ce1ccdf4ac4fcb"
-    },
-    {
-      "title": "Netomi unlocks the agentic web for the enterprise",
-      "url": "https://openai.com/business/customer-stories/netomi-2026",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1796025600.0,
-      "published_iso": "2026-11-30 08:00 UTC",
-      "summary": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
-      "hash": "c342853d324ffd16"
-    },
-    {
-      "title": "People must remain in control of the future",
-      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1795996800.0,
-      "published_iso": "2026-11-30 00:00 UTC",
-      "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
-      "hash": "ed36a6f663ddfbb0"
-    },
-    {
-      "title": "LiteLLM v1.111.1",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.111.1",
-      "source": "LiteLLM",
-      "category": "infra",
-      "published_ts": 1795913652.0,
-      "published_iso": "2026-11-29 00:54 UTC",
-      "summary": "",
-      "hash": "1b58d2050fdcf686"
-    },
-    {
-      "title": "LiteLLM 1.108.21 (LTS)",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
-      "source": "LiteLLM",
-      "category": "infra",
-      "published_ts": 1795913618.0,
-      "published_iso": "2026-11-29 00:53 UTC",
-      "summary": "",
-      "hash": "3d7e3ee70bde629c"
-    },
-    {
       "title": "Ollama v0.40.19",
       "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
       "source": "Ollama",
@@ -332,36 +362,6 @@
       "published_iso": "2026-11-27 21:47 UTC",
       "summary": "",
       "hash": "5e7004317a04e455"
-    },
-    {
-      "title": "Control the harness, own your sovereignty",
-      "url": "https://www.cncf.io/blog/2026/11/27/control-the-harness-own-your-sovereignty/",
-      "source": "CNCF Blog",
-      "category": "infra",
-      "published_ts": 1795772640.0,
-      "published_iso": "2026-11-27 09:44 UTC",
-      "summary": "AI has grown up fast. It’s not a lab experiment anymore – it’s running in production, powering real decisions, in every industry one can name. But sit in on any conversation about scaling AI and it...",
-      "hash": "3575fd08edbda1ba"
-    },
-    {
-      "title": "Verifiable Social Reasoning for LLM Assistants",
-      "url": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/",
-      "source": "Google Research",
-      "category": "modelos",
-      "published_ts": 1795626627.0,
-      "published_iso": "2026-11-25 17:10 UTC",
-      "summary": "Generative AI",
-      "hash": "5b91da256f36ad75"
-    },
-    {
-      "title": "Art of play in the age of AI",
-      "url": "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
-      "source": "GitHub AI & ML",
-      "category": "pratica",
-      "published_ts": 1795622400.0,
-      "published_iso": "2026-11-25 16:00 UTC",
-      "summary": "Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here’s what we can learn through that process as developers. The post Art of play in the age of AI appeared first on The GitHub Blog .",
-      "hash": "4a39cf57bb34d2ba"
     }
   ],
   "contributions": [
