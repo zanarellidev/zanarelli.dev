@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zanarelli.dev | Engenharia de Sistemas, Segurança &amp; Open Source</title>
-  <meta name="description" content="Notas de arquitetura (RFDs), pesquisa em segurança e concorrência, contribuições upstream em Istio, Envoy, OPA e OpenTelemetry, bancada WebCrypto local e radar técnico.">
+  <title>zanarelli.dev | Engenharia de Software, Ofício &amp; Evolução</title>
+  <meta name="description" content="Guia prático para quem atua e quer evoluir em desenvolvimento de software: fundamentos, trilha de júnior a staff, engenharia de produção, bancada WebCrypto local e radar técnico.">
   <link rel="canonical" href="https://zanarelli.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="zanarelli.dev | Engenharia de Sistemas, Segurança &amp; Open Source">
-  <meta property="og:description" content="Notas de arquitetura, contribuições upstream em CNCF/Spring/Go-JOSE, bancada client-side WebCrypto e radar técnico curado.">
+  <meta property="og:title" content="zanarelli.dev | Engenharia de Software, Ofício &amp; Evolução">
+  <meta property="og:description" content="Trilhas de evolução na carreira dev, fundamentos de sistemas, bancada client-side e radar de engenharia.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta property="og:site_name" content="zanarelli.dev">
   <meta property="og:locale" content="pt_BR">
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Notas de arquitetura, código upstream em projetos Cloud Native e segurança, bancada WebCrypto local e radar técnico."},{"@type":"Person","name":"Raphael Zanarelli","url":"https://zanarelli.dev/","sameAs":["https://github.com/zanarellidev"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Portal de engenharia de software, evolução de carreira técnica, bancada WebCrypto local e radar de artigos de engenharia."}]}</script>
   <script src="/assets/theme.js"></script>
   <script src="/assets/auth.js" defer></script>
   <script src="/assets/app.js" defer></script>
@@ -35,11 +35,11 @@
   <header class="topbar">
     <div class="wrap">
       <nav class="tabs" aria-label="Seções">
-        <a href="#arquitetura">Visão</a>
+        <a href="#arquitetura">Ofício Dev</a>
         <a href="#bancada">Bancada</a>
-        <a href="#notas">Notas &amp; RFDs</a>
+        <a href="#notas">Evolução</a>
         <a href="#radar">Radar</a>
-        <a href="#contribuicoes">Upstream</a>
+        <a href="#contribuicoes">Open Source</a>
         <a href="https://zanarelli.tech">Portal Tech</a>
       </nav>
       <button class="auth-btn" id="authBtn" type="button" hidden>Entrar</button>
@@ -50,11 +50,11 @@
   <div class="wrap mast">
     <a class="wordmark" href="/">zanarelli<span>.</span>dev</a>
     <div class="about">
-      <p class="tagline">Engenharia de Sistemas, Segurança &amp; Upstream</p>
+      <p class="tagline">Engenharia de Software, Ofício &amp; Evolução</p>
       <dl class="mast-stats">
-        <div><dd id="statPrs">–</dd><dt>PRs mergeados</dt></div>
+        <div><dd id="statPrs">–</dd><dt>PRs estudados</dt></div>
         <div><dd id="statProjects">–</dd><dt>Projetos OSS</dt></div>
-        <div><dd id="statSources">–</dd><dt>Fontes curadas</dt></div>
+        <div><dd id="statSources">–</dd><dt>Fontes no radar</dt></div>
       </dl>
     </div>
   </div>
@@ -63,37 +63,37 @@
     <section class="intro" id="arquitetura">
       <div class="wrap intro-grid">
         <div class="intro-lead">
-          <span class="kicker">Raphael Zanarelli</span>
-          <h1>Sistemas em produção, segurança aplicada e código upstream.</h1>
-          <p class="lead">Atuação em plano de dados e controle Kubernetes, criptografia e identidade (OIDC/JWK), observabilidade e remoção de condições de corrida sob carga. Este espaço registra notas de design, utilitários WebCrypto locais e trabalho mergeado em Istio, Envoy Gateway, OPA, OpenTelemetry, KEDA e Go-JOSE.</p>
+          <span class="kicker">Ofício de Software &middot; Carreira &amp; Sistemas</span>
+          <h1>Como construir software sólido e evoluir na engenharia.</h1>
+          <p class="lead">Guia direto para desenvolvedores que querem sair do raso: o que estudar em cada fase de júnior a staff, fundamentos que atravessam frameworks, ferramentas locais no navegador e leituras de engenharia selecionadas.</p>
           <p class="actions">
-            <a class="btn primary" href="#notas">Notas &amp; RFDs</a>
-            <a class="btn" href="#contribuicoes">PRs mergeados</a>
-            <a class="btn" href="#bancada">Bancada local</a>
+            <a class="btn primary" href="#notas">Mapa de evolução</a>
+            <a class="btn" href="#bancada">Bancada dev</a>
+            <a class="btn" href="#radar">Radar de leitura</a>
           </p>
         </div>
 
-        <aside class="stack-cards" aria-label="Domínios de atuação">
-          <p class="box-label">Domínios de engenharia</p>
+        <aside class="stack-cards" aria-label="Progressão na engenharia">
+          <p class="box-label">A jornada na área</p>
           <article class="stack-item">
-            <span class="stack-tag">NET &amp; K8S</span>
+            <span class="stack-tag">01 · BASE</span>
             <div>
-              <h3>Mesh, CNI &amp; Control Planes</h3>
-              <p>Determinismo de iptables em Istio Ambient, reconciliação de Secret/TLS no Envoy Gateway, ExternalDNS e KEDA.</p>
+              <h3>Dominar os fundamentos</h3>
+              <p>Redes TCP/HTTP, sistemas operacionais, SQL e índices, estruturas de dados e depuração antes de correr atrás de frameworks.</p>
             </div>
           </article>
           <article class="stack-item">
-            <span class="stack-tag">SEC &amp; AUTH</span>
+            <span class="stack-tag">02 · PRODUÇÃO</span>
             <div>
-              <h3>Identidade, Cripto &amp; Política</h3>
-              <p>Validação de curvas EC/JWK em <code>go-jose</code>, avaliadores AST no OPA, broker OIDC/JWKS e portais sob Trusted Types.</p>
+              <h3>Projetar sob falha</h3>
+              <p>Concorrência, contratos de API, latência de cauda, observabilidade útil no incidente e segurança por construção.</p>
             </div>
           </article>
           <article class="stack-item">
-            <span class="stack-tag">RUNTIME</span>
+            <span class="stack-tag">03 · ESCALA</span>
             <div>
-              <h3>Concorrência &amp; Telemetria</h3>
-              <p>Correção de data races em <code>zstd</code> e pools X.509, backpressure TCP e coletores OpenTelemetry de alta vazão.</p>
+              <h3>Decidir e multiplicar</h3>
+              <p>Escrever design docs curtos, medir trade-offs, cortar complexidade acidental e elevar a régua técnica do time inteiro.</p>
             </div>
           </article>
         </aside>
@@ -103,8 +103,8 @@
     <section class="block" id="bancada">
       <div class="wrap">
         <header class="block-head">
-          <h2>Bancada de inspeção</h2>
-          <p>WebCrypto e parsing executados integralmente na memória do navegador, sem egress de payloads, JWTs ou chaves.</p>
+          <h2>Bancada de trabalho</h2>
+          <p>Ferramentas do dia a dia rodando integralmente na memória do navegador via WebCrypto — sem envio de JWTs, chaves ou payloads.</p>
         </header>
 
         <div class="workbench">
@@ -226,49 +226,49 @@
     <section class="block band-dark" id="notas">
       <div class="wrap">
         <header class="block-head">
-          <h2>Notas de Arquitetura &amp; Trade-offs</h2>
-          <p>Invariantes, causas raiz e decisões técnicas extraídas de incidentes em produção e código mergeado upstream.</p>
+          <h2>Como evoluir de Júnior a Staff</h2>
+          <p>Quatro pilares práticos que atravessam linguagens e modas, apoiados nas referências clássicas da engenharia de software.</p>
         </header>
 
         <div class="notes" id="notesGrid">
           <article class="note">
             <header>
-              <span class="note-tag">RFD 01 &middot; ISTIO CNI</span>
-              <a class="note-link" href="https://github.com/istio/istio/pull/61024" target="_blank" rel="noopener noreferrer">istio/istio#61024 &#8599;</a>
+              <span class="note-tag">01 &middot; FUNDAMENTOS</span>
+              <a class="note-link" href="https://teachyourselfcs.com/" target="_blank" rel="noopener noreferrer">Teach Yourself CS &#8599;</a>
             </header>
-            <h3>Determinismo de backend iptables entre reinícios</h3>
-            <p>Em nós com stack híbrido nftables/legacy, heurísticas baseadas apenas em volume de regras oscilavam após reboot, rompendo o datapath do modo ambient. Fixar a detecção de backend eliminou o flip-flopping durante o ciclo do DaemonSet.</p>
-            <code class="note-spec">invariante: backend(boot_0) == backend(cni_restart)</code>
+            <h3>Base sólida que sobrevive à troca de stack</h3>
+            <p>Frameworks giram a cada dois anos; redes, sistemas operacionais, bancos relacionais e algoritmos duram décadas. Entenda TCP/TLS, índices B-Tree, transações ACID e gerenciamento de memória para aprender qualquer linguagem ou nuvem nova em dias.</p>
+            <code class="note-spec">hábito: leia código-fonte e RFCs antes de tutoriais de 10 minutos</code>
           </article>
 
           <article class="note">
             <header>
-              <span class="note-tag">RFD 02 &middot; KEDA &amp; ENVOY TLS</span>
-              <a class="note-link" href="https://github.com/kedacore/keda/pull/8126" target="_blank" rel="noopener noreferrer">kedacore/keda#8126 &#8599;</a>
+              <span class="note-tag">02 &middot; OFÍCIO &amp; CODE REVIEW</span>
+              <a class="note-link" href="https://google.github.io/eng-practices/" target="_blank" rel="noopener noreferrer">Google Eng Practices &#8599;</a>
             </header>
-            <h3>Rotação de CA e reconciliação de Secret sem data race</h3>
-            <p>Anexar certificados ao mesmo x509.CertPool em execução gerava crescimento monotônico de memória e data race na coleta de métricas. A solução reconstruiu o pool apenas no evento de rotação e alinhou a reconciliação de TLS Secret no Envoy Gateway.</p>
-            <code class="note-spec">fluxo: ca_rotate -&gt; rebuild(pool) | secret_watch -&gt; reconcile(ListenerSet)</code>
+            <h3>Código legível e depuração pela causa raiz</h3>
+            <p>A virada para pleno e sênior não está em digitar mais rápido, mas em escrever para quem vai dar manutenção, testar bordas e nunca mascarar sintoma com tentativa e erro. Bug sem causa raiz explicada volta disfarçado no próximo deploy.</p>
+            <code class="note-spec">regra: todo PR explica o porquê; todo fix reproduz a falha primeiro</code>
           </article>
 
           <article class="note">
             <header>
-              <span class="note-tag">RFD 03 &middot; OPA AST &amp; ZSTD</span>
-              <a class="note-link" href="https://github.com/open-policy-agent/opa/pull/8962" target="_blank" rel="noopener noreferrer">opa#8962 &#8599;</a>
+              <span class="note-tag">03 &middot; SISTEMAS EM PRODUÇÃO</span>
+              <a class="note-link" href="https://martinfowler.com/architecture/" target="_blank" rel="noopener noreferrer">Martin Fowler &#8599;</a>
             </header>
-            <h3>Isolamento de estado compartilhado em Rego e Zstd</h3>
-            <p>Reuso de buffer em outputVarsForExprEq no avaliador AST do OPA carregava variáveis residuais entre expressões, enquanto dicionários Zstd concorrentes escreviam MaxDecodedSize sem proteção. Zerar buffers na entrada e isolar estado mutável eliminou as corridas.</p>
-            <code class="note-spec">contrato: zero shared mutable state across concurrent AST / dict calls</code>
+            <h3>Projetar pensando no caminho infeliz</h3>
+            <p>Código de verdade precisa sobreviver a rede lenta, fila cheia e reinício no meio da operação. Engenharia sênior exige timeouts explícitos, idempotência, backpressure, zero data race em estado compartilhado e observabilidade útil durante incidentes.</p>
+            <code class="note-spec">checklist: timeout, retry com backoff, circuit break e rollback seguro</code>
           </article>
 
           <article class="note">
             <header>
-              <span class="note-tag">RFD 04 &middot; BROKER OIDC &amp; CSP</span>
-              <a class="note-link" href="https://github.com/zanarellidev/zanarelli.dev" target="_blank" rel="noopener noreferrer">zanarelli.dev &#8599;</a>
+              <span class="note-tag">04 &middot; STAFF+ &amp; ESCALA</span>
+              <a class="note-link" href="https://staffeng.com/" target="_blank" rel="noopener noreferrer">StaffEng &#8599;</a>
             </header>
-            <h3>Identidade stateless sob Trusted Types obrigatório</h3>
-            <p>O fluxo único de sessão entre .dev e .tech valida id_token via Google JWKS e OTP em SMTP próprio (Stalwart + OCI) num broker separado (auth.zanarelli.dev), mantendo o frontend em static edge estrito sem inline scripts nem innerHTML.</p>
-            <code class="note-spec">csp: default-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'</code>
+            <h3>Multiplicar times com escrita e decisões simples</h3>
+            <p>Acima de sênior, o maior gargalo deixa de ser código e passa a ser alinhamento e risco arquitetural. Escreva design docs curtos antes de mudanças grandes, registre alternativas descartadas e corte complexidade antes que vire dívida permanente.</p>
+            <code class="note-spec">modelo: RFD curto -&gt; problema, invariantes, trade-offs e critério de corte</code>
           </article>
         </div>
       </div>
@@ -280,7 +280,7 @@
           <span id="leituras"></span>
           <header class="sub-head">
             <h2>Radar de engenharia</h2>
-            <p id="radarMeta">Fontes primárias de sistemas distribuídos, segurança, plataforma e backend.</p>
+            <p id="radarMeta">Artigos técnicos de arquitetura, segurança, sistemas distribuídos e backend.</p>
           </header>
           <div class="toolbar">
             <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
@@ -291,10 +291,10 @@
           <button class="btn more" id="radarMore" type="button" hidden>Mostrar mais</button>
         </div>
 
-        <aside id="contribuicoes" aria-label="Contribuições open source">
+        <aside id="contribuicoes" aria-label="Prática em código aberto">
           <header class="sub-head">
-            <h2>Upstream</h2>
-            <p>Pull requests mergeados em projetos de infraestrutura, segurança e runtime.</p>
+            <h2>Prática Open Source</h2>
+            <p>Aprender lendo e corrigindo projetos reais de infraestrutura, segurança e runtime.</p>
           </header>
           <ul class="rows" id="contribList"></ul>
           <p class="actions">
