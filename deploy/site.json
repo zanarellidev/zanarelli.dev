@@ -21,8 +21,8 @@
     ]
   },
   "smoke": [
-    "id=\"statPrs\">\\d+<",
-    "id=\"radarList\"><li><a href=\"https?://",
-    "id=\"contribList\"><li><a href=\"https://github\\.com/"
+    "id=\"heroTitle\"",
+    "id=\"newsroomGrid\"><article",
+    "id=\"radarList\"><li><a href=\"https?://"
   ]
 }

@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zanarelli.dev | Engenharia de Software, Ofício &amp; Evolução</title>
-  <meta name="description" content="Guia prático para quem atua e quer evoluir em desenvolvimento de software: fundamentos, trilha de júnior a staff, engenharia de produção, bancada WebCrypto local e radar técnico.">
+  <title>zanarelli.dev | Carreira Dev, IA na Engenharia e Evolução Técnica</title>
+  <meta name="description" content="Comunidade, trilhas e leituras de engenharia para quem quer entrar, evoluir de júnior a staff e construir tecnologia de alto impacto no ecossistema dev.">
   <link rel="canonical" href="https://zanarelli.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="zanarelli.dev | Engenharia de Software, Ofício &amp; Evolução">
-  <meta property="og:description" content="Trilhas de evolução na carreira dev, fundamentos de sistemas, bancada client-side e radar de engenharia.">
+  <meta property="og:title" content="zanarelli.dev | Carreira Dev, IA na Engenharia e Evolução Técnica">
+  <meta property="og:description" content="O próximo capítulo de quem cria software: carreira, inteligência artificial aplicada ao desenvolvimento, tendências e comunidade.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta property="og:site_name" content="zanarelli.dev">
   <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="PaVmpcCBuuoizdsKm14XTfZ2zqPAhEWb3nRczSlySlU">
-  <meta name="theme-color" content="#f4f2ec">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <meta name="google-client-id" content="345415430682-k3qni14m5vruva0p4qi90ohcq614unoc.apps.googleusercontent.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Portal de engenharia de software, evolução de carreira técnica, bancada WebCrypto local e radar de artigos de engenharia."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Portal e comunidade de engenharia de software voltado para carreira dev, IA aplicada ao desenvolvimento, arquitetura e tendências de mercado."}</script>
   <script src="/assets/theme.js"></script>
   <script src="/assets/auth.js" defer></script>
   <script src="/assets/app.js" defer></script>
@@ -32,288 +32,217 @@
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topbar">
-    <div class="wrap">
-      <nav class="tabs" aria-label="Seções">
-        <a href="#arquitetura">Ofício Dev</a>
-        <a href="#bancada">Bancada</a>
-        <a href="#notas">Evolução</a>
-        <a href="#radar">Radar</a>
-        <a href="#contribuicoes">Open Source</a>
-        <a href="https://zanarelli.tech">Portal Tech</a>
-      </nav>
-      <button class="auth-btn" id="authBtn" type="button" hidden>Entrar</button>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <div class="nav-left">
+        <a class="brand" href="/">zanarelli<span>.</span>dev</a>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#destaques">Em alta</a>
+          <a href="#frentes">Jornada Dev</a>
+          <a href="#pilares">Como evoluir</a>
+          <a href="#radar">Radar</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a class="nav-link" href="#comunidade">Comunidade</a>
+        <a class="nav-link" href="https://zanarelli.tech">Portal Tech</a>
+        <button class="auth-btn" id="authBtn" type="button" hidden>Entrar</button>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
+      </div>
     </div>
   </header>
 
-  <div class="wrap mast">
-    <a class="wordmark" href="/">zanarelli<span>.</span>dev</a>
-    <div class="about">
-      <p class="tagline">Engenharia de Software, Ofício &amp; Evolução</p>
-      <dl class="mast-stats">
-        <div><dd id="statPrs">–</dd><dt>PRs estudados</dt></div>
-        <div><dd id="statProjects">–</dd><dt>Projetos OSS</dt></div>
-        <div><dd id="statSources">–</dd><dt>Fontes no radar</dt></div>
-      </dl>
-    </div>
-  </div>
-
   <main id="conteudo">
-    <section class="intro" id="arquitetura">
-      <div class="wrap intro-grid">
-        <div class="intro-lead">
-          <span class="kicker">Ofício de Software &middot; Carreira &amp; Sistemas</span>
-          <h1>Como construir software sólido e evoluir na engenharia.</h1>
-          <p class="lead">Guia direto para desenvolvedores que querem sair do raso: o que estudar em cada fase de júnior a staff, fundamentos que atravessam frameworks, ferramentas locais no navegador e leituras de engenharia selecionadas.</p>
-          <p class="actions">
-            <a class="btn primary" href="#notas">Mapa de evolução</a>
-            <a class="btn" href="#bancada">Bancada dev</a>
-            <a class="btn" href="#radar">Radar de leitura</a>
-          </p>
+    <section class="hero-stage" id="missao" aria-label="Manifesto da área de desenvolvimento">
+      <div class="hero-media">
+        <img id="heroImg" src="/assets/img/hero-craft.jpg" alt="Engenheiros colaborando em estação moderna de trabalho" width="1376" height="768">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-inner wrap">
+        <div class="hero-copy" id="heroSlides">
+          <h1 id="heroTitle">Estamos construindo o próximo capítulo de quem desenvolve software</h1>
+          <div class="hero-actions">
+            <a class="pill pill-primary" id="heroCta" href="#frentes">Explorar trilhas</a>
+          </div>
         </div>
 
-        <aside class="stack-cards" aria-label="Progressão na engenharia">
-          <p class="box-label">A jornada na área</p>
-          <article class="stack-item">
-            <span class="stack-tag">01 · BASE</span>
-            <div>
-              <h3>Dominar os fundamentos</h3>
-              <p>Redes TCP/HTTP, sistemas operacionais, SQL e índices, estruturas de dados e depuração antes de correr atrás de frameworks.</p>
-            </div>
-          </article>
-          <article class="stack-item">
-            <span class="stack-tag">02 · PRODUÇÃO</span>
-            <div>
-              <h3>Projetar sob falha</h3>
-              <p>Concorrência, contratos de API, latência de cauda, observabilidade útil no incidente e segurança por construção.</p>
-            </div>
-          </article>
-          <article class="stack-item">
-            <span class="stack-tag">03 · ESCALA</span>
-            <div>
-              <h3>Decidir e multiplicar</h3>
-              <p>Escrever design docs curtos, medir trade-offs, cortar complexidade acidental e elevar a régua técnica do time inteiro.</p>
-            </div>
-          </article>
-        </aside>
+        <div class="hero-rail" aria-label="Capítulos do manifesto">
+          <div class="rail-dots" id="heroDots" role="tablist" aria-label="Alternar capítulo">
+            <button type="button" class="rail-dot" data-slide="0" aria-selected="true" aria-label="Capítulo 1"></button>
+            <button type="button" class="rail-dot" data-slide="1" aria-selected="false" aria-label="Capítulo 2"></button>
+            <button type="button" class="rail-dot" data-slide="2" aria-selected="false" aria-label="Capítulo 3"></button>
+            <button type="button" class="rail-dot" data-slide="3" aria-selected="false" aria-label="Capítulo 4"></button>
+          </div>
+          <button type="button" class="rail-toggle" id="heroPause" aria-pressed="false" aria-label="Pausar rotação automática">II</button>
+        </div>
       </div>
     </section>
 
-    <section class="block" id="bancada">
+    <section class="section-newsroom" id="destaques">
       <div class="wrap">
-        <header class="block-head">
-          <h2>Bancada de trabalho</h2>
-          <p>Ferramentas do dia a dia rodando integralmente na memória do navegador via WebCrypto — sem envio de JWTs, chaves ou payloads.</p>
+        <header class="section-head-center">
+          <h2>Fique por dentro do que move a engenharia agora</h2>
+          <a class="pill pill-outline" href="#radar">Ver todo o radar</a>
         </header>
 
-        <div class="workbench">
-          <div class="wb-nav" id="toolList" role="tablist" aria-label="Ferramentas">
-            <button type="button" role="tab" data-tool="jwt" aria-selected="true">JWT &amp; OIDC</button>
-            <button type="button" role="tab" data-tool="json" aria-selected="false">JSON</button>
-            <button type="button" role="tab" data-tool="hash" aria-selected="false">Hash &amp; UUID</button>
-            <button type="button" role="tab" data-tool="codec" aria-selected="false">Base64 / URL</button>
-            <button type="button" role="tab" data-tool="regex" aria-selected="false">Regex</button>
-            <button type="button" role="tab" data-tool="time" aria-selected="false">Timestamp</button>
-          </div>
-
-          <div class="wb-body">
-            <div class="tool-panel active" id="tool-jwt">
-              <div class="tool-head">
-                <div><h3>Inspetor JWT &amp; OIDC</h3><p>Decodifica header, payload e valida expiração (<code>exp</code>). Assinatura não é verificada localmente.</p></div>
-              </div>
-              <label class="wb-lbl" for="jwtIn">Token JWT</label>
-              <textarea id="jwtIn" class="wb-area h-90" spellcheck="false" placeholder="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
-              <div class="wb-actions">
-                <button class="btn primary" data-act="decodeJwt" type="button">Decodificar</button>
-                <span class="wb-status" id="jwtStatus"></span>
-              </div>
-              <div class="wb-cols mt-14">
-                <div><label class="wb-lbl" for="jwtHeader">Header</label><textarea id="jwtHeader" class="wb-area h-150" readonly></textarea></div>
-                <div><label class="wb-lbl" for="jwtPayload">Payload</label><textarea id="jwtPayload" class="wb-area h-150" readonly></textarea></div>
-              </div>
-            </div>
-
-            <div class="tool-panel" id="tool-json" hidden>
-              <div class="tool-head">
-                <div><h3>Formatador JSON</h3><p>Valida sintaxe, formata com indentação, minifica e mede tamanho.</p></div>
-              </div>
-              <div class="wb-cols">
-                <div><label class="wb-lbl" for="jsonIn">Entrada</label><textarea id="jsonIn" class="wb-area" spellcheck="false" placeholder='{"service":"auth","replicas":2}'></textarea></div>
-                <div><label class="wb-lbl" for="jsonOut">Saída</label><textarea id="jsonOut" class="wb-area" readonly spellcheck="false"></textarea></div>
-              </div>
-              <div class="wb-actions">
-                <button class="btn primary" data-act="fmtJson" data-arg="2" type="button">Formatar</button>
-                <button class="btn" data-act="fmtJson" data-arg="0" type="button">Minificar</button>
-                <button class="btn" data-act="copyVal" data-target="jsonOut" type="button">Copiar saída</button>
-                <span class="wb-status" id="jsonStatus"></span>
-              </div>
-            </div>
-
-            <div class="tool-panel" id="tool-hash" hidden>
-              <div class="tool-head">
-                <div><h3>Hash Web Crypto &amp; UUID v4</h3><p>SHA-256 e SHA-512 calculados em tempo real via <code>crypto.subtle</code>.</p></div>
-              </div>
-              <label class="wb-lbl" for="hashIn">Texto de entrada</label>
-              <textarea id="hashIn" class="wb-area h-110" spellcheck="false" placeholder="Digite ou cole qualquer conteúdo..."></textarea>
-              <div class="wb-stack mt-14">
-                <div><label class="wb-lbl" for="sha256Out">SHA-256</label><input class="wb-in" type="text" id="sha256Out" readonly></div>
-                <div><label class="wb-lbl" for="sha512Out">SHA-512</label><input class="wb-in" type="text" id="sha512Out" readonly></div>
-                <div>
-                  <label class="wb-lbl" for="uuidOut">UUID v4</label>
-                  <div class="wb-row">
-                    <input class="wb-in" type="text" id="uuidOut" readonly>
-                    <button class="btn" data-act="genUuid" type="button">Gerar novo</button>
-                    <button class="btn" data-act="copyVal" data-target="uuidOut" type="button">Copiar</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="tool-panel" id="tool-codec" hidden>
-              <div class="tool-head">
-                <div><h3>Base64 &amp; URL (UTF-8)</h3><p>Codificação e decodificação segura para payloads grandes e caracteres Unicode.</p></div>
-              </div>
-              <div class="wb-cols">
-                <div><label class="wb-lbl" for="codecIn">Entrada</label><textarea id="codecIn" class="wb-area" spellcheck="false"></textarea></div>
-                <div><label class="wb-lbl" for="codecOut">Saída</label><textarea id="codecOut" class="wb-area" readonly spellcheck="false"></textarea></div>
-              </div>
-              <div class="wb-actions">
-                <button class="btn primary" data-act="codec" data-arg="b64e" type="button">Base64 encode</button>
-                <button class="btn" data-act="codec" data-arg="b64d" type="button">Base64 decode</button>
-                <button class="btn" data-act="codec" data-arg="urle" type="button">URL encode</button>
-                <button class="btn" data-act="codec" data-arg="urld" type="button">URL decode</button>
-                <button class="btn" data-act="copyVal" data-target="codecOut" type="button">Copiar</button>
-                <span class="wb-status" id="codecStatus"></span>
-              </div>
-            </div>
-
-            <div class="tool-panel" id="tool-regex" hidden>
-              <div class="tool-head">
-                <div><h3>Testador Regex</h3><p>Execução instantânea de expressões regulares JavaScript.</p></div>
-              </div>
-              <div class="wb-row">
-                <input class="wb-in" type="text" id="rxPattern" placeholder="padrão, ex: CVE-\d{4}-\d+" spellcheck="false">
-                <input class="wb-in flags-in" type="text" id="rxFlags" value="g" spellcheck="false" aria-label="Flags">
-              </div>
-              <div class="wb-cols mt-14">
-                <div><label class="wb-lbl" for="rxText">Texto</label><textarea id="rxText" class="wb-area" spellcheck="false"></textarea></div>
-                <div><label class="wb-lbl" for="rxOut">Correspondências</label><textarea id="rxOut" class="wb-area" readonly></textarea></div>
-              </div>
-              <div class="wb-actions"><span class="wb-status" id="rxStatus"></span></div>
-            </div>
-
-            <div class="tool-panel" id="tool-time" hidden>
-              <div class="tool-head">
-                <div><h3>Conversor Epoch / ISO 8601</h3><p>Aceita Unix em segundos, milissegundos ou strings ISO.</p></div>
-              </div>
-              <div class="wb-row">
-                <input class="wb-in" type="text" id="tsIn" placeholder="1796400000 ou 2026-12-05T18:00:00Z" spellcheck="false">
-                <button class="btn" data-act="tsNow" type="button">Agora</button>
-              </div>
-              <div class="wb-stack mt-14">
-                <div><label class="wb-lbl" for="tsUnix">Unix (s)</label><input class="wb-in" type="text" id="tsUnix" readonly></div>
-                <div><label class="wb-lbl" for="tsIso">ISO 8601 (UTC)</label><input class="wb-in" type="text" id="tsIso" readonly></div>
-                <div><label class="wb-lbl" for="tsLocal">Horário local</label><input class="wb-in" type="text" id="tsLocal" readonly></div>
-              </div>
-              <div class="wb-actions"><span class="wb-status" id="tsStatus"></span></div>
-            </div>
-          </div>
-        </div>
+        <div class="newsroom-grid" id="newsroomGrid"></div>
       </div>
     </section>
 
-    <section class="block band-dark" id="notas">
+    <section class="section-showcase" id="frentes">
       <div class="wrap">
-        <header class="block-head">
-          <h2>Como evoluir de Júnior a Staff</h2>
-          <p>Quatro pilares práticos que atravessam linguagens e modas, apoiados nas referências clássicas da engenharia de software.</p>
+        <header class="section-head-center">
+          <h2>Duas frentes para acelerar sua carreira em tecnologia</h2>
         </header>
 
-        <div class="notes" id="notesGrid">
-          <article class="note">
-            <header>
-              <span class="note-tag">01 &middot; FUNDAMENTOS</span>
-              <a class="note-link" href="https://teachyourselfcs.com/" target="_blank" rel="noopener noreferrer">Teach Yourself CS &#8599;</a>
-            </header>
-            <h3>Base sólida que sobrevive à troca de stack</h3>
-            <p>Frameworks giram a cada dois anos; redes, sistemas operacionais, bancos relacionais e algoritmos duram décadas. Entenda TCP/TLS, índices B-Tree, transações ACID e gerenciamento de memória para aprender qualquer linguagem ou nuvem nova em dias.</p>
-            <code class="note-spec">hábito: leia código-fonte e RFCs antes de tutoriais de 10 minutos</code>
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="/assets/img/track-career.jpg" alt="Ambiente claro de engenharia de software com monitor duplo e caderno de arquitetura" width="1200" height="896">
+            </div>
+            <h3>Carreira Dev: do primeiro código ao nível Staff</h3>
+            <p>O que realmente muda entre quem está começando e quem lidera decisões técnicas: base sólida, clareza na leitura de sistemas e impacto real no produto.</p>
+            <a class="pill pill-primary" href="#pilares">Ver como evoluir</a>
           </article>
 
-          <article class="note">
-            <header>
-              <span class="note-tag">02 &middot; OFÍCIO &amp; CODE REVIEW</span>
-              <a class="note-link" href="https://google.github.io/eng-practices/" target="_blank" rel="noopener noreferrer">Google Eng Practices &#8599;</a>
-            </header>
-            <h3>Código legível e depuração pela causa raiz</h3>
-            <p>A virada para pleno e sênior não está em digitar mais rápido, mas em escrever para quem vai dar manutenção, testar bordas e nunca mascarar sintoma com tentativa e erro. Bug sem causa raiz explicada volta disfarçado no próximo deploy.</p>
-            <code class="note-spec">regra: todo PR explica o porquê; todo fix reproduz a falha primeiro</code>
-          </article>
-
-          <article class="note">
-            <header>
-              <span class="note-tag">03 &middot; SISTEMAS EM PRODUÇÃO</span>
-              <a class="note-link" href="https://martinfowler.com/architecture/" target="_blank" rel="noopener noreferrer">Martin Fowler &#8599;</a>
-            </header>
-            <h3>Projetar pensando no caminho infeliz</h3>
-            <p>Código de verdade precisa sobreviver a rede lenta, fila cheia e reinício no meio da operação. Engenharia sênior exige timeouts explícitos, idempotência, backpressure, zero data race em estado compartilhado e observabilidade útil durante incidentes.</p>
-            <code class="note-spec">checklist: timeout, retry com backoff, circuit break e rollback seguro</code>
-          </article>
-
-          <article class="note">
-            <header>
-              <span class="note-tag">04 &middot; STAFF+ &amp; ESCALA</span>
-              <a class="note-link" href="https://staffeng.com/" target="_blank" rel="noopener noreferrer">StaffEng &#8599;</a>
-            </header>
-            <h3>Multiplicar times com escrita e decisões simples</h3>
-            <p>Acima de sênior, o maior gargalo deixa de ser código e passa a ser alinhamento e risco arquitetural. Escreva design docs curtos antes de mudanças grandes, registre alternativas descartadas e corte complexidade antes que vire dívida permanente.</p>
-            <code class="note-spec">modelo: RFD curto -&gt; problema, invariantes, trade-offs e critério de corte</code>
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="/assets/img/track-ai.jpg" alt="Computação moderna de alto desempenho sob iluminação natural" width="1200" height="896">
+            </div>
+            <h3>IA, Cloud &amp; Engenharia da Nova Geração</h3>
+            <p>Como copilotos, agentes autônomos e novas arquiteturas estão redesenhando o trabalho de software e criando vantagens para quem domina os fundamentos.</p>
+            <a class="pill pill-primary" href="#radar">Explorar tendências</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="block" id="editorial">
-      <div class="wrap editorial-grid">
-        <div id="radar">
-          <span id="leituras"></span>
-          <header class="sub-head">
-            <h2>Radar de engenharia</h2>
-            <p id="radarMeta">Artigos técnicos de arquitetura, segurança, sistemas distribuídos e backend.</p>
-          </header>
-          <div class="toolbar">
-            <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
-            <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Filtrar radar">
+    <section class="section-bridge" id="ponte">
+      <div class="wrap">
+        <header class="section-head-center">
+          <h2>Conecte aprendizado contínuo, tendências e comunidade tech</h2>
+          <div class="bridge-actions">
+            <button type="button" class="pill pill-primary" data-open-auth="1">Criar meu @handle</button>
+            <a class="circle-link" href="https://zanarelli.tech">
+              <span class="circle-arrow" aria-hidden="true">&#8594;</span>
+              <span>Ler notícias no Portal Tech</span>
+            </a>
           </div>
-          <noscript><p class="empty">Ative o JavaScript para ver o radar e as contribuições.</p></noscript>
-          <ul class="radar-grid" id="radarList"></ul>
-          <button class="btn more" id="radarMore" type="button" hidden>Mostrar mais</button>
+        </header>
+
+        <div class="bridge-frame">
+          <img src="/assets/img/community-studio.jpg" alt="Desenvolvedores debatendo arquitetura de sistemas em volta de mesa iluminada" width="1376" height="768">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-split" id="pilares">
+      <div class="wrap split-grid">
+        <div class="split-lead">
+          <h2>Pilares que transformam programadores em engenheiros completos</h2>
+          <p>Tecnologias mudam rápido, mas quem entende os alicerces navega qualquer onda do mercado com tranquilidade e destaque.</p>
+          <a class="pill pill-primary" href="#radar">Explorar leituras</a>
         </div>
 
-        <aside id="contribuicoes" aria-label="Prática em código aberto">
-          <header class="sub-head">
-            <h2>Prática Open Source</h2>
-            <p>Aprender lendo e corrigindo projetos reais de infraestrutura, segurança e runtime.</p>
-          </header>
-          <ul class="rows" id="contribList"></ul>
-          <p class="actions">
-            <button class="btn" id="contribMore" type="button" hidden>Mostrar todas</button>
-            <a class="btn" href="https://github.com/zanarellidev">GitHub</a>
-          </p>
-        </aside>
+        <div class="pillars-stack">
+          <article class="pillar-card">
+            <img class="pillar-thumb" src="/assets/img/track-career.jpg" alt="Fundamentos de engenharia" width="1200" height="896">
+            <div>
+              <h3>Fundamentos acima do hype</h3>
+              <p>Redes, bancos de dados, sistemas operacionais e algoritmos tornam qualquer framework novo trivial de aprender.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <img class="pillar-thumb" src="/assets/img/track-ai.jpg" alt="IA com critério técnico" width="1200" height="896">
+            <div>
+              <h3>Engenharia com IA sem perder o critério</h3>
+              <p>Agentes aceleram escrita; saber revisar código, pensar casos de borda e garantir segurança virou o grande diferencial.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <img class="pillar-thumb" src="/assets/img/community-studio.jpg" alt="Comunicação e impacto" width="1200" height="896">
+            <div>
+              <h3>Visão de produto e escrita clara</h3>
+              <p>Documentar decisões, cortar complexidade acidental e destravar o time multiplica seu alcance além do próprio editor.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-radar" id="radar">
+      <div class="wrap">
+        <header class="section-head-center">
+          <h2>Radar completo de engenharia &amp; tendências</h2>
+          <p class="radar-sub" id="radarMeta">Curadoria automática de fontes globais de tecnologia, sistemas, segurança e mercado dev.</p>
+        </header>
+
+        <div class="radar-controls">
+          <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
+          <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar assunto ou fonte">
+        </div>
+
+        <noscript><p class="empty">Ative o JavaScript para explorar o radar técnico.</p></noscript>
+        <ul class="radar-cards" id="radarList"></ul>
+        <div class="radar-more-wrap">
+          <button class="pill pill-outline" id="radarMore" type="button" hidden>Carregar mais leituras</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-community" id="comunidade">
+      <div class="wrap split-grid community-grid">
+        <div class="split-lead">
+          <h2>Construído para quem quer crescer na área e acompanhar o futuro do software</h2>
+          <p>Garanta seu identificador único <code>@handle</code> no ecossistema Zanarelli para transitar entre este portal de carreira e o portal de notícias tech com uma conta só.</p>
+          <button type="button" class="pill pill-primary" data-open-auth="1">Garantir meu @handle</button>
+        </div>
+
+        <div class="community-photo">
+          <img src="/assets/img/hero-craft.jpg" alt="Engenheiros debatendo sistemas e carreira em estúdio" width="1376" height="768">
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Raphael Zanarelli</span>
-      <a href="https://zanarelli.tech">zanarelli.tech</a>
-      <a href="https://zanarellidev.github.io">Currículo</a>
-      <a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
-      <a href="/.well-known/security.txt">security.txt</a>
-      <a href="https://github.com/zanarellidev/zanarelli.dev">Código</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">zanarelli<span>.</span>dev</a>
+        <p class="footer-note">Engenharia, evolução na carreira dev e futuro do desenvolvimento de software.</p>
+        <span class="footer-lang">Português (Brasil)</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Carreira Dev</h4>
+        <ul>
+          <li><a href="#missao">Manifesto</a></li>
+          <li><a href="#frentes">Jornada Júnior a Staff</a></li>
+          <li><a href="#pilares">Pilares de Evolução</a></li>
+          <li><a href="#destaques">Em alta agora</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ecossistema</h4>
+        <ul>
+          <li><a href="https://zanarelli.tech">Portal zanarelli.tech</a></li>
+          <li><a href="#radar">Radar de Engenharia</a></li>
+          <li><button type="button" class="footer-link-btn" data-open-auth="1">Criar meu @handle</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Transparência</h4>
+        <ul>
+          <li><a href="/.well-known/security.txt">security.txt</a></li>
+          <li><a href="https://github.com/zanarellidev/zanarelli.dev">Código no GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
