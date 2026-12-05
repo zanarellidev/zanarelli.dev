@@ -90,14 +90,6 @@
     onScroll();
   }
 
-  /* Open auth modal from CTA buttons */
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-open-auth]');
-    if (!trigger) return;
-    const authBtn = $('authBtn');
-    if (authBtn) authBtn.click();
-  });
-
   /* Hero Story Carousel */
   let currentSlide = 0;
   let paused = false;
