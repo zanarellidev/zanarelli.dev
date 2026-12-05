@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zanarelli.dev | Engenharia, Sistemas e Bancada Dev</title>
-  <meta name="description" content="Portal técnico de engenharia de software e plataformas: bancada client-side (JWT, JSON, Hash, Regex), runbooks de produção, radar de engenharia e contribuições open source.">
+  <title>zanarelli.dev | Engenharia de Sistemas, Segurança &amp; Open Source</title>
+  <meta name="description" content="Notas de arquitetura (RFDs), pesquisa em segurança e concorrência, contribuições upstream em Istio, Envoy, OPA e OpenTelemetry, bancada WebCrypto local e radar técnico.">
   <link rel="canonical" href="https://zanarelli.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="zanarelli.dev | Engenharia, Sistemas e Bancada Dev">
-  <meta property="og:description" content="Bancada client-side, arquitetura de produção, runbooks de campo e radar diário de engenharia.">
+  <meta property="og:title" content="zanarelli.dev | Engenharia de Sistemas, Segurança &amp; Open Source">
+  <meta property="og:description" content="Notas de arquitetura, contribuições upstream em CNCF/Spring/Go-JOSE, bancada client-side WebCrypto e radar técnico curado.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta property="og:site_name" content="zanarelli.dev">
   <meta property="og:locale" content="pt_BR">
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Bancada client-side, arquitetura de produção, runbooks de campo e radar diário de engenharia."},{"@type":"Person","name":"Raphael Zanarelli","url":"https://zanarelli.dev/","sameAs":["https://github.com/zanarellidev"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Notas de arquitetura, código upstream em projetos Cloud Native e segurança, bancada WebCrypto local e radar técnico."},{"@type":"Person","name":"Raphael Zanarelli","url":"https://zanarelli.dev/","sameAs":["https://github.com/zanarellidev"]}]}</script>
   <script src="/assets/theme.js"></script>
   <script src="/assets/auth.js" defer></script>
   <script src="/assets/app.js" defer></script>
@@ -35,11 +35,11 @@
   <header class="topbar">
     <div class="wrap">
       <nav class="tabs" aria-label="Seções">
-        <a href="#arquitetura">Arquitetura</a>
+        <a href="#arquitetura">Visão</a>
         <a href="#bancada">Bancada</a>
-        <a href="#runbooks">Runbooks</a>
+        <a href="#notas">Notas &amp; RFDs</a>
         <a href="#radar">Radar</a>
-        <a href="#contribuicoes">Open Source</a>
+        <a href="#contribuicoes">Upstream</a>
         <a href="https://zanarelli.tech">Portal Tech</a>
       </nav>
       <button class="auth-btn" id="authBtn" type="button" hidden>Entrar</button>
@@ -50,11 +50,11 @@
   <div class="wrap mast">
     <a class="wordmark" href="/">zanarelli<span>.</span>dev</a>
     <div class="about">
-      <p class="tagline">Engenharia, Sistemas &amp; Bancada Dev</p>
+      <p class="tagline">Engenharia de Sistemas, Segurança &amp; Upstream</p>
       <dl class="mast-stats">
         <div><dd id="statPrs">–</dd><dt>PRs mergeados</dt></div>
         <div><dd id="statProjects">–</dd><dt>Projetos OSS</dt></div>
-        <div><dd id="statSources">–</dd><dt>Fontes no radar</dt></div>
+        <div><dd id="statSources">–</dd><dt>Fontes curadas</dt></div>
       </dl>
     </div>
   </div>
@@ -63,37 +63,37 @@
     <section class="intro" id="arquitetura">
       <div class="wrap intro-grid">
         <div class="intro-lead">
-          <span class="kicker">Sistemas Distribuídos &middot; Plataforma &middot; AppSec</span>
-          <h1>Engenharia de plataforma, segurança e operação em produção.</h1>
-          <p class="lead">Bancada de diagnóstico local sem telemetria, runbooks de campo para TLS, DNS e Kubernetes, radar técnico curado e contribuições em CNCF, OpenTelemetry e Spring.</p>
+          <span class="kicker">Raphael Zanarelli</span>
+          <h1>Sistemas em produção, segurança aplicada e código upstream.</h1>
+          <p class="lead">Atuação em plano de dados e controle Kubernetes, criptografia e identidade (OIDC/JWK), observabilidade e remoção de condições de corrida sob carga. Este espaço registra notas de design, utilitários WebCrypto locais e trabalho mergeado em Istio, Envoy Gateway, OPA, OpenTelemetry, KEDA e Go-JOSE.</p>
           <p class="actions">
-            <a class="btn primary" href="#bancada">Abrir bancada dev</a>
-            <a class="btn" href="#runbooks">Runbooks CLI</a>
-            <a class="btn" href="#radar">Radar técnico</a>
+            <a class="btn primary" href="#notas">Notas &amp; RFDs</a>
+            <a class="btn" href="#contribuicoes">PRs mergeados</a>
+            <a class="btn" href="#bancada">Bancada local</a>
           </p>
         </div>
 
-        <aside class="stack-cards" aria-label="Sistemas em produção">
-          <p class="box-label">Sistemas em produção</p>
+        <aside class="stack-cards" aria-label="Domínios de atuação">
+          <p class="box-label">Domínios de engenharia</p>
           <article class="stack-item">
-            <span class="stack-tag">01 · AUTH</span>
+            <span class="stack-tag">NET &amp; K8S</span>
             <div>
-              <h3>Identidade Unificada</h3>
-              <p>OIDC + OTP por e-mail em <code>auth.zanarelli.dev</code> com <code>@handle</code> único entre <code>.tech</code> e <code>.dev</code>.</p>
+              <h3>Mesh, CNI &amp; Control Planes</h3>
+              <p>Determinismo de iptables em Istio Ambient, reconciliação de Secret/TLS no Envoy Gateway, ExternalDNS e KEDA.</p>
             </div>
           </article>
           <article class="stack-item">
-            <span class="stack-tag">02 · MAIL</span>
+            <span class="stack-tag">SEC &amp; AUTH</span>
             <div>
-              <h3>Stack Própria de E-mail</h3>
-              <p>Stalwart v1.2.1 na OCI com TLS Let's Encrypt, IMAPS 993, DKIM/DMARC e relay OCI Email Delivery.</p>
+              <h3>Identidade, Cripto &amp; Política</h3>
+              <p>Validação de curvas EC/JWK em <code>go-jose</code>, avaliadores AST no OPA, broker OIDC/JWKS e portais sob Trusted Types.</p>
             </div>
           </article>
           <article class="stack-item">
-            <span class="stack-tag">03 · EDGE</span>
+            <span class="stack-tag">RUNTIME</span>
             <div>
-              <h3>Portais Zero-Inline</h3>
-              <p>Build isolado em <code>_site/</code>, CSP <code>default-src 'none'</code> e Trusted Types sem JS/CSS inline.</p>
+              <h3>Concorrência &amp; Telemetria</h3>
+              <p>Correção de data races em <code>zstd</code> e pools X.509, backpressure TCP e coletores OpenTelemetry de alta vazão.</p>
             </div>
           </article>
         </aside>
@@ -103,8 +103,8 @@
     <section class="block" id="bancada">
       <div class="wrap">
         <header class="block-head">
-          <h2>Bancada de diagnóstico</h2>
-          <p>WebCrypto e parsing 100% locais no navegador. Nenhum JWT, chave ou payload sai da máquina.</p>
+          <h2>Bancada de inspeção</h2>
+          <p>WebCrypto e parsing executados integralmente na memória do navegador, sem egress de payloads, JWTs ou chaves.</p>
         </header>
 
         <div class="workbench">
@@ -223,43 +223,52 @@
       </div>
     </section>
 
-    <section class="block band-dark" id="runbooks">
+    <section class="block band-dark" id="notas">
       <div class="wrap">
         <header class="block-head">
-          <h2>Runbooks de campo</h2>
-          <p>Comandos diretos para validar cadeia TLS, DNS/DMARC, pods em falha e latência de rede em produção.</p>
+          <h2>Notas de Arquitetura &amp; Trade-offs</h2>
+          <p>Invariantes, causas raiz e decisões técnicas extraídas de incidentes em produção e código mergeado upstream.</p>
         </header>
 
-        <div class="prompts" id="prompts">
-          <article class="prompt">
-            <header><h3>Certificado TLS &amp; cadeia</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Confere emissor, validade e SANs sem baixar o site.</p>
-<pre tabindex="0">echo | openssl s_client -connect host:443 -servername host 2&gt;/dev/null \
-  | openssl x509 -noout -issuer -dates -ext subjectAltName</pre>
+        <div class="notes" id="notesGrid">
+          <article class="note">
+            <header>
+              <span class="note-tag">RFD 01 &middot; ISTIO CNI</span>
+              <a class="note-link" href="https://github.com/istio/istio/pull/61024" target="_blank" rel="noopener noreferrer">istio/istio#61024 &#8599;</a>
+            </header>
+            <h3>Determinismo de backend iptables entre reinícios</h3>
+            <p>Em nós com stack híbrido nftables/legacy, heurísticas baseadas apenas em volume de regras oscilavam após reboot, rompendo o datapath do modo ambient. Fixar a detecção de backend eliminou o flip-flopping durante o ciclo do DaemonSet.</p>
+            <code class="note-spec">invariante: backend(boot_0) == backend(cni_restart)</code>
           </article>
 
-          <article class="prompt">
-            <header><h3>DNS, MX, SPF &amp; DMARC</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Consulta direta no resolvedor público ignorando cache local.</p>
-<pre tabindex="0">dig +short A dominio.dev @1.1.1.1
-dig +short MX dominio.dev @1.1.1.1
-dig +short TXT dominio.dev @1.1.1.1
-dig +short TXT _dmarc.dominio.dev @1.1.1.1</pre>
+          <article class="note">
+            <header>
+              <span class="note-tag">RFD 02 &middot; KEDA &amp; ENVOY TLS</span>
+              <a class="note-link" href="https://github.com/kedacore/keda/pull/8126" target="_blank" rel="noopener noreferrer">kedacore/keda#8126 &#8599;</a>
+            </header>
+            <h3>Rotação de CA e reconciliação de Secret sem data race</h3>
+            <p>Anexar certificados ao mesmo x509.CertPool em execução gerava crescimento monotônico de memória e data race na coleta de métricas. A solução reconstruiu o pool apenas no evento de rotação e alinhou a reconciliação de TLS Secret no Envoy Gateway.</p>
+            <code class="note-spec">fluxo: ca_rotate -&gt; rebuild(pool) | secret_watch -&gt; reconcile(ListenerSet)</code>
           </article>
 
-          <article class="prompt">
-            <header><h3>Kubernetes: pods &amp; eventos</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Isola pods fora de Running, eventos recentes e crash do container anterior.</p>
-<pre tabindex="0">kubectl get pods -A --field-selector=status.phase!=Running
-kubectl get events -A --sort-by=.lastTimestamp | tail -n 20
-kubectl logs -n ns deploy/app --previous --tail=200</pre>
+          <article class="note">
+            <header>
+              <span class="note-tag">RFD 03 &middot; OPA AST &amp; ZSTD</span>
+              <a class="note-link" href="https://github.com/open-policy-agent/opa/pull/8962" target="_blank" rel="noopener noreferrer">opa#8962 &#8599;</a>
+            </header>
+            <h3>Isolamento de estado compartilhado em Rego e Zstd</h3>
+            <p>Reuso de buffer em outputVarsForExprEq no avaliador AST do OPA carregava variáveis residuais entre expressões, enquanto dicionários Zstd concorrentes escreviam MaxDecodedSize sem proteção. Zerar buffers na entrada e isolar estado mutável eliminou as corridas.</p>
+            <code class="note-spec">contrato: zero shared mutable state across concurrent AST / dict calls</code>
           </article>
 
-          <article class="prompt">
-            <header><h3>Latência HTTP &amp; portas</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Mede DNS, handshake TLS e tempo total da resposta.</p>
-<pre tabindex="0">curl -so /dev/null -w "dns %{time_namelookup}  tls %{time_appconnect}  total %{time_total}\n" https://host
-ss -tlnp | grep -E ":(80|443|25|993)\s"</pre>
+          <article class="note">
+            <header>
+              <span class="note-tag">RFD 04 &middot; BROKER OIDC &amp; CSP</span>
+              <a class="note-link" href="https://github.com/zanarellidev/zanarelli.dev" target="_blank" rel="noopener noreferrer">zanarelli.dev &#8599;</a>
+            </header>
+            <h3>Identidade stateless sob Trusted Types obrigatório</h3>
+            <p>O fluxo único de sessão entre .dev e .tech valida id_token via Google JWKS e OTP em SMTP próprio (Stalwart + OCI) num broker separado (auth.zanarelli.dev), mantendo o frontend em static edge estrito sem inline scripts nem innerHTML.</p>
+            <code class="note-spec">csp: default-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'</code>
           </article>
         </div>
       </div>
@@ -271,7 +280,7 @@ ss -tlnp | grep -E ":(80|443|25|993)\s"</pre>
           <span id="leituras"></span>
           <header class="sub-head">
             <h2>Radar de engenharia</h2>
-            <p id="radarMeta">Artigos de segurança, sistemas distribuídos, plataforma e backend.</p>
+            <p id="radarMeta">Fontes primárias de sistemas distribuídos, segurança, plataforma e backend.</p>
           </header>
           <div class="toolbar">
             <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
@@ -284,8 +293,8 @@ ss -tlnp | grep -E ":(80|443|25|993)\s"</pre>
 
         <aside id="contribuicoes" aria-label="Contribuições open source">
           <header class="sub-head">
-            <h2>Open Source</h2>
-            <p>PRs de minha autoria mergeados em projetos de terceiros.</p>
+            <h2>Upstream</h2>
+            <p>Pull requests mergeados em projetos de infraestrutura, segurança e runtime.</p>
           </header>
           <ul class="rows" id="contribList"></ul>
           <p class="actions">

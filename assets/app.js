@@ -213,24 +213,6 @@
     }
   });
 
-  /* runbooks copy */
-
-  async function copyRunbook(button) {
-    const pre = button.closest('.prompt').querySelector('pre');
-    try {
-      await navigator.clipboard.writeText(pre.textContent);
-      toast('Comando copiado');
-    } catch {
-      window.getSelection().selectAllChildren(pre);
-      toast('Selecionado: copie com Ctrl+C ou ⌘C');
-    }
-  }
-
-  $('prompts').addEventListener('click', (event) => {
-    const button = event.target.closest('.copy');
-    if (button) copyRunbook(button).catch(console.error);
-  });
-
   /* radar */
 
   const radar = { items: [], category: '', query: '', shown: PAGE_SIZE };
