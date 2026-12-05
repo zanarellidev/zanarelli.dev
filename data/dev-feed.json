@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 18:37 UTC",
+  "updated_at": "2026-12-05 23:59 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
@@ -84,6 +84,16 @@
       "hash": "b7bcbd75411bbe93"
     },
     {
+      "title": "Introducing Spring AI Agent: Type-Safe Agentic Foundations for Java and Kotlin",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1796256000.0,
+      "published_iso": "2026-12-03 00:00 UTC",
+      "summary": "On behalf of the Spring AI team, I'm excited to introduce Spring AI Agent, a new project that brings type-safe agentic foundations to Java and Kotlin. An agent is a model plus a harness, and Spring AI already lets you build one with Chat...",
+      "hash": "01eed9eb1d0689ed"
+    },
+    {
       "title": "Cryptographic Algorithm Plans and Recommendations",
       "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html",
       "source": "Let's Encrypt",
@@ -102,16 +112,6 @@
       "published_iso": "2026-12-03 00:00 UTC",
       "summary": "To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe expects to support post-quantum key exchange algorithms for compatible clients...",
       "hash": "dc4cb3f87d8d8730"
-    },
-    {
-      "title": "A Bootiful Podcast: Vaadin's Leif Åstrand and Marcus Hellberg",
-      "url": "https://spring.io/blog/2026/12/03/a-bootiful-podcast-vaadin",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796256000.0,
-      "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "Hi, Spring fans! At Vaadin Create 2026 in Barcelona, this episode captures a fast-paced, highly energized conversation with Vaadin's Leif Åstrand and Marcus Hellberg about the future of software development in the age of AI. From the con...",
-      "hash": "9c360a4c7f71c41a"
     },
     {
       "title": "Who can write to your AWS database?",
