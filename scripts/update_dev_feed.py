@@ -48,7 +48,7 @@ DEV_FEEDS = [
 
 PRERELEASE = re.compile(r"(?i)alpha|beta|nightly|preview|[-.]dev\b|rc[-.]?\d")
 SLOP_TITLE = re.compile(
-    r"(?i)\b(sponsors-only newsletter|billing contact|public servants|webinar|pricing update|podcast episode)\b"
+    r"(?i)\b(sponsors-only newsletter|billing contact|public servants|webinar|pricing update|podcast)\b"
 )
 MAX_AGE_SECONDS = 30 * 24 * 3600
 
@@ -203,6 +203,36 @@ def contributions_or_previous(path: Path) -> List[Dict[str, str]]:
     return found or previous_contributions(path)
 
 
+def _norm_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+
+
+def enqueue_dev_items(prev_items: List[Dict[str, Any]], fresh_items: List[Dict[str, Any]], max_items: int = 48) -> List[Dict[str, Any]]:
+    valid_prev = [
+        it for it in prev_items
+        if isinstance(it, dict) and it.get("hash") and it.get("title") and not SLOP_TITLE.search(it.get("title", ""))
+    ]
+    seen_hashes = {it["hash"] for it in valid_prev}
+    seen_titles = {_norm_title(it["title"]) for it in valid_prev}
+    per_source_new: Dict[str, int] = {}
+    approved_new: List[Dict[str, Any]] = []
+    for it in sorted(fresh_items, key=lambda x: x.get("published_ts", 0), reverse=True):
+        title = it.get("title", "")
+        norm = _norm_title(title)
+        src = it.get("source", "")
+        if it["hash"] in seen_hashes or norm in seen_titles or SLOP_TITLE.search(title):
+            continue
+        if per_source_new.get(src, 0) >= 2:
+            continue
+        seen_hashes.add(it["hash"])
+        seen_titles.add(norm)
+        per_source_new[src] = per_source_new.get(src, 0) + 1
+        approved_new.append(it)
+    merged = approved_new + valid_prev
+    merged.sort(key=lambda x: x.get("published_ts", 0), reverse=True)
+    return merged[:max_items]
+
+
 def main(out_path: Path | None = None):
     if out_path is None:
         out_path = Path(__file__).resolve().parent.parent / "data" / "dev-feed.json"
@@ -232,12 +262,23 @@ def main(out_path: Path | None = None):
         per_source[it["source"]] = per_source.get(it["source"], 0) + 1
         deduped.append(it)
 
+    prev_items: List[Dict[str, Any]] = []
+    if out_path.exists():
+        try:
+            prev_payload = json.loads(out_path.read_text(encoding="utf-8"))
+            if isinstance(prev_payload.get("items"), list):
+                prev_items = prev_payload["items"]
+        except Exception:
+            prev_items = []
+
+    queued = enqueue_dev_items(prev_items, deduped, 48) if prev_items else deduped[:48]
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "feeds_ok": feeds_ok,
         "feeds_total": len(DEV_FEEDS),
-        "items": deduped[:48],
+        "items": queued,
         "contributions": contributions,
     }
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
