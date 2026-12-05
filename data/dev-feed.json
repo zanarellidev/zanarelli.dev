@@ -1,27 +1,227 @@
 {
-  "updated_at": "2026-12-03 19:31 UTC",
+  "updated_at": "2026-12-05 00:55 UTC",
   "feeds_ok": 15,
   "feeds_total": 15,
   "items": [
     {
-      "title": "Ollama v0.40.20",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc2",
-      "source": "Ollama",
-      "category": "infra",
-      "published_ts": 1796318758.0,
-      "published_iso": "2026-12-03 17:25 UTC",
-      "summary": "",
-      "hash": "77f96247763bceeb"
+      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+      "url": "https://simonwillison.net/2026/Dec/4/talk-python/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796428486.0,
+      "published_iso": "2026-12-04 23:54 UTC",
+      "summary": "I'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent , my post about why Python 3.15 means I can start using Python 3.11 , a...",
+      "hash": "88329a5d803f1a97"
     },
     {
-      "title": "SHA-256 Git repositories are now in public preview",
-      "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
+      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796427250.0,
+      "published_iso": "2026-12-04 23:34 UTC",
+      "summary": "Datasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data fr...",
+      "hash": "36e2399f9cd89ad6"
+    },
+    {
+      "title": "Billing contact email verification is now available",
+      "url": "https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/",
       "source": "GitHub Changelog",
       "category": "ferramentas",
-      "published_ts": 1796317880.0,
-      "published_iso": "2026-12-03 17:11 UTC",
-      "summary": "Support for Git repositories that use SHA-256 is now available in public preview on github.com and GitHub Enterprise Cloud with data residency, giving you a more secure alternative to SHA-1 for new r… The post SHA-256 Git repositories ar...",
-      "hash": "69b4fed232c74aba"
+      "published_ts": 1796426039.0,
+      "published_iso": "2026-12-04 23:13 UTC",
+      "summary": "Billing email verification is now available as an additional guardrail for organizations and enterprise accounts. It helps confirm access to billing contact email addresses and gives admins visibilit… The post Billing contact email verif...",
+      "hash": "24cf67395203e3cd"
+    },
+    {
+      "title": "New GitHub Apps and OAuth apps require expiring user tokens",
+      "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796425195.0,
+      "published_iso": "2026-12-04 22:59 UTC",
+      "summary": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens. Tokens issued before then aren't affected. The post New GitHub Apps and OAuth apps require expiring user tokens appeared firs...",
+      "hash": "4ff93e3e5d9968b9"
+    },
+    {
+      "title": "LiteLLM 1.108.25 (LTS)",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.25",
+      "source": "LiteLLM",
+      "category": "infra",
+      "published_ts": 1796424400.0,
+      "published_iso": "2026-12-04 22:46 UTC",
+      "summary": "",
+      "hash": "fd8bf40204374795"
+    },
+    {
+      "title": "LiteLLM v1.112.2",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.2",
+      "source": "LiteLLM",
+      "category": "infra",
+      "published_ts": 1796424398.0,
+      "published_iso": "2026-12-04 22:46 UTC",
+      "summary": "",
+      "hash": "8d33a5cb3867510f"
+    },
+    {
+      "title": "Copilot usage metrics API adds user pull request activity",
+      "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796423922.0,
+      "published_iso": "2026-12-04 22:38 UTC",
+      "summary": "The user-level 1-day and 28-day reports in the Copilot usage metrics API now include pull request activity for enterprises and organizations. Each user row includes a pull_requests object showing how… The post Copilot usage metrics API a...",
+      "hash": "ed8721f5db57f7eb"
+    },
+    {
+      "title": "GitHub Copilot in VS Code, November 2026 releases",
+      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "source": "GitHub Changelog",
+      "category": "ferramentas",
+      "published_ts": 1796417627.0,
+      "published_iso": "2026-12-04 20:53 UTC",
+      "summary": "This changelog highlights key updates from VS Code v1.145, v1.146, v1.147, and v1.148, shipped throughout November 2026. The post GitHub Copilot in VS Code, November 2026 releases appeared first on The GitHub Blog .",
+      "hash": "176cbcb97efa2ed5"
+    },
+    {
+      "title": "Claude Code v2.1.337",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "source": "Claude Code",
+      "category": "ferramentas",
+      "published_ts": 1796412332.0,
+      "published_iso": "2026-12-04 19:25 UTC",
+      "summary": "",
+      "hash": "638751a4bc9cb018"
+    },
+    {
+      "title": "November sponsors-only newsletter",
+      "url": "https://simonwillison.net/2026/Dec/4/november/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796410132.0,
+      "published_iso": "2026-12-04 18:48 UTC",
+      "summary": "I just sent the November edition of my sponsors-only monthly newsletter . If you are a sponsor (or start a sponsorship now) you can access it here . This month: LLM inflection points at AIE Code Summit Engineering impact of LLMs on Lenny...",
+      "hash": "4044c23321c899e4"
+    },
+    {
+      "title": "Commitment tuning: Training reasoning models without annotated rationales",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "source": "Google Research",
+      "category": "modelos",
+      "published_ts": 1796400312.0,
+      "published_iso": "2026-12-04 16:05 UTC",
+      "summary": "General Science",
+      "hash": "056234a9e40888ec"
+    },
+    {
+      "title": "Expanding AI access for California’s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796400000.0,
+      "published_iso": "2026-12-04 16:00 UTC",
+      "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+      "hash": "7dd96501f27b5a89"
+    },
+    {
+      "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+      "source": "AWS Machine Learning",
+      "category": "infra",
+      "published_ts": 1796399256.0,
+      "published_iso": "2026-12-04 15:47 UTC",
+      "summary": "AWS Quick provides native usage datasets that record who uses Quick and Kiro, how much, and where agent hours go. This post shows how to set up the four usage datasets, ask questions about them in plain language, control who can read the...",
+      "hash": "3f26aeedf307d65b"
+    },
+    {
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796398206.0,
+      "published_iso": "2026-12-04 15:30 UTC",
+      "summary": "",
+      "hash": "4d233fcb8e8623e4"
+    },
+    {
+      "title": "CRI-O ended support for container-level restore",
+      "url": "https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/",
+      "source": "CNCF Blog",
+      "category": "infra",
+      "published_ts": 1796387400.0,
+      "published_iso": "2026-12-04 12:30 UTC",
+      "summary": "TL;DR Background: Checkpoint and restore in CRI-O CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a container launches its application from the beginning. With container-level restore...",
+      "hash": "fd10702570a2b817"
+    },
+    {
+      "title": "Ollama v0.40.21",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "source": "Ollama",
+      "category": "infra",
+      "published_ts": 1796361745.0,
+      "published_iso": "2026-12-04 05:22 UTC",
+      "summary": "",
+      "hash": "a976c1664f369552"
+    },
+    {
+      "title": "Ollama v0.40.20",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+      "source": "Ollama",
+      "category": "infra",
+      "published_ts": 1796347365.0,
+      "published_iso": "2026-12-04 01:22 UTC",
+      "summary": "",
+      "hash": "940ee6f9a672f774"
+    },
+    {
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face",
+      "category": "modelos",
+      "published_ts": 1796342400.0,
+      "published_iso": "2026-12-04 00:00 UTC",
+      "summary": "",
+      "hash": "5eca8860eaebf67e"
+    },
+    {
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "source": "OpenAI",
+      "category": "modelos",
+      "published_ts": 1796342400.0,
+      "published_iso": "2026-12-04 00:00 UTC",
+      "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "hash": "d5586bff1aad9fb6"
+    },
+    {
+      "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
+      "url": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
+      "source": "Simon Willison",
+      "category": "pratica",
+      "published_ts": 1796342361.0,
+      "published_iso": "2026-12-03 23:59 UTC",
+      "summary": "Today's video covers creating tables in Datasette, inserting and updating data, altering tables, and setting up foreign key and many-to-many relationships. It also features the new ability to set the \"label column\" for a table ( added in...",
+      "hash": "46277a20dae0ff0a"
+    },
+    {
+      "title": "LiteLLM 1.108.24 (LTS)",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.24",
+      "source": "LiteLLM",
+      "category": "infra",
+      "published_ts": 1796330333.0,
+      "published_iso": "2026-12-03 20:38 UTC",
+      "summary": "",
+      "hash": "a633f802f126d4ff"
+    },
+    {
+      "title": "Claude Code v2.1.336",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+      "source": "Claude Code",
+      "category": "ferramentas",
+      "published_ts": 1796328971.0,
+      "published_iso": "2026-12-03 20:16 UTC",
+      "summary": "",
+      "hash": "56d181441129aabe"
     },
     {
       "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
@@ -74,26 +274,6 @@
       "hash": "945434b71ed25cba"
     },
     {
-      "title": "Pillsbury is rethinking access to its collective legal knowledge",
-      "url": "https://openai.com/business/customer-stories/pillsbury",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1796284800.0,
-      "published_iso": "2026-12-03 08:00 UTC",
-      "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
-      "hash": "3e66faa090f5761e"
-    },
-    {
-      "title": "Quoting Matthew Prince",
-      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796274401.0,
-      "published_iso": "2026-12-03 05:06 UTC",
-      "summary": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called...",
-      "hash": "2f13771013b3b2cb"
-    },
-    {
       "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
       "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
       "source": "Hugging Face",
@@ -114,16 +294,6 @@
       "hash": "97276f5c115fb4da"
     },
     {
-      "title": "Datasette Charts: Datasette Advent Day 2",
-      "url": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796255943.0,
-      "published_iso": "2026-12-02 23:59 UTC",
-      "summary": "Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line...",
-      "hash": "675c26ded30521bf"
-    },
-    {
       "title": "LiteLLM v1.112.1",
       "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.1",
       "source": "LiteLLM",
@@ -134,36 +304,6 @@
       "hash": "4d1884b8d83f9821"
     },
     {
-      "title": "datasette 1.0a47",
-      "url": "https://simonwillison.net/2026/Dec/2/datasette/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796242145.0,
-      "published_iso": "2026-12-02 20:09 UTC",
-      "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046 . You can now re-arrange the order in...",
-      "hash": "9fcc5748ec26c1b3"
-    },
-    {
-      "title": "The demand for frontier intelligence",
-      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "source": "OpenAI",
-      "category": "modelos",
-      "published_ts": 1796241600.0,
-      "published_iso": "2026-12-02 20:00 UTC",
-      "summary": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
-      "hash": "b29cd02dde08de01"
-    },
-    {
-      "title": "LiteLLM 1.108.23 (LTS)",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.23",
-      "source": "LiteLLM",
-      "category": "infra",
-      "published_ts": 1796240770.0,
-      "published_iso": "2026-12-02 19:46 UTC",
-      "summary": "",
-      "hash": "6784630e1620841e"
-    },
-    {
       "title": "How do you build securely when AI is writing more of the code?",
       "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
       "source": "GitHub AI & ML",
@@ -172,46 +312,6 @@
       "published_iso": "2026-12-02 18:30 UTC",
       "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared...",
       "hash": "85f785e2b7269ec7"
-    },
-    {
-      "title": "Per-model token breakdown in the AI usage REST API",
-      "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1796235725.0,
-      "published_iso": "2026-12-02 18:22 UTC",
-      "summary": "You can now get a per-model breakdown of the tokens behind your AI credits from the GitHub REST API. The following AI credit usage endpoints return token counts: The post Per-model token breakdown in the AI usage REST API appeared first...",
-      "hash": "49abbdc1c6e300e0"
-    },
-    {
-      "title": "Billing usage report API limited to the past 24 months",
-      "url": "https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1796229114.0,
-      "published_iso": "2026-12-02 16:31 UTC",
-      "summary": "Starting January 1, 2027, the Get billing usage report REST API endpoints return only data from the past 24 months. This matches the retention of the other billing usage report endpoints, such as the… The post Billing usage report API li...",
-      "hash": "d9bef26ad861bf04"
-    },
-    {
-      "title": "Usage reports now include a user ID column",
-      "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/",
-      "source": "GitHub Changelog",
-      "category": "ferramentas",
-      "published_ts": 1796227641.0,
-      "published_iso": "2026-12-02 16:07 UTC",
-      "summary": "Usage reports that include a username column now include a user_id column next to it. The column contains the ID of the account that generated the usage, including bot accounts, and it's empty for us… The post Usage reports now include a...",
-      "hash": "33604c7d1eb2ca62"
-    },
-    {
-      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
-      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1796224007.0,
-      "published_iso": "2026-12-02 15:06 UTC",
-      "summary": "",
-      "hash": "8d911eb36001a8ea"
     },
     {
       "title": "Lessons from production: Scaling OpenTelemetry and measuring eBPF overhead",
@@ -234,46 +334,6 @@
       "hash": "ba19447e30550a3f"
     },
     {
-      "title": "LiteLLM 1.108.22 (LTS)",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.22",
-      "source": "LiteLLM",
-      "category": "infra",
-      "published_ts": 1796171026.0,
-      "published_iso": "2026-12-02 00:23 UTC",
-      "summary": "",
-      "hash": "aabff15882004caf"
-    },
-    {
-      "title": "Voice Code Bench joins the Open ASR Leaderboard",
-      "url": "https://huggingface.co/blog/voice-code-bench",
-      "source": "Hugging Face",
-      "category": "modelos",
-      "published_ts": 1796169600.0,
-      "published_iso": "2026-12-02 00:00 UTC",
-      "summary": "",
-      "hash": "8fe571ad384ef01f"
-    },
-    {
-      "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
-      "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
-      "source": "Simon Willison",
-      "category": "pratica",
-      "published_ts": 1796169541.0,
-      "published_iso": "2026-12-01 23:59 UTC",
-      "summary": "My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be p...",
-      "hash": "62e8e92eeec2c78a"
-    },
-    {
-      "title": "LiteLLM v1.112.0",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.0",
-      "source": "LiteLLM",
-      "category": "infra",
-      "published_ts": 1796166649.0,
-      "published_iso": "2026-12-01 23:10 UTC",
-      "summary": "",
-      "hash": "c35378c7b9a6a93e"
-    },
-    {
       "title": "Claude Code v2.1.334",
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
       "source": "Claude Code",
@@ -292,26 +352,6 @@
       "published_iso": "2026-12-01 10:00 UTC",
       "summary": "A rich AI ecosystem needs more than powerful models and agents. It needs a shared foundation where developers can build the security, infrastructure, and operational tools that AI applications depend on. Kubernetes gave the cloud ecosyst...",
       "hash": "752a43d75b86af24"
-    },
-    {
-      "title": "Claude Code v2.1.333",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
-      "source": "Claude Code",
-      "category": "ferramentas",
-      "published_ts": 1796077849.0,
-      "published_iso": "2026-11-30 22:30 UTC",
-      "summary": "",
-      "hash": "97174fffe966ea45"
-    },
-    {
-      "title": "From runtime alert to merge request: An AI agent that mitigates Kubernetes threats with Falco and Kyverno",
-      "url": "https://www.cncf.io/blog/2026/11/30/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-kubernetes-threats-with-falco-and-kyverno/",
-      "source": "CNCF Blog",
-      "category": "infra",
-      "published_ts": 1796073945.0,
-      "published_iso": "2026-11-30 21:25 UTC",
-      "summary": "Kubernetes has become the standard platform for running business applications, from ecommerce services to cloud-native network functions. Workloads are created, scaled and replaced every few minutes, and every container is a potential en...",
-      "hash": "154ba4b2e8337e2f"
     },
     {
       "title": "Bringing climate risk into focus with GenFocal",
@@ -352,16 +392,6 @@
       "published_iso": "2026-11-30 16:00 UTC",
       "summary": "More repositories are opening a private channel for vulnerability reports—and researchers are using it at record scale. Here’s what the data tells us about adoption, response times, advisory metadata, and the work ahead. The post Private...",
       "hash": "39fe5e8c675cbae7"
-    },
-    {
-      "title": "Ollama v0.40.19",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-      "source": "Ollama",
-      "category": "infra",
-      "published_ts": 1795816052.0,
-      "published_iso": "2026-11-27 21:47 UTC",
-      "summary": "",
-      "hash": "5e7004317a04e455"
     }
   ],
   "contributions": [
