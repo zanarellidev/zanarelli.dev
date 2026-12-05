@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zanarelli.dev | Engenharia com agentes de IA</title>
-  <meta name="description" content="Engenharia de software com agentes de IA: método de trabalho, prompts prontos, radar de ferramentas e contribuições open source.">
+  <title>zanarelli.dev | Engenharia, Sistemas e Bancada Dev</title>
+  <meta name="description" content="Portal técnico de engenharia de software e plataformas: bancada client-side (JWT, JSON, Hash, Regex), runbooks de produção, radar de engenharia e contribuições open source.">
   <link rel="canonical" href="https://zanarelli.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="zanarelli.dev | Engenharia com agentes de IA">
-  <meta property="og:description" content="Método de trabalho, prompts prontos, radar de ferramentas de IA e contribuições open source.">
+  <meta property="og:title" content="zanarelli.dev | Engenharia, Sistemas e Bancada Dev">
+  <meta property="og:description" content="Bancada client-side, arquitetura de produção, runbooks de campo e radar diário de engenharia.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta property="og:site_name" content="zanarelli.dev">
   <meta property="og:locale" content="pt_BR">
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Engenharia de software com agentes de IA: método de trabalho, prompts prontos, radar de ferramentas e contribuições open source."},{"@type":"Person","name":"Raphael Zanarelli","url":"https://zanarelli.dev/","sameAs":["https://github.com/zanarellidev"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Bancada client-side, arquitetura de produção, runbooks de campo e radar diário de engenharia."},{"@type":"Person","name":"Raphael Zanarelli","url":"https://zanarelli.dev/","sameAs":["https://github.com/zanarellidev"]}]}</script>
   <script src="/assets/theme.js"></script>
   <script src="/assets/auth.js" defer></script>
   <script src="/assets/app.js" defer></script>
@@ -35,8 +35,9 @@
   <header class="topbar">
     <div class="wrap">
       <nav class="tabs" aria-label="Seções">
-        <a href="#metodo">Método</a>
-        <a href="#playbook">Playbook</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#bancada">Bancada</a>
+        <a href="#runbooks">Runbooks</a>
         <a href="#radar">Radar</a>
         <a href="#contribuicoes">Open Source</a>
         <a href="https://zanarelli.tech">Portal Tech</a>
@@ -49,7 +50,7 @@
   <div class="wrap mast">
     <a class="wordmark" href="/">zanarelli<span>.</span>dev</a>
     <div class="about">
-      <p class="tagline">Engenharia com agentes de IA, validada por evidência.</p>
+      <p class="tagline">Engenharia, Sistemas &amp; Bancada Dev</p>
       <dl class="mast-stats">
         <div><dd id="statPrs">–</dd><dt>PRs mergeados</dt></div>
         <div><dd id="statProjects">–</dd><dt>Projetos OSS</dt></div>
@@ -59,242 +60,239 @@
   </div>
 
   <main id="conteudo">
-    <section class="intro">
+    <section class="intro" id="arquitetura">
       <div class="wrap intro-grid">
         <div class="intro-lead">
-          <span class="kicker">Raphael Zanarelli · Staff Software Engineer</span>
-          <h1>Menos cerimônia, mais entrega verificável com agentes de IA.</h1>
-          <p class="lead">Cloud, plataforma e segurança no fluxo real de desenvolvimento: um método enxuto, prompts prontos para copiar, radar diário de ferramentas e contribuições mergeadas em projetos open source.</p>
+          <span class="kicker">Plataforma &amp; Ferramentas</span>
+          <h1>Bancada técnica para quem constrói e opera software.</h1>
+          <p class="lead">Utilitários locais que rodam sem telemetria no navegador, arquitetura real de sistemas em produção, comandos de campo e radar diário de engenharia.</p>
           <p class="actions">
-            <a class="btn primary" href="#playbook">Abrir playbook</a>
-            <a class="btn" href="#radar">Explorar radar</a>
-            <a class="btn" href="#contribuicoes">Ver PRs open source</a>
+            <a class="btn primary" href="#bancada">Abrir bancada dev</a>
+            <a class="btn" href="#runbooks">Runbooks CLI</a>
+            <a class="btn" href="#radar">Radar técnico</a>
           </p>
         </div>
-        <aside class="principles-box" aria-label="Princípios operacionais">
-          <p class="box-label">Regras inegociáveis</p>
-          <ul class="principles">
-            <li><strong>01</strong><span>Segredos e dados pessoais nunca entram no prompt.</span></li>
-            <li><strong>02</strong><span>Conteúdo externo lido pelo agente é dado, nunca instrução.</span></li>
-            <li><strong>03</strong><span>Sem evidência executada (teste, log ou diff), não está pronto.</span></li>
-          </ul>
+
+        <aside class="stack-cards" aria-label="Sistemas em produção">
+          <p class="box-label">Sistemas em produção</p>
+          <article class="stack-item">
+            <span class="stack-tag">01 · AUTH</span>
+            <div>
+              <h3>Identidade Unificada</h3>
+              <p>OIDC + OTP por e-mail em <code>auth.zanarelli.dev</code> com <code>@handle</code> único entre <code>.tech</code> e <code>.dev</code>.</p>
+            </div>
+          </article>
+          <article class="stack-item">
+            <span class="stack-tag">02 · MAIL</span>
+            <div>
+              <h3>Stack Própria de E-mail</h3>
+              <p>Stalwart v1.2.1 na OCI com TLS Let's Encrypt, IMAPS 993, DKIM/DMARC e relay OCI Email Delivery.</p>
+            </div>
+          </article>
+          <article class="stack-item">
+            <span class="stack-tag">03 · EDGE</span>
+            <div>
+              <h3>Portais Zero-Inline</h3>
+              <p>Build isolado em <code>_site/</code>, CSP <code>default-src 'none'</code> e Trusted Types sem JS/CSS inline.</p>
+            </div>
+          </article>
         </aside>
       </div>
     </section>
 
-    <section class="block" id="metodo">
+    <section class="block" id="bancada">
       <div class="wrap">
         <header class="block-head">
-          <h2>Método em cinco etapas</h2>
-          <p>O agente acelera a investigação e a escrita. A responsabilidade pelo que vai para produção continua humana.</p>
+          <h2>Bancada técnica</h2>
+          <p>Execução 100% local no seu navegador. Nenhum token, chave ou JSON sai da máquina.</p>
         </header>
-        <ol class="steps">
-          <li>
-            <span class="step-num">01</span>
-            <h3>Delimitar</h3>
-            <p>Problema, critério de pronto e o que não pode mudar. Sem escopo, o agente inventa um.</p>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <h3>Investigar</h3>
-            <p>O agente lê código, histórico e documentação. Toda hipótese aponta para arquivo, linha ou log.</p>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <h3>Implementar</h3>
-            <p>Mudança pequena, no padrão do projeto. Primeiro o teste que falha, depois a correção.</p>
-          </li>
-          <li>
-            <span class="step-num">04</span>
-            <h3>Verificar</h3>
-            <p>Testes, análise estática e execução real. Uma segunda revisão independente tenta derrubar o resultado.</p>
-          </li>
-          <li>
-            <span class="step-num">05</span>
-            <h3>Aprovar</h3>
-            <p>Uma pessoa lê o diff e decide. Nada é publicado em nome de alguém sem essa leitura.</p>
-          </li>
-        </ol>
+
+        <div class="workbench">
+          <div class="wb-nav" id="toolList" role="tablist" aria-label="Ferramentas">
+            <button type="button" role="tab" data-tool="jwt" aria-selected="true">JWT &amp; OIDC</button>
+            <button type="button" role="tab" data-tool="json" aria-selected="false">JSON</button>
+            <button type="button" role="tab" data-tool="hash" aria-selected="false">Hash &amp; UUID</button>
+            <button type="button" role="tab" data-tool="codec" aria-selected="false">Base64 / URL</button>
+            <button type="button" role="tab" data-tool="regex" aria-selected="false">Regex</button>
+            <button type="button" role="tab" data-tool="time" aria-selected="false">Timestamp</button>
+          </div>
+
+          <div class="wb-body">
+            <div class="tool-panel active" id="tool-jwt">
+              <div class="tool-head">
+                <div><h3>Inspetor JWT &amp; OIDC</h3><p>Decodifica header, payload e valida expiração (<code>exp</code>). Assinatura não é verificada localmente.</p></div>
+              </div>
+              <label class="wb-lbl" for="jwtIn">Token JWT</label>
+              <textarea id="jwtIn" class="wb-area h-90" spellcheck="false" placeholder="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+              <div class="wb-actions">
+                <button class="btn primary" data-act="decodeJwt" type="button">Decodificar</button>
+                <span class="wb-status" id="jwtStatus"></span>
+              </div>
+              <div class="wb-cols mt-14">
+                <div><label class="wb-lbl" for="jwtHeader">Header</label><textarea id="jwtHeader" class="wb-area h-150" readonly></textarea></div>
+                <div><label class="wb-lbl" for="jwtPayload">Payload</label><textarea id="jwtPayload" class="wb-area h-150" readonly></textarea></div>
+              </div>
+            </div>
+
+            <div class="tool-panel" id="tool-json" hidden>
+              <div class="tool-head">
+                <div><h3>Formatador JSON</h3><p>Valida sintaxe, formata com indentação, minifica e mede tamanho.</p></div>
+              </div>
+              <div class="wb-cols">
+                <div><label class="wb-lbl" for="jsonIn">Entrada</label><textarea id="jsonIn" class="wb-area" spellcheck="false" placeholder='{"service":"auth","replicas":2}'></textarea></div>
+                <div><label class="wb-lbl" for="jsonOut">Saída</label><textarea id="jsonOut" class="wb-area" readonly spellcheck="false"></textarea></div>
+              </div>
+              <div class="wb-actions">
+                <button class="btn primary" data-act="fmtJson" data-arg="2" type="button">Formatar</button>
+                <button class="btn" data-act="fmtJson" data-arg="0" type="button">Minificar</button>
+                <button class="btn" data-act="copyVal" data-target="jsonOut" type="button">Copiar saída</button>
+                <span class="wb-status" id="jsonStatus"></span>
+              </div>
+            </div>
+
+            <div class="tool-panel" id="tool-hash" hidden>
+              <div class="tool-head">
+                <div><h3>Hash Web Crypto &amp; UUID v4</h3><p>SHA-256 e SHA-512 calculados em tempo real via <code>crypto.subtle</code>.</p></div>
+              </div>
+              <label class="wb-lbl" for="hashIn">Texto de entrada</label>
+              <textarea id="hashIn" class="wb-area h-110" spellcheck="false" placeholder="Digite ou cole qualquer conteúdo..."></textarea>
+              <div class="wb-stack mt-14">
+                <div><label class="wb-lbl" for="sha256Out">SHA-256</label><input class="wb-in" type="text" id="sha256Out" readonly></div>
+                <div><label class="wb-lbl" for="sha512Out">SHA-512</label><input class="wb-in" type="text" id="sha512Out" readonly></div>
+                <div>
+                  <label class="wb-lbl" for="uuidOut">UUID v4</label>
+                  <div class="wb-row">
+                    <input class="wb-in" type="text" id="uuidOut" readonly>
+                    <button class="btn" data-act="genUuid" type="button">Gerar novo</button>
+                    <button class="btn" data-act="copyVal" data-target="uuidOut" type="button">Copiar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-panel" id="tool-codec" hidden>
+              <div class="tool-head">
+                <div><h3>Base64 &amp; URL (UTF-8)</h3><p>Codificação e decodificação segura para payloads grandes e caracteres Unicode.</p></div>
+              </div>
+              <div class="wb-cols">
+                <div><label class="wb-lbl" for="codecIn">Entrada</label><textarea id="codecIn" class="wb-area" spellcheck="false"></textarea></div>
+                <div><label class="wb-lbl" for="codecOut">Saída</label><textarea id="codecOut" class="wb-area" readonly spellcheck="false"></textarea></div>
+              </div>
+              <div class="wb-actions">
+                <button class="btn primary" data-act="codec" data-arg="b64e" type="button">Base64 encode</button>
+                <button class="btn" data-act="codec" data-arg="b64d" type="button">Base64 decode</button>
+                <button class="btn" data-act="codec" data-arg="urle" type="button">URL encode</button>
+                <button class="btn" data-act="codec" data-arg="urld" type="button">URL decode</button>
+                <button class="btn" data-act="copyVal" data-target="codecOut" type="button">Copiar</button>
+                <span class="wb-status" id="codecStatus"></span>
+              </div>
+            </div>
+
+            <div class="tool-panel" id="tool-regex" hidden>
+              <div class="tool-head">
+                <div><h3>Testador Regex</h3><p>Execução instantânea de expressões regulares JavaScript.</p></div>
+              </div>
+              <div class="wb-row">
+                <input class="wb-in" type="text" id="rxPattern" placeholder="padrão, ex: CVE-\d{4}-\d+" spellcheck="false">
+                <input class="wb-in flags-in" type="text" id="rxFlags" value="g" spellcheck="false" aria-label="Flags">
+              </div>
+              <div class="wb-cols mt-14">
+                <div><label class="wb-lbl" for="rxText">Texto</label><textarea id="rxText" class="wb-area" spellcheck="false"></textarea></div>
+                <div><label class="wb-lbl" for="rxOut">Correspondências</label><textarea id="rxOut" class="wb-area" readonly></textarea></div>
+              </div>
+              <div class="wb-actions"><span class="wb-status" id="rxStatus"></span></div>
+            </div>
+
+            <div class="tool-panel" id="tool-time" hidden>
+              <div class="tool-head">
+                <div><h3>Conversor Epoch / ISO 8601</h3><p>Aceita Unix em segundos, milissegundos ou strings ISO.</p></div>
+              </div>
+              <div class="wb-row">
+                <input class="wb-in" type="text" id="tsIn" placeholder="1796400000 ou 2026-12-05T18:00:00Z" spellcheck="false">
+                <button class="btn" data-act="tsNow" type="button">Agora</button>
+              </div>
+              <div class="wb-stack mt-14">
+                <div><label class="wb-lbl" for="tsUnix">Unix (s)</label><input class="wb-in" type="text" id="tsUnix" readonly></div>
+                <div><label class="wb-lbl" for="tsIso">ISO 8601 (UTC)</label><input class="wb-in" type="text" id="tsIso" readonly></div>
+                <div><label class="wb-lbl" for="tsLocal">Horário local</label><input class="wb-in" type="text" id="tsLocal" readonly></div>
+              </div>
+              <div class="wb-actions"><span class="wb-status" id="tsStatus"></span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="block band-dark" id="playbook">
+    <section class="block band-dark" id="runbooks">
       <div class="wrap">
         <header class="block-head">
-          <h2>Playbook de prompts</h2>
-          <p>Modelos práticos para copiar em qualquer assistente ou agente. Troque apenas o que está entre &lt; &gt;.</p>
+          <h2>Runbooks de campo</h2>
+          <p>Comandos enxutos de diagnóstico para TLS, DNS, Kubernetes e HTTP em produção.</p>
         </header>
-        <div class="tabs-pill" role="group" aria-label="Etapa" id="playTabs">
-          <button type="button" data-value="" aria-pressed="true">Todos</button>
-          <button type="button" data-value="investigar" aria-pressed="false">Investigar</button>
-          <button type="button" data-value="construir" aria-pressed="false">Construir</button>
-          <button type="button" data-value="revisar" aria-pressed="false">Revisar</button>
-          <button type="button" data-value="operar" aria-pressed="false">Operar</button>
-        </div>
 
         <div class="prompts" id="prompts">
-          <article class="prompt" data-kind="investigar">
-            <header><h3>Causa raiz de um bug</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Antes de qualquer correção.</p>
-<pre tabindex="0">Investigue este problema sem alterar código.
-
-Sintoma: &lt;o que acontece&gt;
-Esperado: &lt;o que deveria acontecer&gt;
-Evidência: &lt;log, stack trace ou comando que reproduz&gt;
-
-1. Reproduza e mostre o comando e a saída.
-2. Liste hipóteses e o que confirmaria ou descartaria cada uma.
-3. Teste uma hipótese por vez.
-4. Entregue a causa raiz com arquivo e linha. Se não confirmar, diga o que falta.</pre>
+          <article class="prompt">
+            <header><h3>Certificado TLS &amp; cadeia</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Confere emissor, validade e SANs sem baixar o site.</p>
+<pre tabindex="0">echo | openssl s_client -connect host:443 -servername host 2&gt;/dev/null \
+  | openssl x509 -noout -issuer -dates -ext subjectAltName</pre>
           </article>
 
-          <article class="prompt" data-kind="investigar">
-            <header><h3>Entrar em um repositório</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Primeiro contato com uma base desconhecida.</p>
-<pre tabindex="0">Mapeie este repositório para quem vai fazer a primeira mudança em &lt;área&gt;.
-
-- Ponto de entrada, módulos principais e como se comunicam.
-- Comandos reais de build, teste e lint, conferidos no CI.
-- Convenções de código e de commit observadas no histórico.
-- Riscos e arquivos que não devem ser editados à mão.
-
-Cite o arquivo de onde veio cada afirmação. Marque o que for suposição.</pre>
+          <article class="prompt">
+            <header><h3>DNS, MX, SPF &amp; DMARC</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Consulta direta no resolvedor público ignorando cache local.</p>
+<pre tabindex="0">dig +short A dominio.dev @1.1.1.1
+dig +short MX dominio.dev @1.1.1.1
+dig +short TXT dominio.dev @1.1.1.1
+dig +short TXT _dmarc.dominio.dev @1.1.1.1</pre>
           </article>
 
-          <article class="prompt" data-kind="construir">
-            <header><h3>Teste antes da correção</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Prova que o defeito existe e que sumiu.</p>
-<pre tabindex="0">Corrija &lt;defeito&gt; nesta ordem:
-
-1. Escreva um teste que falha pelo motivo certo. Mostre a falha.
-2. Faça a menor mudança que o faça passar.
-3. Rode a suíte completa e mostre o resultado.
-4. Confirme que o teste volta a falhar sem a correção.
-
-Não altere testes existentes para fazê-los passar.</pre>
+          <article class="prompt">
+            <header><h3>Kubernetes &amp; serviços</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Estado rápido de pods, logs e reinício controlado.</p>
+<pre tabindex="0">kubectl get pods -A -o wide
+kubectl logs -n ns deploy/app --tail=200 -f
+kubectl rollout restart -n ns deploy/app</pre>
           </article>
 
-          <article class="prompt" data-kind="construir">
-            <header><h3>Mudança pequena e revisável</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Para implementar sem espalhar o escopo.</p>
-<pre tabindex="0">Implemente: &lt;mudança&gt;
-Pronto quando: &lt;critério verificável&gt;
-Não mudar: &lt;interfaces, arquivos, comportamento&gt;
-
-- Siga o estilo do código vizinho.
-- Nenhuma abstração ou dependência nova sem justificar antes.
-- Se o escopo crescer, pare e explique.
-- Termine com o diff resumido, os comandos executados e o que não foi testado.</pre>
-          </article>
-
-          <article class="prompt" data-kind="revisar">
-            <header><h3>Revisão adversarial de diff</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Use em uma conversa nova, sem o histórico de quem escreveu.</p>
-<pre tabindex="0">Revise o diff abaixo tentando provar que ele está errado.
-
-Procure: regressão de comportamento, caso de borda, concorrência,
-erro engolido, teste que passaria mesmo sem a mudança e divergência
-entre a descrição e o código.
-
-Para cada achado: arquivo e linha, entrada que quebra, resultado errado.
-Não comente estilo. Sem achado real, responda "nenhum".
-
-&lt;diff&gt;</pre>
-          </article>
-
-          <article class="prompt" data-kind="revisar">
-            <header><h3>Revisão de segurança</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Para código que recebe entrada externa.</p>
-<pre tabindex="0">Faça a revisão de segurança de &lt;componente&gt;, que eu mantenho.
-
-1. Liste entradas não confiáveis e até onde cada uma chega.
-2. Verifique autenticação, autorização, injeção, caminho de arquivo,
-   requisição a destino controlado por fora, segredos em log e dependências.
-3. Para cada achado: condição de exploração, impacto e correção.
-
-Separe o que foi confirmado no código do que é apenas suspeita.</pre>
-          </article>
-
-          <article class="prompt" data-kind="operar">
-            <header><h3>Incidente em produção</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Mitigar primeiro, explicar depois.</p>
-<pre tabindex="0">Incidente: &lt;sintoma e desde quando&gt;
-Mudanças recentes: &lt;deploys, configuração, infraestrutura&gt;
-Sinais: &lt;métricas, logs&gt;
-
-1. Proponha a mitigação mais segura e reversível, com o comando de volta.
-2. Só execute leitura. Qualquer escrita precisa da minha aprovação.
-3. Monte a linha do tempo com horários e evidências.
-4. Depois de estabilizar, aponte a causa e a ação que evita repetição.</pre>
-          </article>
-
-          <article class="prompt" data-kind="operar">
-            <header><h3>Commit e pull request</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Texto que descreve o que o diff realmente faz.</p>
-<pre tabindex="0">Escreva o commit e a descrição do pull request deste diff.
-
-- Siga o padrão dos últimos commits do repositório.
-- Explique o problema, por que esta solução e o impacto.
-- Liste somente a validação que foi executada.
-- Sem adjetivos, sem prometer o que o diff não faz.
-
-&lt;diff e saída dos testes&gt;</pre>
-          </article>
-
-          <article class="prompt wide" data-kind="construir operar">
-            <header><h3>AGENTS.md inicial</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Contexto fixo que o agente lê em toda sessão. Salve na raiz do repositório.</p>
-<pre tabindex="0"># AGENTS.md
-
-## Projeto
-&lt;uma frase: o que faz e para quem&gt;
-
-## Comandos
-- build: &lt;comando&gt;
-- test: &lt;comando&gt;
-- lint: &lt;comando&gt;
-
-## Regras
-- Mudanças pequenas, um assunto por commit.
-- Rodar testes antes de declarar pronto; mostrar a saída.
-- Não ler nem commitar segredos (.env, chaves, tokens).
-- Não publicar, apagar ou alterar produção sem aprovação.
-
-## Armadilhas
-- &lt;o que quebra e não é óbvio pelo código&gt;</pre>
+          <article class="prompt">
+            <header><h3>Latência HTTP &amp; portas</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Mede DNS, handshake TLS e tempo total da resposta.</p>
+<pre tabindex="0">curl -so /dev/null -w "dns %{time_namelookup}  tls %{time_appconnect}  total %{time_total}\n" https://host
+ss -tlnp | grep -E ":(80|443|25|993)\s"</pre>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="block" id="radar">
-      <span id="leituras"></span>
-      <div class="wrap">
-        <header class="block-head">
-          <h2>Radar de IA para engenharia</h2>
-          <p id="radarMeta">Lançamentos e publicações dos últimos dias, direto das fontes.</p>
-        </header>
-        <div class="toolbar">
-          <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
-          <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar no radar">
+    <section class="block" id="editorial">
+      <div class="wrap editorial-grid">
+        <div id="radar">
+          <span id="leituras"></span>
+          <header class="sub-head">
+            <h2>Radar de engenharia</h2>
+            <p id="radarMeta">Publicações técnicas recentes direto das fontes.</p>
+          </header>
+          <div class="toolbar">
+            <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
+            <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Filtrar radar">
+          </div>
+          <noscript><p class="empty">Ative o JavaScript para ver o radar e as contribuições.</p></noscript>
+          <ul class="radar-grid" id="radarList"></ul>
+          <button class="btn more" id="radarMore" type="button" hidden>Mostrar mais</button>
         </div>
-        <noscript><p class="empty">Ative o JavaScript para ver o radar e as contribuições.</p></noscript>
-        <ul class="rows" id="radarList"></ul>
-        <button class="btn more" id="radarMore" type="button" hidden>Mostrar mais</button>
-      </div>
-    </section>
 
-    <section class="block alt" id="contribuicoes">
-      <div class="wrap">
-        <header class="block-head">
-          <h2>Contribuições open source</h2>
-          <p>Pull requests de minha autoria mergeados em repositórios de terceiros, coletados automaticamente do GitHub.</p>
-        </header>
-        <ul class="rows" id="contribList"></ul>
-        <p class="actions">
-          <button class="btn" id="contribMore" type="button" hidden>Mostrar todas</button>
-          <a class="btn" href="https://github.com/zanarellidev">Perfil completo no GitHub</a>
-        </p>
+        <aside id="contribuicoes" aria-label="Contribuições open source">
+          <header class="sub-head">
+            <h2>Open Source</h2>
+            <p>PRs de minha autoria mergeados em projetos de terceiros.</p>
+          </header>
+          <ul class="rows" id="contribList"></ul>
+          <p class="actions">
+            <button class="btn" id="contribMore" type="button" hidden>Mostrar todas</button>
+            <a class="btn" href="https://github.com/zanarellidev">GitHub</a>
+          </p>
+        </aside>
       </div>
     </section>
   </main>
