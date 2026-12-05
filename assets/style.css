@@ -137,7 +137,10 @@ main::before { content: ""; display: block; width: calc(100% - 80px); max-width:
 
 /* Blocks */
 .block { padding: 26px 0 48px; }
-.block .wrap::before { content: ""; display: block; height: 6px; margin-bottom: 22px; background: var(--text); }
+.block > .wrap {
+  background: linear-gradient(var(--text), var(--text)) 40px 0 / calc(100% - 80px) 6px no-repeat;
+  padding-top: 28px;
+}
 .block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-bottom: 24px; }
 .block-head h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; }
 .block-head p { font-size: 14px; color: var(--muted); max-width: 58ch; }
@@ -326,6 +329,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 }
 @media (max-width: 720px) {
   .wrap { padding-inline: 16px; }
+  .block > .wrap { background-position: 16px 0; background-size: calc(100% - 32px) 6px; }
   .topbar { position: static; }
   .topbar .wrap { flex-wrap: wrap; gap: 0 10px; padding-top: 10px; }
   .topbar .wrap::after { inset: auto 16px 0; }
