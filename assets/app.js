@@ -4,10 +4,10 @@
   const PAGE_SIZE = 8;
   const CONTRIB_PREVIEW = 8;
   const CATEGORIES = {
-    ferramentas: 'Ferramentas',
-    modelos: 'Modelos',
-    infra: 'Infraestrutura',
-    pratica: 'Prática',
+    seguranca: 'Segurança',
+    plataforma: 'Plataforma',
+    sistemas: 'Sistemas',
+    backend: 'Backend & Dados',
   };
 
   const $ = (id) => document.getElementById(id);

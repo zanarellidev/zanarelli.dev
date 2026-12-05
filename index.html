@@ -63,9 +63,9 @@
     <section class="intro" id="arquitetura">
       <div class="wrap intro-grid">
         <div class="intro-lead">
-          <span class="kicker">Plataforma &amp; Ferramentas</span>
-          <h1>Bancada técnica para quem constrói e opera software.</h1>
-          <p class="lead">Utilitários locais que rodam sem telemetria no navegador, arquitetura real de sistemas em produção, comandos de campo e radar diário de engenharia.</p>
+          <span class="kicker">Sistemas Distribuídos &middot; Plataforma &middot; AppSec</span>
+          <h1>Engenharia de plataforma, segurança e operação em produção.</h1>
+          <p class="lead">Bancada de diagnóstico local sem telemetria, runbooks de campo para TLS, DNS e Kubernetes, radar técnico curado e contribuições em CNCF, OpenTelemetry e Spring.</p>
           <p class="actions">
             <a class="btn primary" href="#bancada">Abrir bancada dev</a>
             <a class="btn" href="#runbooks">Runbooks CLI</a>
@@ -103,8 +103,8 @@
     <section class="block" id="bancada">
       <div class="wrap">
         <header class="block-head">
-          <h2>Bancada técnica</h2>
-          <p>Execução 100% local no seu navegador. Nenhum token, chave ou JSON sai da máquina.</p>
+          <h2>Bancada de diagnóstico</h2>
+          <p>WebCrypto e parsing 100% locais no navegador. Nenhum JWT, chave ou payload sai da máquina.</p>
         </header>
 
         <div class="workbench">
@@ -227,7 +227,7 @@
       <div class="wrap">
         <header class="block-head">
           <h2>Runbooks de campo</h2>
-          <p>Comandos enxutos de diagnóstico para TLS, DNS, Kubernetes e HTTP em produção.</p>
+          <p>Comandos diretos para validar cadeia TLS, DNS/DMARC, pods em falha e latência de rede em produção.</p>
         </header>
 
         <div class="prompts" id="prompts">
@@ -248,11 +248,11 @@ dig +short TXT _dmarc.dominio.dev @1.1.1.1</pre>
           </article>
 
           <article class="prompt">
-            <header><h3>Kubernetes &amp; serviços</h3><button type="button" class="copy">Copiar</button></header>
-            <p>Estado rápido de pods, logs e reinício controlado.</p>
-<pre tabindex="0">kubectl get pods -A -o wide
-kubectl logs -n ns deploy/app --tail=200 -f
-kubectl rollout restart -n ns deploy/app</pre>
+            <header><h3>Kubernetes: pods &amp; eventos</h3><button type="button" class="copy">Copiar</button></header>
+            <p>Isola pods fora de Running, eventos recentes e crash do container anterior.</p>
+<pre tabindex="0">kubectl get pods -A --field-selector=status.phase!=Running
+kubectl get events -A --sort-by=.lastTimestamp | tail -n 20
+kubectl logs -n ns deploy/app --previous --tail=200</pre>
           </article>
 
           <article class="prompt">
@@ -271,7 +271,7 @@ ss -tlnp | grep -E ":(80|443|25|993)\s"</pre>
           <span id="leituras"></span>
           <header class="sub-head">
             <h2>Radar de engenharia</h2>
-            <p id="radarMeta">Publicações técnicas recentes direto das fontes.</p>
+            <p id="radarMeta">Artigos de segurança, sistemas distribuídos, plataforma e backend.</p>
           </header>
           <div class="toolbar">
             <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>

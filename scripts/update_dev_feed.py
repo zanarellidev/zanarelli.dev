@@ -27,25 +27,30 @@ def release_feed(name: str, category: str, repo: str) -> Dict[str, Any]:
 
 
 DEV_FEEDS = [
-    release_feed("Claude Code", "ferramentas", "anthropics/claude-code"),
-    release_feed("Codex CLI", "ferramentas", "openai/codex"),
-    release_feed("Gemini CLI", "ferramentas", "google-gemini/gemini-cli"),
-    {"name": "GitHub Changelog", "category": "ferramentas", "url": "https://github.blog/changelog/feed/"},
-    {"name": "MCP Blog", "category": "ferramentas", "url": "https://blog.modelcontextprotocol.io/index.xml"},
-    {"name": "OpenAI", "category": "modelos", "url": "https://openai.com/news/rss.xml"},
-    {"name": "Hugging Face", "category": "modelos", "url": "https://huggingface.co/blog/feed.xml"},
-    {"name": "Google Research", "category": "modelos", "url": "https://research.google/blog/rss/"},
-    release_feed("Ollama", "infra", "ollama/ollama"),
-    release_feed("vLLM", "infra", "vllm-project/vllm"),
-    release_feed("LiteLLM", "infra", "BerriAI/litellm"),
-    {"name": "AWS Machine Learning", "category": "infra", "url": "https://aws.amazon.com/blogs/machine-learning/feed/"},
-    {"name": "CNCF Blog", "category": "infra", "url": "https://www.cncf.io/blog/feed/"},
-    {"name": "Simon Willison", "category": "pratica", "url": "https://simonwillison.net/atom/everything/"},
-    {"name": "GitHub AI & ML", "category": "pratica", "url": "https://github.blog/ai-and-ml/feed/"},
+    {"name": "Google Security Blog", "category": "seguranca", "url": "https://security.googleblog.com/feeds/posts/default"},
+    {"name": "Trail of Bits", "category": "seguranca", "url": "https://blog.trailofbits.com/feed/"},
+    {"name": "Cloudflare", "category": "seguranca", "url": "https://blog.cloudflare.com/rss/"},
+    {"name": "Tailscale", "category": "seguranca", "url": "https://tailscale.com/blog/index.xml"},
+    {"name": "Let's Encrypt", "category": "seguranca", "url": "https://letsencrypt.org/feed.xml"},
+    {"name": "Kubernetes Blog", "category": "plataforma", "url": "https://kubernetes.io/feed.xml"},
+    {"name": "CNCF Blog", "category": "plataforma", "url": "https://www.cncf.io/blog/feed/"},
+    {"name": "OpenTelemetry", "category": "plataforma", "url": "https://opentelemetry.io/blog/index.xml"},
+    {"name": "AWS Architecture", "category": "plataforma", "url": "https://aws.amazon.com/blogs/architecture/feed/"},
+    {"name": "HashiCorp", "category": "plataforma", "url": "https://www.hashicorp.com/blog/feed.xml"},
+    {"name": "Marc Brooker", "category": "sistemas", "url": "https://brooker.co.za/blog/rss.xml"},
+    {"name": "Mitchell Hashimoto", "category": "sistemas", "url": "https://mitchellh.com/feed.xml"},
+    {"name": "All Things Distributed", "category": "sistemas", "url": "https://www.allthingsdistributed.com/atom.xml"},
+    {"name": "Martin Fowler", "category": "sistemas", "url": "https://martinfowler.com/feed.atom"},
+    {"name": "Spring Blog", "category": "backend", "url": "https://spring.io/blog.atom"},
+    {"name": "Stripe Engineering", "category": "backend", "url": "https://stripe.com/blog/feed.rss"},
+    {"name": "Netflix TechBlog", "category": "backend", "url": "https://netflixtechblog.com/feed"},
 ]
 
 PRERELEASE = re.compile(r"(?i)alpha|beta|nightly|preview|[-.]dev\b|rc[-.]?\d")
-MAX_AGE_SECONDS = 7 * 24 * 3600
+SLOP_TITLE = re.compile(
+    r"(?i)\b(sponsors-only newsletter|billing contact|public servants|webinar|pricing update|podcast episode)\b"
+)
+MAX_AGE_SECONDS = 30 * 24 * 3600
 
 # Merged pull requests authored by the owner in public repositories owned by others.
 # GraphQL, not search: GitHub refuses to search this author without a login.
@@ -134,8 +139,17 @@ def fetch_feed(meta: Dict[str, Any]) -> List[Dict[str, Any]]:
     with urllib.request.urlopen(req, timeout=12) as resp:
         raw_bytes = resp.read(4 * 1024 * 1024)
     now_ts = time.time()
-    items = (to_item(entry, meta, now_ts) for entry in feedparser.parse(raw_bytes).entries[:20])
-    return [item for item in items if item]
+    out: List[Dict[str, Any]] = []
+    for entry in feedparser.parse(raw_bytes).entries[:20]:
+        item = to_item(entry, meta, now_ts)
+        if not item:
+            continue
+        if SLOP_TITLE.search(item["title"]):
+            continue
+        if not meta.get("release", False) and len(item.get("summary", "")) < 40:
+            continue
+        out.append(item)
+    return out
 
 
 def parse_contributions(nodes: List[Dict[str, Any]]) -> List[Dict[str, str]]:
@@ -212,7 +226,7 @@ def main(out_path: Path | None = None):
     deduped = []
     per_source: Dict[str, int] = {}
     for it in sorted(items, key=lambda x: x["published_ts"], reverse=True):
-        if it["hash"] in seen or per_source.get(it["source"], 0) >= 4:
+        if it["hash"] in seen or per_source.get(it["source"], 0) >= 2:
             continue
         seen.add(it["hash"])
         per_source[it["source"]] = per_source.get(it["source"], 0) + 1
