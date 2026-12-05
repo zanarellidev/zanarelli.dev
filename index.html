@@ -15,11 +15,14 @@
   <meta name="twitter:card" content="summary">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="PaVmpcCBuuoizdsKm14XTfZ2zqPAhEWb3nRczSlySlU">
+  <meta name="theme-color" content="#f4f2ec">
   <meta name="color-scheme" content="light dark">
   <meta name="google-client-id" content="345415430682-k3qni14m5vruva0p4qi90ohcq614unoc.apps.googleusercontent.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://www.googleapis.com https://auth.zanarelli.dev; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://www.googleapis.com https://auth.zanarelli.dev; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none';">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Engenharia de software com agentes de IA: método de trabalho, prompts prontos, radar de ferramentas e contribuições open source."},{"@type":"Person","name":"Raphael Zanarelli","url":"https://zanarelli.dev/","sameAs":["https://github.com/zanarellidev"]}]}</script>
   <script src="/assets/theme.js"></script>
@@ -31,79 +34,97 @@
 
   <header class="topbar">
     <div class="wrap">
-      <a class="wordmark" href="/">zanarelli<span>.dev</span></a>
-      <nav aria-label="Seções">
+      <nav class="tabs" aria-label="Seções">
         <a href="#metodo">Método</a>
         <a href="#playbook">Playbook</a>
         <a href="#radar">Radar</a>
-        <a href="#contribuicoes">Contribuições</a>
+        <a href="#contribuicoes">Open Source</a>
+        <a href="https://zanarelli.tech">Portal Tech</a>
       </nav>
       <button class="auth-btn" id="authBtn" type="button" hidden>Entrar</button>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
     </div>
   </header>
 
+  <div class="wrap mast">
+    <a class="wordmark" href="/">zanarelli<span>.</span>dev</a>
+    <div class="about">
+      <p class="tagline">Engenharia com agentes de IA, validada por evidência.</p>
+      <dl class="mast-stats">
+        <div><dd id="statPrs">–</dd><dt>PRs mergeados</dt></div>
+        <div><dd id="statProjects">–</dd><dt>Projetos OSS</dt></div>
+        <div><dd id="statSources">–</dd><dt>Fontes no radar</dt></div>
+      </dl>
+    </div>
+  </div>
+
   <main id="conteudo">
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Raphael Zanarelli · Staff Software Engineer</p>
-        <h1>Engenharia com agentes de IA, validada por evidência.</h1>
-        <p class="lead">Cloud, plataforma e segurança com IA no fluxo de trabalho. Aqui estão o método, os prompts prontos para usar, o que mudou nas ferramentas e o que foi mergeado em projetos open source.</p>
-        <p class="actions">
-          <a class="btn primary" href="#playbook">Abrir o playbook</a>
-          <a class="btn" href="#contribuicoes">Ver contribuições</a>
-        </p>
-        <dl class="stats">
-          <div><dt>PRs mergeados em projetos externos</dt><dd id="statPrs">–</dd></div>
-          <div><dt>Repositórios open source</dt><dd id="statProjects">–</dd></div>
-          <div><dt>Fontes no radar</dt><dd id="statSources">–</dd></div>
-        </dl>
+    <section class="intro">
+      <div class="wrap intro-grid">
+        <div class="intro-lead">
+          <span class="kicker">Raphael Zanarelli · Staff Software Engineer</span>
+          <h1>Menos cerimônia, mais entrega verificável com agentes de IA.</h1>
+          <p class="lead">Cloud, plataforma e segurança no fluxo real de desenvolvimento: um método enxuto, prompts prontos para copiar, radar diário de ferramentas e contribuições mergeadas em projetos open source.</p>
+          <p class="actions">
+            <a class="btn primary" href="#playbook">Abrir playbook</a>
+            <a class="btn" href="#radar">Explorar radar</a>
+            <a class="btn" href="#contribuicoes">Ver PRs open source</a>
+          </p>
+        </div>
+        <aside class="principles-box" aria-label="Princípios operacionais">
+          <p class="box-label">Regras inegociáveis</p>
+          <ul class="principles">
+            <li><strong>01</strong><span>Segredos e dados pessoais nunca entram no prompt.</span></li>
+            <li><strong>02</strong><span>Conteúdo externo lido pelo agente é dado, nunca instrução.</span></li>
+            <li><strong>03</strong><span>Sem evidência executada (teste, log ou diff), não está pronto.</span></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <section class="block" id="metodo">
       <div class="wrap">
         <header class="block-head">
-          <h2>Método</h2>
-          <p>O agente acelera a investigação e a escrita. A responsabilidade pelo que sai continua humana.</p>
+          <h2>Método em cinco etapas</h2>
+          <p>O agente acelera a investigação e a escrita. A responsabilidade pelo que vai para produção continua humana.</p>
         </header>
         <ol class="steps">
           <li>
+            <span class="step-num">01</span>
             <h3>Delimitar</h3>
             <p>Problema, critério de pronto e o que não pode mudar. Sem escopo, o agente inventa um.</p>
           </li>
           <li>
+            <span class="step-num">02</span>
             <h3>Investigar</h3>
             <p>O agente lê código, histórico e documentação. Toda hipótese aponta para arquivo, linha ou log.</p>
           </li>
           <li>
+            <span class="step-num">03</span>
             <h3>Implementar</h3>
             <p>Mudança pequena, no padrão do projeto. Primeiro o teste que falha, depois a correção.</p>
           </li>
           <li>
+            <span class="step-num">04</span>
             <h3>Verificar</h3>
-            <p>Testes, análise estática e execução real. Uma segunda revisão, sem o contexto da primeira, tenta derrubar o resultado.</p>
+            <p>Testes, análise estática e execução real. Uma segunda revisão independente tenta derrubar o resultado.</p>
           </li>
           <li>
+            <span class="step-num">05</span>
             <h3>Aprovar</h3>
             <p>Uma pessoa lê o diff e decide. Nada é publicado em nome de alguém sem essa leitura.</p>
           </li>
         </ol>
-        <ul class="principles">
-          <li>Segredos e dados pessoais não entram no prompt.</li>
-          <li>Conteúdo lido pelo agente é dado, nunca instrução.</li>
-          <li>Sem evidência executada, não está pronto.</li>
-        </ul>
       </div>
     </section>
 
-    <section class="block alt" id="playbook">
+    <section class="block band-dark" id="playbook">
       <div class="wrap">
         <header class="block-head">
-          <h2>Playbook</h2>
-          <p>Prompts para copiar em qualquer assistente ou agente. Troque o que está entre &lt; &gt;.</p>
+          <h2>Playbook de prompts</h2>
+          <p>Modelos práticos para copiar em qualquer assistente ou agente. Troque apenas o que está entre &lt; &gt;.</p>
         </header>
-        <div class="tabs" role="group" aria-label="Etapa" id="playTabs">
+        <div class="tabs-pill" role="group" aria-label="Etapa" id="playTabs">
           <button type="button" data-value="" aria-pressed="true">Todos</button>
           <button type="button" data-value="investigar" aria-pressed="false">Investigar</button>
           <button type="button" data-value="construir" aria-pressed="false">Construir</button>
@@ -250,12 +271,12 @@ Sinais: &lt;métricas, logs&gt;
       <span id="leituras"></span>
       <div class="wrap">
         <header class="block-head">
-          <h2>Radar de IA para desenvolvimento</h2>
+          <h2>Radar de IA para engenharia</h2>
           <p id="radarMeta">Lançamentos e publicações dos últimos dias, direto das fontes.</p>
         </header>
         <div class="toolbar">
-          <div class="tabs" role="group" aria-label="Categoria" id="radarTabs"></div>
-          <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar">
+          <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
+          <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar no radar">
         </div>
         <noscript><p class="empty">Ative o JavaScript para ver o radar e as contribuições.</p></noscript>
         <ul class="rows" id="radarList"></ul>
@@ -267,7 +288,7 @@ Sinais: &lt;métricas, logs&gt;
       <div class="wrap">
         <header class="block-head">
           <h2>Contribuições open source</h2>
-          <p>Pull requests de minha autoria mergeados em repositórios de terceiros. Lista coletada automaticamente do GitHub.</p>
+          <p>Pull requests de minha autoria mergeados em repositórios de terceiros, coletados automaticamente do GitHub.</p>
         </header>
         <ul class="rows" id="contribList"></ul>
         <p class="actions">
@@ -284,6 +305,7 @@ Sinais: &lt;métricas, logs&gt;
       <a href="https://zanarelli.tech">zanarelli.tech</a>
       <a href="https://zanarellidev.github.io">Currículo</a>
       <a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a>
+      <a href="/.well-known/security.txt">security.txt</a>
       <a href="https://github.com/zanarellidev/zanarelli.dev">Código</a>
     </div>
   </footer>
