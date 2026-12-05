@@ -341,7 +341,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .wb-nav { flex-wrap: wrap; overflow-x: visible; }
   .wb-nav button { padding: 10px 12px; font-size: 13px; }
   #tool-hash .wb-row { flex-wrap: wrap; }
-  #tool-hash .wb-row .wb-in { flex: 1 1 100%; }
+  #tool-hash .wb-row .wb-in { flex: 1 1 100%; font-size: 11.5px; padding-inline: 10px; }
   .wb-cols, .prompts, .radar-grid { grid-template-columns: 1fr; }
   #radarSearch { width: 100%; }
 }
