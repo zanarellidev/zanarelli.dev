@@ -253,7 +253,7 @@ html[data-theme="dark"] .band-dark { --paper: #000000; }
 .rows a:hover .title { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; }
 .rows .origin { font: 700 11px var(--mono); color: var(--vermilion); text-transform: uppercase; grid-column: 1 / -1; }
 .rows .body { min-width: 0; }
-.rows .title { font-family: var(--display); font-size: 16px; font-weight: 700; line-height: 1.25; }
+.rows .title { font-family: var(--display); font-size: 16px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .rows .when { font: 11.5px var(--mono); color: var(--faint); white-space: nowrap; }
 .empty { padding: 20px 4px; color: var(--muted); grid-column: 1 / -1; }
 .more { margin-top: 18px; }
@@ -323,7 +323,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .about { align-items: flex-start; text-align: left; }
   .mast-stats { justify-content: flex-start; }
   .workbench { grid-template-columns: 1fr; }
-  .wb-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 0; }
+  .wb-nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0; }
+  .wb-nav::-webkit-scrollbar { display: none; }
   .wb-nav button { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
   .wb-nav button[aria-selected="true"] { border-bottom-color: var(--vermilion); }
 }
@@ -333,10 +334,14 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .topbar { position: static; }
   .topbar .wrap { flex-wrap: wrap; gap: 0 10px; padding-top: 10px; }
   .topbar .wrap::after { inset: auto 16px 0; }
-  .tabs { order: 3; width: 100%; gap: 18px; }
-  .tabs a { height: 44px; }
+  .tabs { order: 3; width: 100%; flex-wrap: wrap; overflow-x: visible; gap: 4px 14px; padding-bottom: 8px; }
+  .tabs a { height: 36px; font-size: 12.5px; }
   .auth-btn { margin-left: auto; }
   main::before { width: calc(100% - 32px); }
+  .wb-nav { flex-wrap: wrap; overflow-x: visible; }
+  .wb-nav button { padding: 10px 12px; font-size: 13px; }
+  #tool-hash .wb-row { flex-wrap: wrap; }
+  #tool-hash .wb-row .wb-in { flex: 1 1 100%; }
   .wb-cols, .prompts, .radar-grid { grid-template-columns: 1fr; }
   #radarSearch { width: 100%; }
 }
