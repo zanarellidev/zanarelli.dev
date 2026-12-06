@@ -69,10 +69,10 @@
 
         <div class="hero-rail" aria-label="Capítulos do manifesto">
           <div class="rail-dots" id="heroDots" role="tablist" aria-label="Alternar capítulo">
-            <button type="button" class="rail-dot" data-slide="0" aria-selected="true" aria-label="Capítulo 1"></button>
-            <button type="button" class="rail-dot" data-slide="1" aria-selected="false" aria-label="Capítulo 2"></button>
-            <button type="button" class="rail-dot" data-slide="2" aria-selected="false" aria-label="Capítulo 3"></button>
-            <button type="button" class="rail-dot" data-slide="3" aria-selected="false" aria-label="Capítulo 4"></button>
+            <button type="button" role="tab" class="rail-dot" data-slide="0" aria-selected="true" aria-label="Capítulo 1"></button>
+            <button type="button" role="tab" class="rail-dot" data-slide="1" aria-selected="false" aria-label="Capítulo 2"></button>
+            <button type="button" role="tab" class="rail-dot" data-slide="2" aria-selected="false" aria-label="Capítulo 3"></button>
+            <button type="button" role="tab" class="rail-dot" data-slide="3" aria-selected="false" aria-label="Capítulo 4"></button>
           </div>
           <button type="button" class="rail-toggle" id="heroPause" aria-pressed="false" aria-label="Pausar rotação automática">II</button>
         </div>
@@ -181,7 +181,7 @@
         </header>
 
         <div class="radar-controls">
-          <div class="tabs-pill" role="group" aria-label="Categoria" id="radarTabs"></div>
+          <nav class="tabs-pill" aria-label="Categoria" id="radarTabs"></nav>
           <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar assunto ou fonte">
         </div>
 
@@ -245,6 +245,6 @@
       </div>
     </div>
   </footer>
-  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <output class="toast" id="toast" aria-live="polite"></output>
 </body>
 </html>

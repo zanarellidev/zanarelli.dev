@@ -169,7 +169,7 @@
       return el('article', { className: 'news-card' },
         el('div', { className: 'news-thumb' },
           el('img', { src: NEWSROOM_IMAGES[idx % NEWSROOM_IMAGES.length], alt: item.title, width: 1200, height: 896 })),
-        el('span', { className: 'news-meta', textContent: `${item.source} · ${catName}${when ? ` · ${when}` : ''}` }),
+        el('span', { className: 'news-meta', textContent: [item.source, catName, when].filter(Boolean).join(' · ') }),
         el('h3', { textContent: item.title }),
         item.summary && el('p', { textContent: item.summary }),
         el('a', { className: 'circle-link', href: item.href, target: '_blank', rel: 'noopener noreferrer' },
@@ -210,7 +210,7 @@
     const counts = {};
     for (const item of radar.items) counts[item.category] = (counts[item.category] || 0) + 1;
     const categories = Object.keys(CATEGORIES).filter((k) => counts[k])
-      .concat(Object.keys(counts).filter((k) => !CATEGORIES[k]).sort());
+      .concat(Object.keys(counts).filter((k) => !CATEGORIES[k]).sort((a, b) => a.localeCompare(b)));
     const tabs = [['', 'Tudo']].concat(categories.map((k) => [k, categoryLabel(k)]));
     $('radarTabs').replaceChildren(...tabs.map(([value, label], idx) =>
       el('button', { type: 'button', textContent: label, 'aria-pressed': String(idx === 0), dataset: { value } })));
@@ -257,5 +257,5 @@
     }
   }
 
-  loadData();
+  void loadData();
 })();
