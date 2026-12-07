@@ -452,11 +452,11 @@
 
   function openPlaybook(id, triggerEl) {
     const pb = PLAYBOOKS.find((p) => p.id === id);
-    const backdrop = $('#guideBackdrop');
+    const dialog = $('#guideDialog');
     const title = $('#guideTitle');
     const tag = $('#guideTag');
     const body = $('#guideBody');
-    if (!pb || !backdrop || !title || !tag || !body) return;
+    if (!pb || !dialog || !title || !tag || !body) return;
 
     lastTriggerEl = triggerEl || document.activeElement;
     tag.textContent = pb.tag;
@@ -495,7 +495,7 @@
     frag.appendChild(checkUl);
 
     body.replaceChildren(frag);
-    backdrop.hidden = false;
+    if (!dialog.open) dialog.showModal();
     try {
       history.replaceState(null, '', `#playbook=${pb.id}`);
     } catch {}
@@ -503,17 +503,9 @@
   }
 
   function closePlaybook() {
-    const backdrop = $('#guideBackdrop');
-    if (!backdrop || backdrop.hidden) return;
-    backdrop.hidden = true;
-    if (location.hash.startsWith('#playbook=')) {
-      try {
-        history.replaceState(null, '', '#playbooks');
-      } catch {}
-    }
-    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus();
-    }
+    const dialog = $('#guideDialog');
+    if (!dialog || !dialog.open) return;
+    dialog.close();
   }
 
   function buildSaveBtn(id) {
@@ -570,7 +562,8 @@
       const meta = document.createElement('span');
       meta.className = 'news-meta';
       const domain = hostOf(it.url);
-      meta.textContent = `${AREA_LABELS[it.category] || 'Engenharia'} · ${it.source}${domain ? ` (${domain})` : ''}`;
+      const hostSuffix = domain ? ` (${domain})` : '';
+      meta.textContent = `${AREA_LABELS[it.category] || 'Engenharia'} · ${it.source}${hostSuffix}`;
       head.append(meta, buildSaveBtn(itemId(it)));
 
       const h3 = document.createElement('h3');
@@ -647,7 +640,8 @@
       const origin = document.createElement('span');
       origin.className = 'origin';
       const domain = hostOf(it.url);
-      origin.textContent = `${AREA_LABELS[it.category] || 'Engenharia'} · ${it.source}${domain ? ` · ${domain}` : ''}`;
+      const domainSuffix = domain ? ` · ${domain}` : '';
+      origin.textContent = `${AREA_LABELS[it.category] || 'Engenharia'} · ${it.source}${domainSuffix}`;
 
       const title = document.createElement('span');
       title.className = 'title';
@@ -719,11 +713,18 @@
     });
 
     $('#guideClose')?.addEventListener('click', closePlaybook);
-    $('#guideBackdrop')?.addEventListener('click', (e) => {
-      if (e.target === $('#guideBackdrop')) closePlaybook();
+    $('#guideDialog')?.addEventListener('click', (e) => {
+      if (e.target === $('#guideDialog')) closePlaybook();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePlaybook();
+    $('#guideDialog')?.addEventListener('close', () => {
+      if (location.hash.startsWith('#playbook=')) {
+        try {
+          history.replaceState(null, '', '#playbooks');
+        } catch {}
+      }
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
     });
 
     document.querySelectorAll('#radarTabs button').forEach((b) => {
@@ -799,5 +800,5 @@
     }
   }
 
-  init();
+  init().catch(() => {});
 })();

@@ -67,12 +67,23 @@ query($login: String!, $cursor: String) {
 """
 
 
+def _strip_wp_boilerplate(text: str) -> str:
+    lower = text.lower()
+    idx = lower.rfind(" the post ")
+    if idx == -1 and lower.startswith("the post "):
+        idx = 0
+    if idx != -1 and " appeared first on " in lower[idx:]:
+        text = text[:idx].rstrip()
+        if text.endswith(("[…]", "[...]")):
+            text = text[:-3].rstrip()
+    return text
+
+
 def strip_html(raw: str, max_chars: int = 260) -> str:
     if not raw:
         return ""
     text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
-    text = re.sub(r"\s*(?:\[\u2026\]|\[\.\.\.\])?\s*The post\b.*\bappeared first on\b.*$", "", text, flags=re.I)
-    text = re.sub(r"\s+", " ", text).strip()
+    text = _strip_wp_boilerplate(re.sub(r"\s+", " ", text).strip())
     if len(text) <= max_chars:
         return text
     limit = max(1, max_chars - 3)
@@ -212,24 +223,25 @@ def _norm_title(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
 
+def _heal_prev_item(item: Any, fresh_by_hash: Dict[str, Dict[str, Any]]) -> Dict[str, Any] | None:
+    if not (isinstance(item, dict) and item.get("hash") and item.get("title")):
+        return None
+    if SLOP_TITLE.search(item.get("title", "")):
+        return None
+    refreshed = fresh_by_hash.get(item["hash"])
+    if refreshed:
+        return refreshed
+    summary = str(item.get("summary") or "")
+    if len(summary) > 165:
+        return {**item, "summary": strip_html(summary, 165)}
+    if summary.endswith("...."):
+        return {**item, "summary": summary.rstrip(".") + "..."}
+    return item
+
+
 def enqueue_dev_items(prev_items: List[Dict[str, Any]], fresh_items: List[Dict[str, Any]], max_items: int = 48) -> List[Dict[str, Any]]:
     fresh_by_hash = {it["hash"]: it for it in fresh_items if isinstance(it, dict) and it.get("hash")}
-    valid_prev = []
-    for it in prev_items:
-        if not (isinstance(it, dict) and it.get("hash") and it.get("title")):
-            continue
-        if SLOP_TITLE.search(it.get("title", "")):
-            continue
-        refreshed = fresh_by_hash.get(it["hash"])
-        if refreshed:
-            it = refreshed
-        elif it.get("summary"):
-            s = str(it["summary"])
-            if len(s) > 165:
-                it = {**it, "summary": strip_html(s, 165)}
-            elif s.endswith("...."):
-                it = {**it, "summary": s.rstrip(".") + "..."}
-        valid_prev.append(it)
+    valid_prev = [healed for it in prev_items if (healed := _heal_prev_item(it, fresh_by_hash)) is not None]
     seen_hashes = {it["hash"] for it in valid_prev}
     seen_titles = {_norm_title(it["title"]) for it in valid_prev}
     per_source_new: Dict[str, int] = {}

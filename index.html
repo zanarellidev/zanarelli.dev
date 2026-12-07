@@ -150,14 +150,15 @@
         </div>
 
         <div class="radar-controls">
-          <div class="tabs-pill" id="radarTabs" role="group" aria-label="Filtrar leituras por área">
+          <fieldset class="tabs-pill" id="radarTabs">
+            <legend class="sr-only">Filtrar leituras por área</legend>
             <button type="button" data-filter="all" aria-pressed="true">Tudo</button>
             <button type="button" data-filter="sistemas" aria-pressed="false">Sistemas</button>
             <button type="button" data-filter="plataforma" aria-pressed="false">Plataforma</button>
             <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
             <button type="button" data-filter="seguranca" aria-pressed="false">Segurança</button>
             <button type="button" data-filter="salvos" aria-pressed="false" id="savedTab">Salvos (<span id="savedCount">0</span>)</button>
-          </div>
+          </fieldset>
           <input type="search" id="radarSearch" placeholder="Filtrar por tema ou fonte..." aria-label="Filtrar leituras do radar">
         </div>
 
@@ -228,8 +229,8 @@
     </div>
   </footer>
 
-  <div class="guide-backdrop" id="guideBackdrop" hidden>
-    <article class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <dialog class="guide-modal" id="guideDialog" aria-labelledby="guideTitle">
+    <article>
       <header class="guide-head">
         <div>
           <span class="guide-tag" id="guideTag">Playbook</span>
@@ -239,7 +240,7 @@
       </header>
       <div class="guide-body" id="guideBody"></div>
     </article>
-  </div>
+  </dialog>
 
   <output class="toast" id="toast" aria-live="polite"></output>
 </body>
