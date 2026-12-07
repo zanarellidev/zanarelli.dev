@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zanarelli.dev | Carreira Dev, IA na Engenharia e Evolução Técnica</title>
-  <meta name="description" content="Comunidade, trilhas e leituras de engenharia para quem quer entrar, evoluir de júnior a staff e construir tecnologia de alto impacto no ecossistema dev.">
+  <title>zanarelli.dev | Engenharia de Software, Arquitetura e Carreira com Rigor</title>
+  <meta name="description" content="Guia vivo de engenharia de software: matriz de evolução Júnior a Staff, playbooks de produção e arquitetura, revisão crítica de código com IA e radar técnico curado.">
   <link rel="canonical" href="https://zanarelli.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="zanarelli.dev | Carreira Dev, IA na Engenharia e Evolução Técnica">
-  <meta property="og:description" content="O próximo capítulo de quem cria software: carreira, inteligência artificial aplicada ao desenvolvimento, tendências e comunidade.">
+  <meta property="og:title" content="zanarelli.dev | Engenharia de Software, Arquitetura e Carreira com Rigor">
+  <meta property="og:description" content="Código gerado por IA escala rápido. Critério arquitetural, domínio de produção e engenharia segura escalam com profundidade.">
   <meta property="og:url" content="https://zanarelli.dev/">
   <meta property="og:site_name" content="zanarelli.dev">
   <meta property="og:locale" content="pt_BR">
@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Portal e comunidade de engenharia de software voltado para carreira dev, IA aplicada ao desenvolvimento, arquitetura e tendências de mercado."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"zanarelli.dev","url":"https://zanarelli.dev/","inLanguage":"pt-BR","description":"Portal de engenharia de software focado em evolução técnica de júnior a staff, playbooks práticos de arquitetura e segurança, e radar técnico sem hype."}</script>
   <script src="/assets/theme.js"></script>
   <script src="/assets/auth.js" defer></script>
   <script src="/assets/app.js" defer></script>
@@ -37,15 +37,15 @@
       <div class="nav-left">
         <a class="brand" href="/">zanarelli<span>.</span>dev</a>
         <nav class="main-nav" aria-label="Navegação principal">
-          <a href="#destaques">Em alta</a>
-          <a href="#frentes">Jornada Dev</a>
-          <a href="#pilares">Como evoluir</a>
+          <a href="#trilhas">Matriz de Carreira</a>
+          <a href="#playbooks">Playbooks</a>
+          <a href="#destaques">Em Alta</a>
           <a href="#radar">Radar</a>
         </nav>
       </div>
       <div class="nav-right">
-        <a class="nav-link" href="#comunidade">Comunidade</a>
-        <a class="nav-link" href="https://zanarelli.tech">Portal Tech</a>
+        <a class="nav-link" href="#comunidade">Conta @handle</a>
+        <a class="nav-link" href="https://zanarelli.tech">Notícias .tech</a>
         <button class="auth-btn" id="authBtn" type="button" hidden>Entrar</button>
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema"></button>
       </div>
@@ -53,156 +53,139 @@
   </header>
 
   <main id="conteudo">
-    <section class="hero-stage" id="missao" aria-label="Manifesto da área de desenvolvimento">
+    <section class="hero-stage" id="missao" aria-label="Manifesto da engenharia de software">
       <div class="hero-media">
         <img id="heroImg" src="/assets/img/hero-craft.jpg" alt="Engenheiros colaborando em estação moderna de trabalho" width="1376" height="768">
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
-      <div class="hero-inner wrap">
-        <div class="hero-copy" id="heroSlides">
-          <h1 id="heroTitle">Estamos construindo o próximo capítulo de quem desenvolve software</h1>
+      <div class="wrap hero-inner">
+        <div class="hero-copy" id="heroSlides" aria-live="polite">
+          <span class="hero-kicker" id="heroKicker">Critério Técnico</span>
+          <h1 id="heroTitle">Código gerado por IA escala rápido. Critério arquitetural escala com segurança.</h1>
+          <p class="hero-lead" id="heroLead">Para avançar de júnior a staff, o diferencial deixou de ser digitar sintaxe — está em modelar limites, diagnosticar produção e sustentar decisões sob pressão.</p>
           <div class="hero-actions">
-            <a class="pill pill-primary" id="heroCta" href="#frentes">Explorar trilhas</a>
+            <a class="pill pill-primary" id="heroCta" href="#trilhas">Explorar matriz de evolução</a>
+            <a class="pill pill-ghost" id="heroSecondary" href="#playbooks">Abrir playbooks de campo</a>
           </div>
         </div>
 
-        <div class="hero-rail" aria-label="Capítulos do manifesto">
-          <div class="rail-dots" id="heroDots" role="tablist" aria-label="Alternar capítulo">
-            <button type="button" role="tab" class="rail-dot" data-slide="0" aria-selected="true" aria-label="Capítulo 1"></button>
-            <button type="button" role="tab" class="rail-dot" data-slide="1" aria-selected="false" aria-label="Capítulo 2"></button>
-            <button type="button" role="tab" class="rail-dot" data-slide="2" aria-selected="false" aria-label="Capítulo 3"></button>
-            <button type="button" role="tab" class="rail-dot" data-slide="3" aria-selected="false" aria-label="Capítulo 4"></button>
+        <div class="hero-rail" aria-label="Controles do destaque principal">
+          <div class="rail-dots" id="heroDots" role="tablist" aria-label="Selecionar manifesto">
+            <button type="button" class="rail-dot" role="tab" aria-selected="true" aria-label="Manifesto 1"></button>
+            <button type="button" class="rail-dot" role="tab" aria-selected="false" aria-label="Manifesto 2"></button>
+            <button type="button" class="rail-dot" role="tab" aria-selected="false" aria-label="Manifesto 3"></button>
           </div>
-          <button type="button" class="rail-toggle" id="heroPause" aria-pressed="false" aria-label="Pausar rotação automática">II</button>
+          <button type="button" class="rail-toggle" id="heroPause" aria-pressed="false" aria-label="Pausar rotação">II</button>
         </div>
       </div>
     </section>
 
-    <section class="section-newsroom" id="destaques">
+    <section class="section-matrix" id="trilhas" aria-labelledby="matrixTitle">
       <div class="wrap">
-        <header class="section-head-center">
-          <h2>Fique por dentro do que move a engenharia agora</h2>
-          <a class="pill pill-outline" href="#radar">Ver todo o radar</a>
-        </header>
-
-        <div class="newsroom-grid" id="newsroomGrid"></div>
-      </div>
-    </section>
-
-    <section class="section-showcase" id="frentes">
-      <div class="wrap">
-        <header class="section-head-center">
-          <h2>Duas frentes para acelerar sua carreira em tecnologia</h2>
-        </header>
-
-        <div class="showcase-grid">
-          <article class="showcase-card">
-            <div class="showcase-media">
-              <img src="/assets/img/track-career.jpg" alt="Ambiente claro de engenharia de software com monitor duplo e caderno de arquitetura" width="1200" height="896">
-            </div>
-            <h3>Carreira Dev: do primeiro código ao nível Staff</h3>
-            <p>O que realmente muda entre quem está começando e quem lidera decisões técnicas: base sólida, clareza na leitura de sistemas e impacto real no produto.</p>
-            <a class="pill pill-primary" href="#pilares">Ver como evoluir</a>
-          </article>
-
-          <article class="showcase-card">
-            <div class="showcase-media">
-              <img src="/assets/img/track-ai.jpg" alt="Computação moderna de alto desempenho sob iluminação natural" width="1200" height="896">
-            </div>
-            <h3>IA, Cloud &amp; Engenharia da Nova Geração</h3>
-            <p>Como copilotos, agentes autônomos e novas arquiteturas estão redesenhando o trabalho de software e criando vantagens para quem domina os fundamentos.</p>
-            <a class="pill pill-primary" href="#radar">Explorar tendências</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-bridge" id="ponte">
-      <div class="wrap">
-        <header class="section-head-center">
-          <h2>Conecte aprendizado contínuo, tendências e comunidade tech</h2>
-          <div class="bridge-actions">
-            <button type="button" class="pill pill-primary" data-open-auth="register">Criar meu @handle</button>
-            <a class="circle-link" href="https://zanarelli.tech">
-              <span class="circle-arrow" aria-hidden="true">&#8594;</span>
-              <span>Ler notícias no Portal Tech</span>
-            </a>
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">Progressão Real</span>
+            <h2 id="matrixTitle">O que muda de Júnior a Staff na prática</h2>
           </div>
-        </header>
+          <p class="section-intro">Senioridade não se mede por frameworks no currículo nem por linhas de prompt. Selecione um nível para inspecionar escopo esperado, rigor de produção, uso consciente de IA e os gargalos que travam promoções.</p>
+        </div>
 
-        <div class="bridge-frame">
-          <img src="/assets/img/community-studio.jpg" alt="Desenvolvedores debatendo arquitetura de sistemas em volta de mesa iluminada" width="1376" height="768">
+        <div class="matrix-tabs" id="matrixTabs" role="tablist" aria-label="Níveis de senioridade">
+          <button type="button" role="tab" data-level="junior" aria-selected="true">Júnior · Fundamentos</button>
+          <button type="button" role="tab" data-level="pleno" aria-selected="false">Pleno · Autonomia</button>
+          <button type="button" role="tab" data-level="senior" aria-selected="false">Sênior · Arquitetura</button>
+          <button type="button" role="tab" data-level="staff" aria-selected="false">Staff · Direção Técnica</button>
+        </div>
+
+        <div class="matrix-stage" id="matrixStage" role="tabpanel" aria-live="polite">
+          <div class="matrix-summary">
+            <span class="matrix-badge" id="matrixBadge">Nível 01 · Construção guiada</span>
+            <h3 id="matrixHeadline">Dominar o ciclo completo de entrega sem terceirizar entendimento para a IA</h3>
+            <p id="matrixDesc">O foco é ler código existente com precisão, escrever testes que provam invariantes e entender HTTP, banco relacional, Git e logs antes de multiplicar abstrações.</p>
+          </div>
+          <div class="matrix-pillars" id="matrixGrid"></div>
+          <div class="matrix-signal-row" id="matrixSignals"></div>
         </div>
       </div>
     </section>
 
-    <section class="section-split" id="pilares">
-      <div class="wrap split-grid">
-        <div class="split-lead">
-          <h2>Pilares que transformam programadores em engenheiros completos</h2>
-          <p>Tecnologias mudam rápido, mas quem entende os alicerces navega qualquer onda do mercado com tranquilidade e destaque.</p>
-          <a class="pill pill-primary" href="#radar">Explorar leituras</a>
-        </div>
-
-        <div class="pillars-stack">
-          <article class="pillar-card">
-            <img class="pillar-thumb" src="/assets/img/track-career.jpg" alt="Fundamentos de engenharia" width="1200" height="896">
-            <div>
-              <h3>Fundamentos acima do hype</h3>
-              <p>Redes, bancos de dados, sistemas operacionais e algoritmos tornam qualquer framework novo trivial de aprender.</p>
-            </div>
-          </article>
-
-          <article class="pillar-card">
-            <img class="pillar-thumb" src="/assets/img/track-ai.jpg" alt="IA com critério técnico" width="1200" height="896">
-            <div>
-              <h3>Engenharia com IA sem perder o critério</h3>
-              <p>Agentes aceleram escrita; saber revisar código, pensar casos de borda e garantir segurança virou o grande diferencial.</p>
-            </div>
-          </article>
-
-          <article class="pillar-card">
-            <img class="pillar-thumb" src="/assets/img/community-studio.jpg" alt="Comunicação e impacto" width="1200" height="896">
-            <div>
-              <h3>Visão de produto e escrita clara</h3>
-              <p>Documentar decisões, cortar complexidade acidental e destravar o time multiplica seu alcance além do próprio editor.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-radar" id="radar">
+    <section class="section-playbooks" id="playbooks" aria-labelledby="playbooksTitle">
       <div class="wrap">
-        <header class="section-head-center">
-          <h2>Radar completo de engenharia &amp; tendências</h2>
-          <p class="radar-sub" id="radarMeta">Curadoria automática de fontes globais de tecnologia, sistemas, segurança e mercado dev.</p>
-        </header>
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">Engenharia Aplicada</span>
+            <h2 id="playbooksTitle">Playbooks de campo para decisões críticas</h2>
+          </div>
+          <p class="section-intro">Guias objetivos escritos para o momento em que o sistema está em produção, o PR cresceu demais ou o time precisa decidir arquitetura com custo e reversibilidade explícitos.</p>
+        </div>
+
+        <div class="playbook-grid" id="playbookGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-newsroom" id="destaques" aria-labelledby="newsroomTitle">
+      <div class="wrap">
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">Seleção Primária</span>
+            <h2 id="newsroomTitle">Em alta nos blogs de engenharia</h2>
+          </div>
+          <p class="section-intro">Posts originais de times que operam infraestrutura e produto em escala — sem resumos reciclados. Salve leituras na sua fila ou abra a fonte direta.</p>
+        </div>
+
+        <div class="newsroom-grid" aria-live="polite" id="newsroomGrid"><article class="news-card"><span class="news-meta">Sistemas</span><h3>Carregando seleção técnica primária...</h3><a class="circle-link" href="#radar">Abrir radar<span class="circle-arrow" aria-hidden="true">→</span></a></article></div>
+      </div>
+    </section>
+
+    <section class="section-radar" id="radar" aria-labelledby="radarTitle">
+      <div class="wrap">
+        <div class="radar-head-row">
+          <div>
+            <span class="section-eyebrow">Leitura Contínua</span>
+            <h2 id="radarTitle">Radar Técnico Curado</h2>
+            <p class="radar-sub" id="radarMeta">Fontes primárias de engenharia, arquitetura, segurança e plataforma.</p>
+          </div>
+          <a class="circle-link" href="https://zanarelli.tech">Ir para notícias e mercado no zanarelli.tech<span class="circle-arrow" aria-hidden="true">→</span></a>
+        </div>
 
         <div class="radar-controls">
-          <nav class="tabs-pill" aria-label="Categoria" id="radarTabs"></nav>
-          <input id="radarSearch" type="search" aria-label="Buscar no radar" placeholder="Buscar assunto ou fonte">
+          <div class="tabs-pill" id="radarTabs" role="group" aria-label="Filtrar leituras por área">
+            <button type="button" data-filter="all" aria-pressed="true">Tudo</button>
+            <button type="button" data-filter="sistemas" aria-pressed="false">Sistemas</button>
+            <button type="button" data-filter="plataforma" aria-pressed="false">Plataforma</button>
+            <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+            <button type="button" data-filter="seguranca" aria-pressed="false">Segurança</button>
+            <button type="button" data-filter="salvos" aria-pressed="false" id="savedTab">Salvos (<span id="savedCount">0</span>)</button>
+          </div>
+          <input type="search" id="radarSearch" placeholder="Filtrar por tema ou fonte..." aria-label="Filtrar leituras do radar">
         </div>
 
-        <noscript><p class="empty">Ative o JavaScript para explorar o radar técnico.</p></noscript>
-        <ul class="radar-cards" id="radarList"></ul>
+        <ul class="radar-cards" id="radarList"><li><a href="https://zanarelli.tech/">Explorar notícias no zanarelli.tech</a></li></ul>
+
         <div class="radar-more-wrap">
-          <button class="pill pill-outline" id="radarMore" type="button" hidden>Carregar mais leituras</button>
+          <button type="button" class="pill pill-outline" id="radarMore" hidden>Mostrar mais leituras</button>
         </div>
       </div>
     </section>
 
-    <section class="section-community" id="comunidade">
-      <div class="wrap split-grid community-grid">
-        <div class="split-lead">
-          <h2>Construído para quem quer crescer na área e acompanhar o futuro do software</h2>
-          <p>Garanta seu identificador único <code>@handle</code> no ecossistema Zanarelli para transitar entre este portal de carreira e o portal de notícias tech com uma conta só.</p>
-          <button type="button" class="pill pill-primary" data-open-auth="register">Garantir meu @handle</button>
+    <section class="section-ecosystem" id="comunidade" aria-labelledby="ecosystemTitle">
+      <div class="wrap ecosystem-grid">
+        <div class="ecosystem-card">
+          <span class="section-eyebrow">Portal Irmão</span>
+          <h2 id="ecosystemTitle">Engenharia aqui. Pulso da indústria no .tech.</h2>
+          <p>Enquanto o <strong>zanarelli.dev</strong> aprofunda arquitetura, carreira e playbooks de produção, o <strong>zanarelli.tech</strong> acompanha lançamentos, segurança global, nuvem e hardware em fontes verificadas.</p>
+          <a class="pill pill-outline" href="https://zanarelli.tech">Abrir zanarelli.tech</a>
         </div>
 
-        <div class="community-photo">
-          <img src="/assets/img/hero-craft.jpg" alt="Engenheiros debatendo sistemas e carreira em estúdio" width="1376" height="768">
+        <div class="ecosystem-card">
+          <span class="section-eyebrow">Identidade Única</span>
+          <h2>Seu @handle e sua lista de leitura</h2>
+          <p>Use sua conta Google via OAuth (<code>auth.zanarelli.dev</code>) para reservar seu <code>@handle</code> no ecossistema Zanarelli e manter suas leituras marcadas no navegador sempre à mão na aba <strong>Salvos</strong>.</p>
+          <div class="ecosystem-actions">
+            <button type="button" class="pill pill-primary" data-open-auth="login">Entrar com Google</button>
+            <button type="button" class="pill pill-outline" data-open-auth="register">Reservar @handle</button>
+          </div>
         </div>
       </div>
     </section>
@@ -212,17 +195,17 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/">zanarelli<span>.</span>dev</a>
-        <p class="footer-note">Engenharia, evolução na carreira dev e futuro do desenvolvimento de software.</p>
+        <p class="footer-note">Engenharia de software com critério: evolução técnica, produção segura e leitura sem hype.</p>
         <span class="footer-lang">Português (Brasil)</span>
       </div>
 
       <div class="footer-col">
-        <h4>Carreira Dev</h4>
+        <h4>Carreira &amp; Prática</h4>
         <ul>
-          <li><a href="#missao">Manifesto</a></li>
-          <li><a href="#frentes">Jornada Júnior a Staff</a></li>
-          <li><a href="#pilares">Pilares de Evolução</a></li>
-          <li><a href="#destaques">Em alta agora</a></li>
+          <li><a href="#trilhas">Matriz Júnior a Staff</a></li>
+          <li><a href="#playbooks">Playbooks de Campo</a></li>
+          <li><a href="#destaques">Em alta nos blogs</a></li>
+          <li><a href="#radar">Radar Técnico</a></li>
         </ul>
       </div>
 
@@ -230,8 +213,8 @@
         <h4>Ecossistema</h4>
         <ul>
           <li><a href="https://zanarelli.tech">Portal zanarelli.tech</a></li>
-          <li><a href="#radar">Radar de Engenharia</a></li>
-          <li><button type="button" class="footer-link-btn" data-open-auth="register">Criar meu @handle</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-auth="register">Reservar meu @handle</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-saved="true">Abrir meus salvos</button></li>
         </ul>
       </div>
 
@@ -240,11 +223,24 @@
         <ul>
           <li><a href="/.well-known/security.txt">security.txt</a></li>
           <li><a href="https://github.com/zanarellidev/zanarelli.dev">Código no GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/raphaelzanarelli/">LinkedIn</a></li>
         </ul>
       </div>
     </div>
   </footer>
+
+  <div class="guide-backdrop" id="guideBackdrop" hidden>
+    <article class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <header class="guide-head">
+        <div>
+          <span class="guide-tag" id="guideTag">Playbook</span>
+          <h2 id="guideTitle">Guia técnico</h2>
+        </div>
+        <button type="button" class="guide-close" id="guideClose" aria-label="Fechar playbook">×</button>
+      </header>
+      <div class="guide-body" id="guideBody"></div>
+    </article>
+  </div>
+
   <output class="toast" id="toast" aria-live="polite"></output>
 </body>
 </html>

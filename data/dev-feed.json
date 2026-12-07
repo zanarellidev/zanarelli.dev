@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 00:10 UTC",
+  "updated_at": "2026-12-07 02:37 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
@@ -10,7 +10,7 @@
       "category": "sistemas",
       "published_ts": 1796481600.0,
       "published_iso": "2026-12-05 14:40 UTC",
-      "summary": "I’ve been on vacation for most of the last couple of weeks, enjoying exploring the gardens of Japan. While gazing at the colorful display of Japanese maples, I’ve monitored the growing saga about Jenson Huang and Nvidia and had some thou...",
+      "summary": "I’ve been on vacation for most of the last couple of weeks, enjoying exploring the gardens of Japan. While gazing at the colorful display of Japanese maples...",
       "hash": "198f14e243a0e4b8"
     },
     {
@@ -20,7 +20,7 @@
       "category": "plataforma",
       "published_ts": 1796390086.0,
       "published_iso": "2026-12-04 13:14 UTC",
-      "summary": "Getting code from a developer’s editor into production means building it, testing it, deploying it, and then understanding how it behaves once it’s running. Internal Developer Platforms (IDPs) promise a “golden path” through all of that,...",
+      "summary": "Getting code from a developer’s editor into production means building it, testing it, deploying it, and then understanding how it behaves once it’s running...",
       "hash": "8bea17f70f751764"
     },
     {
@@ -30,7 +30,7 @@
       "category": "plataforma",
       "published_ts": 1796387400.0,
       "published_iso": "2026-12-04 12:30 UTC",
-      "summary": "TL;DR Background: Checkpoint and restore in CRI-O CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a container launches its application from the beginning. With container-level restore...",
+      "summary": "TL;DR Background: Checkpoint and restore in CRI-O CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a...",
       "hash": "fd10702570a2b817"
     },
     {
@@ -40,7 +40,7 @@
       "category": "backend",
       "published_ts": 1796342400.0,
       "published_iso": "2026-12-04 00:00 UTC",
-      "summary": "Managing Secrets with Vault was our first blog post on how Vault helps to manage secrets at scale. Here we are again, 10 years later. This blog post is first of two parts on managed secrets and managed certificates, a topic that looked r...",
+      "summary": "Managing Secrets with Vault was our first blog post on how Vault helps to manage secrets at scale. Here we are again, 10 years later. This blog post is first of...",
       "hash": "7d1b25b64bbb5eee"
     },
     {
@@ -60,7 +60,7 @@
       "category": "sistemas",
       "published_ts": 1796306400.0,
       "published_iso": "2026-12-03 14:00 UTC",
-      "summary": "In this guest post, Marc Olson reminds us that every once in a while you have to step back and look at what you've built, not to admire it, but to look for new opportunities that you may not have realized you created.",
+      "summary": "In this guest post, Marc Olson reminds us that every once in a while you have to step back and look at what you've built, not to admire it, but to look for new...",
       "hash": "4c8283262d643c2f"
     },
     {
@@ -70,7 +70,7 @@
       "category": "plataforma",
       "published_ts": 1796301000.0,
       "published_iso": "2026-12-03 12:30 UTC",
-      "summary": "One of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates...",
+      "summary": "One of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and...",
       "hash": "d50187b669bf2472"
     },
     {
@@ -80,7 +80,7 @@
       "category": "seguranca",
       "published_ts": 1796300009.0,
       "published_iso": "2026-12-03 12:13 UTC",
-      "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2...",
+      "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even...",
       "hash": "b7bcbd75411bbe93"
     },
     {
@@ -90,7 +90,7 @@
       "category": "backend",
       "published_ts": 1796256000.0,
       "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "On behalf of the Spring AI team, I'm excited to introduce Spring AI Agent, a new project that brings type-safe agentic foundations to Java and Kotlin. An agent is a model plus a harness, and Spring AI already lets you build one with Chat...",
+      "summary": "On behalf of the Spring AI team, I'm excited to introduce Spring AI Agent, a new project that brings type-safe agentic foundations to Java and Kotlin. An agent...",
       "hash": "01eed9eb1d0689ed"
     },
     {
@@ -100,7 +100,7 @@
       "category": "seguranca",
       "published_ts": 1796256000.0,
       "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "In light of recent warnings regarding the security of various cryptographic algorithms, including this week’s NSA advisory , we would like to provide some information about our plans going forward. Post-Quantum Plans Our engineers have b...",
+      "summary": "In light of recent warnings regarding the security of various cryptographic algorithms, including this week’s NSA advisory , we would like to provide some...",
       "hash": "3967f7d052c269cf"
     },
     {
@@ -110,7 +110,7 @@
       "category": "backend",
       "published_ts": 1796256000.0,
       "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe expects to support post-quantum key exchange algorithms for compatible clients...",
+      "summary": "To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe...",
       "hash": "dc4cb3f87d8d8730"
     },
     {
@@ -130,7 +130,7 @@
       "category": "seguranca",
       "published_ts": 1796220000.0,
       "published_iso": "2026-12-02 14:00 UTC",
-      "summary": "to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI workflows.",
+      "summary": "to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local...",
       "hash": "8808231aa85923f2"
     },
     {
@@ -140,7 +140,7 @@
       "category": "backend",
       "published_ts": 1796169600.0,
       "published_iso": "2026-12-02 00:00 UTC",
-      "summary": "Today, we’re introducing a managed stablecoin card program that gives businesses a faster, simpler way to offer branded virtual cards linked to their customers’ stablecoin balances.",
+      "summary": "Today, we’re introducing a managed stablecoin card program that gives businesses a faster, simpler way to offer branded virtual cards linked to their customers’...",
       "hash": "bb738e779d08737a"
     },
     {
@@ -150,7 +150,7 @@
       "category": "seguranca",
       "published_ts": 1796149800.0,
       "published_iso": "2026-12-01 18:30 UTC",
-      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based...",
+      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as...",
       "hash": "d17e3d3cd773a378"
     },
     {
@@ -160,7 +160,7 @@
       "category": "plataforma",
       "published_ts": 1796148000.0,
       "published_iso": "2026-12-01 18:00 UTC",
-      "summary": "I work on latency-sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check when investigating performance issues. But it doesn't tell me whether workloads are...",
+      "summary": "I work on latency-sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check when...",
       "hash": "ea545fedffe52dbb"
     },
     {
@@ -180,7 +180,7 @@
       "category": "backend",
       "published_ts": 1796058065.0,
       "published_iso": "2026-11-30 17:01 UTC",
-      "summary": "Leo Isikdogan , Adam Davis, Francesco Luigi Giardiello, Benjamin Babcock, Carolyn Soo, Ananya Poddar, Nagendra Kamath, Patrick Hulce, Dao Mi, Pablo Delgado, Joseph McCormick, Paul Debevec Image quality is often reduced to one number: res...",
+      "summary": "Leo Isikdogan , Adam Davis, Francesco Luigi Giardiello, Benjamin Babcock, Carolyn Soo, Ananya Poddar, Nagendra Kamath, Patrick Hulce, Dao Mi, Pablo Delgado...",
       "hash": "aae6faff2ab073b3"
     },
     {
@@ -190,7 +190,7 @@
       "category": "sistemas",
       "published_ts": 1795996800.0,
       "published_iso": "2026-11-30 00:00 UTC",
-      "summary": "In 2026. Next year, who knows? When I speak to AWS customers, especially developers and technology leaders, the most common question I get is: how do I ship high quality code now? Or it’s variants: how do I avoid shipping slop? What does...",
+      "summary": "In 2026. Next year, who knows? When I speak to AWS customers, especially developers and technology leaders, the most common question I get is: how do I ship high...",
       "hash": "1b669e537d9099f5"
     },
     {
@@ -210,7 +210,7 @@
       "category": "plataforma",
       "published_ts": 1795449600.0,
       "published_iso": "2026-11-23 16:00 UTC",
-      "summary": "As we get closer to the release date for Kubernetes v1.38, the project develops and matures, features may be deprecated, removed, or replaced with better ones for the project's overall health. This blog post outlines some of the planned...",
+      "summary": "As we get closer to the release date for Kubernetes v1.38, the project develops and matures, features may be deprecated, removed, or replaced with better ones...",
       "hash": "eae23911357ea50d"
     },
     {
@@ -220,7 +220,7 @@
       "category": "plataforma",
       "published_ts": 1795200545.0,
       "published_iso": "2026-11-20 18:49 UTC",
-      "summary": "Bee, an Amazon company, built a personal AI wearable with no mechanism for operators (Bee engineers, other Amazon employees, or AWS infrastructure operators) to access customer data. Learn how Bee uses Amazon EC2 instance attestation and...",
+      "summary": "Bee, an Amazon company, built a personal AI wearable with no mechanism for operators (Bee engineers, other Amazon employees, or AWS infrastructure operators) to...",
       "hash": "a04e358463b4329b"
     },
     {
@@ -230,7 +230,7 @@
       "category": "sistemas",
       "published_ts": 1795199880.0,
       "published_iso": "2026-11-20 18:38 UTC",
-      "summary": "Marcus Borg recounts an experiment to investigate if healthy code was cheaper for agents to review . Between a typical unhealthy pull request (CodeHealth 2.8) and a typical healthy one (9.7), that adds up to 22 to 35%. The measures of he...",
+      "summary": "Marcus Borg recounts an experiment to investigate if healthy code was cheaper for agents to review . Between a typical unhealthy pull request (CodeHealth 2.8)...",
       "hash": "a2a8be579621ccf2"
     },
     {
@@ -240,7 +240,7 @@
       "category": "plataforma",
       "published_ts": 1795194000.0,
       "published_iso": "2026-11-20 17:00 UTC",
-      "summary": "From the milestone release of Nomad 2.0 to the latest Nomad 2.1 capabilities, a look at how engineering advancements across Core Platform, Drivers, Autoscaler, and Terraform empower modern infrastructure teams.",
+      "summary": "From the milestone release of Nomad 2.0 to the latest Nomad 2.1 capabilities, a look at how engineering advancements across Core Platform, Drivers, Autoscaler...",
       "hash": "1cd177e2c4e12bd2"
     },
     {
@@ -250,7 +250,7 @@
       "category": "plataforma",
       "published_ts": 1795137014.0,
       "published_iso": "2026-11-20 01:10 UTC",
-      "summary": "Cognition gave its AI software engineer, Devin, a cloud Mac. Each Devin session gets a fresh macOS VM on Amazon EC2 Mac bare metal hosts, so Devin can build, run, and test iOS and macOS apps. Learn how Cognition built it with disk snapsh...",
+      "summary": "Cognition gave its AI software engineer, Devin, a cloud Mac. Each Devin session gets a fresh macOS VM on Amazon EC2 Mac bare metal hosts, so Devin can build...",
       "hash": "89116f65aab06ae3"
     },
     {
@@ -260,7 +260,7 @@
       "category": "sistemas",
       "published_ts": 1794960000.0,
       "published_iso": "2026-11-18 00:00 UTC",
-      "summary": "Wanna listen to my mixtape? The preliminary report on last week’s M365 outage contains one statement that really caught my eye: Our normal load testing did not detect the latent issue because [of] the traffic mix and SKUs used in our lab...",
+      "summary": "Wanna listen to my mixtape? The preliminary report on last week’s M365 outage contains one statement that really caught my eye: Our normal load testing did not...",
       "hash": "6620d23449d77378"
     },
     {
@@ -270,7 +270,7 @@
       "category": "plataforma",
       "published_ts": 1794939798.0,
       "published_iso": "2026-11-17 18:23 UTC",
-      "summary": "The OpenTelemetry blog is one of our most valuable communication avenues with our community. The web is changing, though, and we need to change with it. Like many websites, we’ve seen organic search collapse: 50% fewer visitors arrive on...",
+      "summary": "The OpenTelemetry blog is one of our most valuable communication avenues with our community. The web is changing, though, and we need to change with it. Like...",
       "hash": "ee9e450d27a0cd0f"
     },
     {
@@ -280,7 +280,7 @@
       "category": "backend",
       "published_ts": 1794934862.0,
       "published_iso": "2026-11-17 17:01 UTC",
-      "summary": "The challenges and decisions behind AI Discover’s intelligence layer By Varun Khaitan , Peng Ren , Gary Tang , Itay Teller , Atif Faheem , Nipun Kumar , Donnie DeBoer , Eduardo Lundgren , Matteo Rinaldi , Raghav Bakshi We recently introd...",
+      "summary": "The challenges and decisions behind AI Discover’s intelligence layer By Varun Khaitan , Peng Ren , Gary Tang , Itay Teller , Atif Faheem , Nipun Kumar , Donnie...",
       "hash": "b2bf52da2737e8b5"
     },
     {
@@ -290,7 +290,7 @@
       "category": "seguranca",
       "published_ts": 1793966400.0,
       "published_iso": "2026-11-06 12:00 UTC",
-      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only m...",
+      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a...",
       "hash": "09a6036ef75bc290"
     }
   ],

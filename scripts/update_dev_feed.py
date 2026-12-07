@@ -71,8 +71,13 @@ def strip_html(raw: str, max_chars: int = 260) -> str:
     if not raw:
         return ""
     text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+    text = re.sub(r"\s*(?:\[\u2026\]|\[\.\.\.\])?\s*The post\b.*\bappeared first on\b.*$", "", text, flags=re.I)
     text = re.sub(r"\s+", " ", text).strip()
-    return (text[: max_chars - 3].rstrip() + "...") if len(text) > max_chars else text
+    if len(text) <= max_chars:
+        return text
+    limit = max(1, max_chars - 3)
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" .,:;-")
+    return (cut if len(cut) >= limit // 2 else text[:limit].rstrip(" .,:;-")) + "..."
 
 
 def parse_ts(entry: Any) -> float:
@@ -106,7 +111,7 @@ def is_safe_http_url(url: str) -> bool:
 def summarize(entry: Any, title: str) -> str:
     raw = entry.get("summary") or entry.get("description") or ""
     # Some feeds open the summary by repeating the title.
-    return strip_html(strip_html(raw, 600).removeprefix(title).strip(), 240)
+    return strip_html(strip_html(raw, 600).removeprefix(title).strip(), 165)
 
 
 def to_item(entry: Any, meta: Dict[str, Any], now_ts: float) -> Dict[str, Any] | None:
@@ -208,10 +213,23 @@ def _norm_title(title: str) -> str:
 
 
 def enqueue_dev_items(prev_items: List[Dict[str, Any]], fresh_items: List[Dict[str, Any]], max_items: int = 48) -> List[Dict[str, Any]]:
-    valid_prev = [
-        it for it in prev_items
-        if isinstance(it, dict) and it.get("hash") and it.get("title") and not SLOP_TITLE.search(it.get("title", ""))
-    ]
+    fresh_by_hash = {it["hash"]: it for it in fresh_items if isinstance(it, dict) and it.get("hash")}
+    valid_prev = []
+    for it in prev_items:
+        if not (isinstance(it, dict) and it.get("hash") and it.get("title")):
+            continue
+        if SLOP_TITLE.search(it.get("title", "")):
+            continue
+        refreshed = fresh_by_hash.get(it["hash"])
+        if refreshed:
+            it = refreshed
+        elif it.get("summary"):
+            s = str(it["summary"])
+            if len(s) > 165:
+                it = {**it, "summary": strip_html(s, 165)}
+            elif s.endswith("...."):
+                it = {**it, "summary": s.rstrip(".") + "..."}
+        valid_prev.append(it)
     seen_hashes = {it["hash"] for it in valid_prev}
     seen_titles = {_norm_title(it["title"]) for it in valid_prev}
     per_source_new: Dict[str, int] = {}

@@ -85,6 +85,11 @@ class UpdateFeedTests(unittest.TestCase):
         for title in ("v2.1.332", "v0.40.20", "0.173.0"):
             self.assertNotRegex(title, feed.PRERELEASE)
 
+    def test_strip_html_respects_word_boundaries(self):
+        raw = "<p>Alpha beta gamma delta epsilon zeta.</p><p>The post Story appeared first on Blog.</p>"
+        self.assertEqual(feed.strip_html(raw, 28), "Alpha beta gamma delta...")
+        self.assertEqual(feed.strip_html(raw, 100), "Alpha beta gamma delta epsilon zeta.")
+
 
 if __name__ == "__main__":
     unittest.main()
