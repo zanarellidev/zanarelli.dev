@@ -1,8 +1,68 @@
 {
-  "updated_at": "2026-12-07 02:37 UTC",
+  "updated_at": "2026-12-08 06:05 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "This Week in Spring - December 8th, 2026",
+      "url": "https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1796688000.0,
+      "published_iso": "2026-12-08 00:00 UTC",
+      "summary": "Hi, Spring fans! I’m in beautiful Brisbane for the amazing YOW! show. It’s summertime here in the southern hemisphere, so the experience is doubly great...",
+      "hash": "c806667fd94cc23d"
+    },
+    {
+      "title": "Tailscale 1.106: A window into windows on Windows",
+      "url": "https://tailscale.com/blog/windows-gui-features-1106",
+      "source": "Tailscale",
+      "category": "seguranca",
+      "published_ts": 1796671800.0,
+      "published_iso": "2026-12-07 19:30 UTC",
+      "summary": "Plus: Apple TV shortcuts and setup, Linux efficiencies, and iPhone Duo support.",
+      "hash": "87e0de80c6b856c0"
+    },
+    {
+      "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+      "url": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1796662862.0,
+      "published_iso": "2026-12-07 17:01 UTC",
+      "summary": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix Ads tier is a large and growing platform for advertisers, reaching over 250 million monthly...",
+      "hash": "ca4a22d4218e2d83"
+    },
+    {
+      "title": "How IBM automated IAM access key governance at enterprise scale",
+      "url": "https://aws.amazon.com/blogs/architecture/how-ibm-automated-iam-access-key-governance-at-enterprise-scale/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1796662786.0,
+      "published_iso": "2026-12-07 16:59 UTC",
+      "summary": "IBM's Hyperscaler Center of Excellence built an automated IAM access key governance lifecycle that brought compliance from 49.3% to 100% across more than 200 AWS...",
+      "hash": "d44f173ac3142bcf"
+    },
+    {
+      "title": "How Bajaj General Insurance achieved sub-second log search with Amazon OpenSearch Service",
+      "url": "https://aws.amazon.com/blogs/architecture/how-bajaj-general-insurance-achieved-sub-second-log-search-with-amazon-opensearch-service/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1796659870.0,
+      "published_iso": "2026-12-07 16:11 UTC",
+      "summary": "Bajaj General Insurance modernized its centralized observability platform with Amazon OpenSearch Service, moving off a 15 TB PostgreSQL backend. Learn how tiered...",
+      "hash": "3b96eac0672e46d4"
+    },
+    {
+      "title": "Choosing a vendor-neutral AI coding harness",
+      "url": "https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1796646600.0,
+      "published_iso": "2026-12-07 12:30 UTC",
+      "summary": "AI coding agents are quickly becoming part of the maintainer toolchain. For many developers, the question is no longer whether to use an agent, but which coding...",
+      "hash": "45951607cfe568c6"
+    },
     {
       "title": "Fragments: December 5",
       "url": "https://martinfowler.com/fragments/2026-12-05.html",
