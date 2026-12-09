@@ -1,8 +1,88 @@
 {
-  "updated_at": "2026-12-08 06:05 UTC",
+  "updated_at": "2026-12-09 03:43 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Signed OpenTelemetry packages for Linux, now at packages.opentelemetry.io",
+      "url": "https://opentelemetry.io/blog/2026/packages-opentelemetry-io/",
+      "source": "OpenTelemetry",
+      "category": "plataforma",
+      "published_ts": 1796771908.0,
+      "published_iso": "2026-12-08 23:18 UTC",
+      "summary": "In July, we announced the first OpenTelemetry system packages for Linux hosts: install one package, restart your Java, .NET, Node.js, or Python applications, and...",
+      "hash": "ff3262e32a993b21"
+    },
+    {
+      "title": "Making sites using Cloudflare easier to find",
+      "url": "https://blog.cloudflare.com/ai-discovery/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1796756768.0,
+      "published_iso": "2026-12-08 19:06 UTC",
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+      "hash": "f90405b8c3619b86"
+    },
+    {
+      "title": "Kueue Now Works with Karpenter: Capacity-Aware Admission with CapacityBuffers",
+      "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1796752800.0,
+      "published_iso": "2026-12-08 18:00 UTC",
+      "summary": "Many teams run batch and AI/ML workloads on clusters that grow and shrink with demand. Kueue decides when those workloads can start, and an autoscaler such as...",
+      "hash": "2f270d1802324921"
+    },
+    {
+      "title": "Is your language runtime part of the app or part of the platform?",
+      "url": "https://www.cncf.io/blog/2026/12/08/is-your-language-runtime-part-of-the-app-or-part-of-the-platform/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1796733000.0,
+      "published_iso": "2026-12-08 12:30 UTC",
+      "summary": "Most of us never question the first line of a Dockerfile. FROM python:3.13 or FROM eclipse-temurin:25 feels like part of the application. But that line quietly...",
+      "hash": "2260742e2399c7ff"
+    },
+    {
+      "title": "A patching playbook built from 500+ merged fixes",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "source": "Trail of Bits",
+      "category": "seguranca",
+      "published_ts": 1796731200.0,
+      "published_iso": "2026-12-08 12:00 UTC",
+      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test...",
+      "hash": "7abf36f24d983640"
+    },
+    {
+      "title": "What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026",
+      "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1796688000.0,
+      "published_iso": "2026-12-08 00:00 UTC",
+      "summary": "OpenRouter analyzed quadrillions of tokens used across 209 billion requests from December 2025 through November 30, 2026 to track which models people used, what...",
+      "hash": "2e5b69692c7cf4f5"
+    },
+    {
+      "title": "Fullstack rendering with Spring and Compose HTML",
+      "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1796688000.0,
+      "published_iso": "2026-12-08 00:00 UTC",
+      "summary": "In the last few months, I have been exploring a new way to render web pages in Spring applications with Compose HTML in collaboration with JetBrains, who...",
+      "hash": "96a1fb55184a9381"
+    },
+    {
+      "title": "Correct Software II: What Went Wrong",
+      "url": "http://brooker.co.za/blog/2026/12/08/incorrectness.html",
+      "source": "Marc Brooker",
+      "category": "sistemas",
+      "published_ts": 1796688000.0,
+      "published_iso": "2026-12-08 00:00 UTC",
+      "summary": "Liveness. In my last post on Building Correct Systems Software I described the work I’d done on testing and verifying lease client , a time-based lock client for...",
+      "hash": "0b71532f6f0de323"
+    },
     {
       "title": "This Week in Spring - December 8th, 2026",
       "url": "https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026",
@@ -30,7 +110,7 @@
       "category": "backend",
       "published_ts": 1796662862.0,
       "published_iso": "2026-12-07 17:01 UTC",
-      "summary": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix Ads tier is a large and growing platform for advertisers, reaching over 250 million monthly...",
+      "summary": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix ads tier is a large and growing platform for advertisers, reaching over 250 million monthly...",
       "hash": "ca4a22d4218e2d83"
     },
     {
@@ -92,6 +172,26 @@
       "published_iso": "2026-12-04 12:30 UTC",
       "summary": "TL;DR Background: Checkpoint and restore in CRI-O CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a...",
       "hash": "fd10702570a2b817"
+    },
+    {
+      "title": "Why Is Consul Moving to Post-Quantum TLS? Part 1: The NSA PQC Advisory and Consul 2.1",
+      "url": "https://www.hashicorp.com/blog/why-is-consul-moving-to-post-quantum-tls-part-1-the-nsa-pqc-advisory-and-consul-2",
+      "source": "HashiCorp",
+      "category": "plataforma",
+      "published_ts": 1796371200.0,
+      "published_iso": "2026-12-04 08:00 UTC",
+      "summary": "NSA's December 2026 advisory lists 6 actions toward post-quantum crypto. See how Consul 2.1 X25519MLKEM768 TLS maps to each, and why key exchange is first.",
+      "hash": "e871d237e1d096bd"
+    },
+    {
+      "title": "How Do You Turn On Post-Quantum TLS in Consul 2.1? Part 2: A Step-by-Step Guide",
+      "url": "https://www.hashicorp.com/blog/how-do-you-turn-on-post-quantum-tls-in-consul-21-part-2-a-step-by-step-guide",
+      "source": "HashiCorp",
+      "category": "plataforma",
+      "published_ts": 1796371200.0,
+      "published_iso": "2026-12-04 08:00 UTC",
+      "summary": "Enable X25519MLKEM768 hybrid key exchange in Consul 2.1 in 6 steps: inventory, upgrade, mesh TLS, agent TLS, verify the negotiated group, and roll back safely.",
+      "hash": "1ddac1d23878cfc1"
     },
     {
       "title": "Managed Secrets with Spring Vault revisited",
