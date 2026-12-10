@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-09 03:43 UTC",
+  "updated_at": "2026-12-10 07:36 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Zero-Trust Telemetry: Stopping AI-powered poisoning attacks on observability pipelines",
+      "url": "https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1796862600.0,
+      "published_iso": "2026-12-10 00:30 UTC",
+      "summary": "At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, we explored an often-overlooked aspect of cloud native security: the integrity of our...",
+      "hash": "36d1428aaa7dd209"
+    },
+    {
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1796848044.0,
+      "published_iso": "2026-12-09 20:27 UTC",
+      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from...",
+      "hash": "ea35b30b4cf06622"
+    },
+    {
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1796824800.0,
+      "published_iso": "2026-12-09 14:00 UTC",
+      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the...",
+      "hash": "1ebf4f7345ee5c38"
+    },
+    {
+      "title": "Spring Tools 5.5.0 released",
+      "url": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1796774400.0,
+      "published_iso": "2026-12-09 00:00 UTC",
+      "summary": "On behalf of the team and everyone who has contributed, I am pleased to announce the 5.5.0 release of the Spring Tools for Visual Studio Code, Claude Code...",
+      "hash": "73895ca195efacc2"
+    },
+    {
+      "title": "Inside ModelGraphAgent: your agent as a graph",
+      "url": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1796774400.0,
+      "published_iso": "2026-12-09 00:00 UTC",
+      "summary": "In the announcement , we showed a ModelGraphAgent : a research agent made of a tool-calling loop, a compliance guardrail and a human approval step. We promised a...",
+      "hash": "eaa3adf52afd3c85"
+    },
     {
       "title": "Signed OpenTelemetry packages for Linux, now at packages.opentelemetry.io",
       "url": "https://opentelemetry.io/blog/2026/packages-opentelemetry-io/",
@@ -132,6 +182,16 @@
       "published_iso": "2026-12-07 16:11 UTC",
       "summary": "Bajaj General Insurance modernized its centralized observability platform with Amazon OpenSearch Service, moving off a 15 TB PostgreSQL backend. Learn how tiered...",
       "hash": "3b96eac0672e46d4"
+    },
+    {
+      "title": "How Meltwater boosted Elasticsearch performance with AWS Graviton4",
+      "url": "https://aws.amazon.com/blogs/architecture/how-meltwater-boosted-elasticsearch-performance-with-aws-graviton4/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1796659121.0,
+      "published_iso": "2026-12-07 15:58 UTC",
+      "summary": "Meltwater migrated the warm tier of its 300+ node Elasticsearch cluster from Intel I3en to AWS Graviton4-based Amazon EC2 I8ge instances, achieving more than 2x...",
+      "hash": "56475df9a30e66b9"
     },
     {
       "title": "Choosing a vendor-neutral AI coding harness",
@@ -422,36 +482,6 @@
       "published_iso": "2026-11-18 00:00 UTC",
       "summary": "Wanna listen to my mixtape? The preliminary report on last week’s M365 outage contains one statement that really caught my eye: Our normal load testing did not...",
       "hash": "6620d23449d77378"
-    },
-    {
-      "title": "Updates to our blog policy",
-      "url": "https://opentelemetry.io/blog/2026/blog-policy-update/",
-      "source": "OpenTelemetry",
-      "category": "plataforma",
-      "published_ts": 1794939798.0,
-      "published_iso": "2026-11-17 18:23 UTC",
-      "summary": "The OpenTelemetry blog is one of our most valuable communication avenues with our community. The web is changing, though, and we need to change with it. Like...",
-      "hash": "ee9e450d27a0cd0f"
-    },
-    {
-      "title": "Engineering AI Discover",
-      "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38?source=rss----2615bd06b42e---4",
-      "source": "Netflix TechBlog",
-      "category": "backend",
-      "published_ts": 1794934862.0,
-      "published_iso": "2026-11-17 17:01 UTC",
-      "summary": "The challenges and decisions behind AI Discover’s intelligence layer By Varun Khaitan , Peng Ren , Gary Tang , Itay Teller , Atif Faheem , Nipun Kumar , Donnie...",
-      "hash": "b2bf52da2737e8b5"
-    },
-    {
-      "title": "After Binance, check what your signing systems can approve",
-      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
-      "source": "Trail of Bits",
-      "category": "seguranca",
-      "published_ts": 1793966400.0,
-      "published_iso": "2026-11-06 12:00 UTC",
-      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a...",
-      "hash": "09a6036ef75bc290"
     }
   ],
   "contributions": [
