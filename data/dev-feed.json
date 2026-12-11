@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-10 07:36 UTC",
+  "updated_at": "2026-12-11 09:13 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1796911377.0,
+      "published_iso": "2026-12-10 14:02 UTC",
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+      "hash": "58d7fa41be5817fe"
+    },
+    {
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1796911200.0,
+      "published_iso": "2026-12-10 14:00 UTC",
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls...",
+      "hash": "87d64e08ad9e1ac6"
+    },
+    {
+      "title": "More than fake nodes: Who uses KWOK and how",
+      "url": "https://www.cncf.io/blog/2026/12/10/more-than-fake-nodes-who-uses-kwok-and-how/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1796911200.0,
+      "published_iso": "2026-12-10 14:00 UTC",
+      "summary": "It started with a poster At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Dibyo Mukherjee, Lead Software Engineer at Adobe, presented a poster...",
+      "hash": "b966c4ff111bad54"
+    },
+    {
+      "title": "Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation",
+      "url": "https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1796904000.0,
+      "published_iso": "2026-12-10 12:00 UTC",
+      "summary": "Trust is the beating heart of Linkerd. OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set...",
+      "hash": "1eb316b6d5ceac8e"
+    },
+    {
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "source": "Trail of Bits",
+      "category": "seguranca",
+      "published_ts": 1796904000.0,
+      "published_iso": "2026-12-10 12:00 UTC",
+      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow...",
+      "hash": "a2b0ca01c051fb1d"
+    },
     {
       "title": "Zero-Trust Telemetry: Stopping AI-powered poisoning attacks on observability pipelines",
       "url": "https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/",
@@ -12,6 +62,46 @@
       "published_iso": "2026-12-10 00:30 UTC",
       "summary": "At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, we explored an often-overlooked aspect of cloud native security: the integrity of our...",
       "hash": "36d1428aaa7dd209"
+    },
+    {
+      "title": "A Note from our Executive Director",
+      "url": "https://letsencrypt.org/2026/12/10/eoy-letter-2026.html",
+      "source": "Let's Encrypt",
+      "category": "seguranca",
+      "published_ts": 1796860800.0,
+      "published_iso": "2026-12-10 00:00 UTC",
+      "summary": "This letter was originally published in our 2026 Annual Report . This has been a year full of change for everyone, particularly in security, cryptography, and...",
+      "hash": "e5ff91f4b4b5adef"
+    },
+    {
+      "title": "Launch and grow your business faster with Stripe in Claude Duet",
+      "url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1796860800.0,
+      "published_iso": "2026-12-10 00:00 UTC",
+      "summary": "Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to...",
+      "hash": "e1232047b479e722"
+    },
+    {
+      "title": "Inside the 100 fastest-growing AI companies on Stripe: Insights from our data",
+      "url": "https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1796860800.0,
+      "published_iso": "2026-12-10 00:00 UTC",
+      "summary": "To see which products and business models are outpacing the market, we ranked AI companies on Stripe using a composite score that combines year-over-year payment...",
+      "hash": "cf2fc399bf395393"
+    },
+    {
+      "title": "Managed Certificates with Spring Vault",
+      "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1796860800.0,
+      "published_iso": "2026-12-10 00:00 UTC",
+      "summary": "This is the second part of our two-part series on managed secrets and managed certificates, a topic that looked rather innocent when we started writing. This...",
+      "hash": "c807bdc01ff12c82"
     },
     {
       "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
@@ -392,96 +482,6 @@
       "published_iso": "2026-11-30 17:30 UTC",
       "summary": "As we kick of re:Invent week, I wanted to take a trip down memory lane, and share why I picked each t-shirt for that year.",
       "hash": "e47ee454070cde3b"
-    },
-    {
-      "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
-      "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
-      "source": "Netflix TechBlog",
-      "category": "backend",
-      "published_ts": 1796058065.0,
-      "published_iso": "2026-11-30 17:01 UTC",
-      "summary": "Leo Isikdogan , Adam Davis, Francesco Luigi Giardiello, Benjamin Babcock, Carolyn Soo, Ananya Poddar, Nagendra Kamath, Patrick Hulce, Dao Mi, Pablo Delgado...",
-      "hash": "aae6faff2ab073b3"
-    },
-    {
-      "title": "Building Correct Systems Software",
-      "url": "http://brooker.co.za/blog/2026/11/30/correctness.html",
-      "source": "Marc Brooker",
-      "category": "sistemas",
-      "published_ts": 1795996800.0,
-      "published_iso": "2026-11-30 00:00 UTC",
-      "summary": "In 2026. Next year, who knows? When I speak to AWS customers, especially developers and technology leaders, the most common question I get is: how do I ship high...",
-      "hash": "1b669e537d9099f5"
-    },
-    {
-      "title": "Terraform introduces tfpolicy support for Stacks, SCIM support, and more",
-      "url": "https://www.hashicorp.com/blog/terraform-introduces-tfpolicy-support-for-stacks-scim-support-and-more",
-      "source": "HashiCorp",
-      "category": "plataforma",
-      "published_ts": 1795460400.0,
-      "published_iso": "2026-11-23 19:00 UTC",
-      "summary": "HCP Terraform and Terraform Enterprise enhance orchestration, AI-ready workflows, and governance to help teams scale infrastructure securely and efficiently.",
-      "hash": "bbb356bca71bf7bd"
-    },
-    {
-      "title": "Kubernetes v1.38 Sneak Peek",
-      "url": "https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/",
-      "source": "Kubernetes Blog",
-      "category": "plataforma",
-      "published_ts": 1795449600.0,
-      "published_iso": "2026-11-23 16:00 UTC",
-      "summary": "As we get closer to the release date for Kubernetes v1.38, the project develops and matures, features may be deprecated, removed, or replaced with better ones...",
-      "hash": "eae23911357ea50d"
-    },
-    {
-      "title": "How Bee implemented Zero Operator Access for personal AI on AWS",
-      "url": "https://aws.amazon.com/blogs/architecture/how-bee-implemented-zero-operator-access-for-personal-ai-on-aws/",
-      "source": "AWS Architecture",
-      "category": "plataforma",
-      "published_ts": 1795200545.0,
-      "published_iso": "2026-11-20 18:49 UTC",
-      "summary": "Bee, an Amazon company, built a personal AI wearable with no mechanism for operators (Bee engineers, other Amazon employees, or AWS infrastructure operators) to...",
-      "hash": "a04e358463b4329b"
-    },
-    {
-      "title": "Fragments: November 20",
-      "url": "https://martinfowler.com/fragments/2026-11-20.html",
-      "source": "Martin Fowler",
-      "category": "sistemas",
-      "published_ts": 1795199880.0,
-      "published_iso": "2026-11-20 18:38 UTC",
-      "summary": "Marcus Borg recounts an experiment to investigate if healthy code was cheaper for agents to review . Between a typical unhealthy pull request (CodeHealth 2.8)...",
-      "hash": "a2a8be579621ccf2"
-    },
-    {
-      "title": "Nomad in 2026: A Year of Scale, Security, and Ecosystem Velocity",
-      "url": "https://www.hashicorp.com/blog/nomad-in-2026-a-year-of-scale-security-and-ecosystem-velocity",
-      "source": "HashiCorp",
-      "category": "plataforma",
-      "published_ts": 1795194000.0,
-      "published_iso": "2026-11-20 17:00 UTC",
-      "summary": "From the milestone release of Nomad 2.0 to the latest Nomad 2.1 capabilities, a look at how engineering advancements across Core Platform, Drivers, Autoscaler...",
-      "hash": "1cd177e2c4e12bd2"
-    },
-    {
-      "title": "AI coding agents on Amazon EC2 Mac: How Cognition scales Devin for macOS",
-      "url": "https://aws.amazon.com/blogs/architecture/ai-coding-agents-on-amazon-ec2-mac-how-cognition-scales-devin-for-macos/",
-      "source": "AWS Architecture",
-      "category": "plataforma",
-      "published_ts": 1795137014.0,
-      "published_iso": "2026-11-20 01:10 UTC",
-      "summary": "Cognition gave its AI software engineer, Devin, a cloud Mac. Each Devin session gets a fresh macOS VM on Amazon EC2 Mac bare metal hosts, so Devin can build...",
-      "hash": "89116f65aab06ae3"
-    },
-    {
-      "title": "Traffic mix matters",
-      "url": "http://brooker.co.za/blog/2026/11/18/workload-mix.html",
-      "source": "Marc Brooker",
-      "category": "sistemas",
-      "published_ts": 1794960000.0,
-      "published_iso": "2026-11-18 00:00 UTC",
-      "summary": "Wanna listen to my mixtape? The preliminary report on last week’s M365 outage contains one statement that really caught my eye: Our normal load testing did not...",
-      "hash": "6620d23449d77378"
     }
   ],
   "contributions": [
