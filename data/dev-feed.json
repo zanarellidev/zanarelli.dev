@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-11 09:13 UTC",
+  "updated_at": "2026-12-12 09:30 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+      "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1797008463.0,
+      "published_iso": "2026-12-11 17:01 UTC",
+      "summary": "How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol By Rajat Shah , Fan Yang , Daneo Zhang...",
+      "hash": "e6ab9f2d1d093c94"
+    },
+    {
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797004781.0,
+      "published_iso": "2026-12-11 15:59 UTC",
+      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting...",
+      "hash": "965607b760f5598d"
+    },
+    {
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1796997600.0,
+      "published_iso": "2026-12-11 14:00 UTC",
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re...",
+      "hash": "a31a550b7fe080ec"
+    },
+    {
+      "title": "Terraform Enterprise 2.1: Advancing governance, automation, and infrastructure operations",
+      "url": "https://www.hashicorp.com/blog/terraform-enterprise-21-advancing-governance-automation-and-infrastructure-operat",
+      "source": "HashiCorp",
+      "category": "plataforma",
+      "published_ts": 1796997600.0,
+      "published_iso": "2026-12-11 14:00 UTC",
+      "summary": "Terraform Enterprise 2.1 introduces new capabilities to strengthen infrastructure governance, streamline automation, and simplify enterprise infrastructure...",
+      "hash": "156b61ace7782fc8"
+    },
+    {
+      "title": "How to trace multi-stage AI agent workflows with OpenTelemetry",
+      "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1796990400.0,
+      "published_iso": "2026-12-11 12:00 UTC",
+      "summary": "A coding workflow can finish successfully after doing the same work twice. The first implementation reaches review, the reviewer asks for changes, and the agent...",
+      "hash": "85a6d93624001d0d"
+    },
     {
       "title": "What we learned from scaling Git to 40 million repos in 3 months",
       "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
@@ -432,56 +482,6 @@
       "published_iso": "2026-12-02 20:15 UTC",
       "summary": "Set up Tailscale PAM for AWS, so database access doesn't mean S3 access too.",
       "hash": "bcbb34bedf201f56"
-    },
-    {
-      "title": "Varlock is joining Cloudflare",
-      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796220000.0,
-      "published_iso": "2026-12-02 14:00 UTC",
-      "summary": "to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local...",
-      "hash": "8808231aa85923f2"
-    },
-    {
-      "title": "Launch global cards faster with Stripe’s managed stablecoin card program",
-      "url": "https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1796169600.0,
-      "published_iso": "2026-12-02 00:00 UTC",
-      "summary": "Today, we’re introducing a managed stablecoin card program that gives businesses a faster, simpler way to offer branded virtual cards linked to their customers’...",
-      "hash": "bb738e779d08737a"
-    },
-    {
-      "title": "Answering your questions about Anthropic's lattice cryptography results",
-      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
-      "source": "Trail of Bits",
-      "category": "seguranca",
-      "published_ts": 1796149800.0,
-      "published_iso": "2026-12-01 18:30 UTC",
-      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as...",
-      "hash": "d17e3d3cd773a378"
-    },
-    {
-      "title": "Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention",
-      "url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
-      "source": "Kubernetes Blog",
-      "category": "plataforma",
-      "published_ts": 1796148000.0,
-      "published_iso": "2026-12-01 18:00 UTC",
-      "summary": "I work on latency-sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check when...",
-      "hash": "ea545fedffe52dbb"
-    },
-    {
-      "title": "The story of 14 re:Invent t-shirts",
-      "url": "https://www.allthingsdistributed.com/2026/11/the-story-of-14-reinvent-t-shirts.html?utm_campaign=inbound&utm_source=rss",
-      "source": "All Things Distributed",
-      "category": "sistemas",
-      "published_ts": 1796059800.0,
-      "published_iso": "2026-11-30 17:30 UTC",
-      "summary": "As we kick of re:Invent week, I wanted to take a trip down memory lane, and share why I picked each t-shirt for that year.",
-      "hash": "e47ee454070cde3b"
     }
   ],
   "contributions": [
