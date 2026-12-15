@@ -1,8 +1,68 @@
 {
-  "updated_at": "2026-12-14 07:49 UTC",
+  "updated_at": "2026-12-15 13:53 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "The platform must account for what its agents do",
+      "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797337800.0,
+      "published_iso": "2026-12-15 12:30 UTC",
+      "summary": "Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we...",
+      "hash": "5e4fed3aa03589e2"
+    },
+    {
+      "title": "What carries over from NGINX to Gateway API, and what comes next",
+      "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797285277.0,
+      "published_iso": "2026-12-14 21:54 UTC",
+      "summary": "For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring...",
+      "hash": "9bd8c5d3d39f27fc"
+    },
+    {
+      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797268585.0,
+      "published_iso": "2026-12-14 17:16 UTC",
+      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy...",
+      "hash": "5ef51183e5f1d46c"
+    },
+    {
+      "title": "The AI that logged in as me",
+      "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+      "source": "Tailscale",
+      "category": "seguranca",
+      "published_ts": 1797260400.0,
+      "published_iso": "2026-12-14 15:00 UTC",
+      "summary": "Some AI agents sign in as you by default. Here’s how to stop that.",
+      "hash": "71e0385aae032fbe"
+    },
+    {
+      "title": "Programmable Flow Protection is now generally available",
+      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797256800.0,
+      "published_iso": "2026-12-14 14:00 UTC",
+      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally...",
+      "hash": "afa3a6258494d33b"
+    },
+    {
+      "title": "Expanding Stripe Radar to protect AI companies from token abuse",
+      "url": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1797206400.0,
+      "published_iso": "2026-12-14 00:00 UTC",
+      "summary": "You can now more easily add abuse checks to your sign-up and login flows and block abuse across more payment methods and checkout surfaces. You can also evaluate...",
+      "hash": "42a5e3704e0e08d7"
+    },
     {
       "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
       "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
@@ -422,66 +482,6 @@
       "published_iso": "2026-12-03 14:00 UTC",
       "summary": "In this guest post, Marc Olson reminds us that every once in a while you have to step back and look at what you've built, not to admire it, but to look for new...",
       "hash": "4c8283262d643c2f"
-    },
-    {
-      "title": "Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC",
-      "url": "https://www.cncf.io/blog/2026/12/03/rebuilding-2500-vm-test-lab-on-kubevirt/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796301000.0,
-      "published_iso": "2026-12-03 12:30 UTC",
-      "summary": "One of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and...",
-      "hash": "d50187b669bf2472"
-    },
-    {
-      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796300009.0,
-      "published_iso": "2026-12-03 12:13 UTC",
-      "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even...",
-      "hash": "b7bcbd75411bbe93"
-    },
-    {
-      "title": "Introducing Spring AI Agent: Type-Safe Agentic Foundations for Java and Kotlin",
-      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796256000.0,
-      "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "On behalf of the Spring AI team, I'm excited to introduce Spring AI Agent, a new project that brings type-safe agentic foundations to Java and Kotlin. An agent...",
-      "hash": "01eed9eb1d0689ed"
-    },
-    {
-      "title": "Cryptographic Algorithm Plans and Recommendations",
-      "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html",
-      "source": "Let's Encrypt",
-      "category": "seguranca",
-      "published_ts": 1796256000.0,
-      "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "In light of recent warnings regarding the security of various cryptographic algorithms, including this week’s NSA advisory , we would like to provide some...",
-      "hash": "3967f7d052c269cf"
-    },
-    {
-      "title": "Securing internet commerce with post-quantum cryptography (PQC)",
-      "url": "https://stripe.com/blog/pqc",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1796256000.0,
-      "published_iso": "2026-12-03 00:00 UTC",
-      "summary": "To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe...",
-      "hash": "dc4cb3f87d8d8730"
-    },
-    {
-      "title": "Who can write to your AWS database?",
-      "url": "https://tailscale.com/blog/tailscale-pam-aws-webinar",
-      "source": "Tailscale",
-      "category": "seguranca",
-      "published_ts": 1796242509.0,
-      "published_iso": "2026-12-02 20:15 UTC",
-      "summary": "Set up Tailscale PAM for AWS, so database access doesn't mean S3 access too.",
-      "hash": "bcbb34bedf201f56"
     }
   ],
   "contributions": [
