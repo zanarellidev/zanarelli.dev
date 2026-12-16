@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-15 13:53 UTC",
+  "updated_at": "2026-12-16 08:30 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Transform processor reaches v1",
+      "url": "https://opentelemetry.io/blog/2026/transform-processor-v1/",
+      "source": "OpenTelemetry",
+      "category": "plataforma",
+      "published_ts": 1797358272.0,
+      "published_iso": "2026-12-15 18:11 UTC",
+      "summary": "The Transform Processor is now v1. Starting with opentelemetry-collector-contrib v1.6.0, the Transform Processor is stable for traces, metrics, and logs. The...",
+      "hash": "10079a67fea969ba"
+    },
+    {
+      "title": "Isolating, observing and controlling AI agents",
+      "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1797357953.0,
+      "published_iso": "2026-12-15 18:05 UTC",
+      "summary": "How Netflix sandboxed agents without slowing developers down Alex Burnos , Ian Haken , Josh Leder , Justice Cassel , Scott Behrens At Netflix we embrace AI...",
+      "hash": "1b3d0f1bfefb929c"
+    },
+    {
+      "title": "How Netflix Sees Inside GenAI Requests",
+      "url": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1797357943.0,
+      "published_iso": "2026-12-15 18:05 UTC",
+      "summary": "By Dharamendra Kumar , Luis Pollo and David Leen . Introduction At Netflix, understanding a GenAI interaction requires more than its latency or status code...",
+      "hash": "c418425cb7566b54"
+    },
+    {
+      "title": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
+      "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797352048.0,
+      "published_iso": "2026-12-15 16:27 UTC",
+      "summary": "What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of...",
+      "hash": "4ff36e12dea00eee"
+    },
+    {
+      "title": "Fragments: December 15",
+      "url": "https://martinfowler.com/fragments/2026-12-15.html",
+      "source": "Martin Fowler",
+      "category": "sistemas",
+      "published_ts": 1797344940.0,
+      "published_iso": "2026-12-15 14:29 UTC",
+      "summary": "Last week, we held another Thoughtworks Future of Software Development Retreat event, this time in Rishikesh, India. I was particularly happy to attend an event...",
+      "hash": "69aac4126eb02abd"
+    },
     {
       "title": "The platform must account for what its agents do",
       "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
@@ -12,6 +62,36 @@
       "published_iso": "2026-12-15 12:30 UTC",
       "summary": "Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we...",
       "hash": "5e4fed3aa03589e2"
+    },
+    {
+      "title": "This Week in Spring - December 15th, 2026",
+      "url": "https://spring.io/blog/2026/12/15/this-week-in-spring-december-15th-2026",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797292800.0,
+      "published_iso": "2026-12-15 00:00 UTC",
+      "summary": "Hi, Spring fans! Welcome to another installment of This Week in Spring ! As I write this, I am in an Uber bound for the airport, where I'll take off for sweet...",
+      "hash": "37e991831578b06b"
+    },
+    {
+      "title": "Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027",
+      "url": "https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1797292800.0,
+      "published_iso": "2026-12-15 00:00 UTC",
+      "summary": "More than 3.5 million donors gave to 157,000 organizations on Stripe this Giving Tuesday. We’ve also added new features to help nonprofits accept agentic...",
+      "hash": "0239fec954fb1a79"
+    },
+    {
+      "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures",
+      "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1797292800.0,
+      "published_iso": "2026-12-15 00:00 UTC",
+      "summary": "What Happened On December 10, we learned that a website called sorona.xyz was presenting itself as a channel for the disclosure of Kubernetes and etcd...",
+      "hash": "d4f45a687246b543"
     },
     {
       "title": "What carries over from NGINX to Gateway API, and what comes next",
@@ -402,86 +482,6 @@
       "published_iso": "2026-12-07 12:30 UTC",
       "summary": "AI coding agents are quickly becoming part of the maintainer toolchain. For many developers, the question is no longer whether to use an agent, but which coding...",
       "hash": "45951607cfe568c6"
-    },
-    {
-      "title": "Fragments: December 5",
-      "url": "https://martinfowler.com/fragments/2026-12-05.html",
-      "source": "Martin Fowler",
-      "category": "sistemas",
-      "published_ts": 1796481600.0,
-      "published_iso": "2026-12-05 14:40 UTC",
-      "summary": "I’ve been on vacation for most of the last couple of weeks, enjoying exploring the gardens of Japan. While gazing at the colorful display of Japanese maples...",
-      "hash": "198f14e243a0e4b8"
-    },
-    {
-      "title": "OpenTelemetry-powered distributed tracing and Kubernetes events in OpenChoreo",
-      "url": "https://opentelemetry.io/blog/2026/openchoreo-tracing-and-k8s-events/",
-      "source": "OpenTelemetry",
-      "category": "plataforma",
-      "published_ts": 1796390086.0,
-      "published_iso": "2026-12-04 13:14 UTC",
-      "summary": "Getting code from a developer’s editor into production means building it, testing it, deploying it, and then understanding how it behaves once it’s running...",
-      "hash": "8bea17f70f751764"
-    },
-    {
-      "title": "CRI-O ended support for container-level restore",
-      "url": "https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796387400.0,
-      "published_iso": "2026-12-04 12:30 UTC",
-      "summary": "TL;DR Background: Checkpoint and restore in CRI-O CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a...",
-      "hash": "fd10702570a2b817"
-    },
-    {
-      "title": "Why Is Consul Moving to Post-Quantum TLS? Part 1: The NSA PQC Advisory and Consul 2.1",
-      "url": "https://www.hashicorp.com/blog/why-is-consul-moving-to-post-quantum-tls-part-1-the-nsa-pqc-advisory-and-consul-2",
-      "source": "HashiCorp",
-      "category": "plataforma",
-      "published_ts": 1796371200.0,
-      "published_iso": "2026-12-04 08:00 UTC",
-      "summary": "NSA's December 2026 advisory lists 6 actions toward post-quantum crypto. See how Consul 2.1 X25519MLKEM768 TLS maps to each, and why key exchange is first.",
-      "hash": "e871d237e1d096bd"
-    },
-    {
-      "title": "How Do You Turn On Post-Quantum TLS in Consul 2.1? Part 2: A Step-by-Step Guide",
-      "url": "https://www.hashicorp.com/blog/how-do-you-turn-on-post-quantum-tls-in-consul-21-part-2-a-step-by-step-guide",
-      "source": "HashiCorp",
-      "category": "plataforma",
-      "published_ts": 1796371200.0,
-      "published_iso": "2026-12-04 08:00 UTC",
-      "summary": "Enable X25519MLKEM768 hybrid key exchange in Consul 2.1 in 6 steps: inventory, upgrade, mesh TLS, agent TLS, verify the negotiated group, and roll back safely.",
-      "hash": "1ddac1d23878cfc1"
-    },
-    {
-      "title": "Managed Secrets with Spring Vault revisited",
-      "url": "https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796342400.0,
-      "published_iso": "2026-12-04 00:00 UTC",
-      "summary": "Managing Secrets with Vault was our first blog post on how Vault helps to manage secrets at scale. Here we are again, 10 years later. This blog post is first of...",
-      "hash": "7d1b25b64bbb5eee"
-    },
-    {
-      "title": "Post-quantum key exchange in Tailscale v1.106",
-      "url": "https://tailscale.com/blog/pqc-key-exchange",
-      "source": "Tailscale",
-      "category": "seguranca",
-      "published_ts": 1796320807.0,
-      "published_iso": "2026-12-03 18:00 UTC",
-      "summary": "New PQC protection against “harvest now, decrypt later” attacks",
-      "hash": "9b601b3db57de6dc"
-    },
-    {
-      "title": "Continuous reinvention: Volumes that fit",
-      "url": "https://www.allthingsdistributed.com/2026/12/continuous-reinvention-volumes-that-fit.html?utm_campaign=inbound&utm_source=rss",
-      "source": "All Things Distributed",
-      "category": "sistemas",
-      "published_ts": 1796306400.0,
-      "published_iso": "2026-12-03 14:00 UTC",
-      "summary": "In this guest post, Marc Olson reminds us that every once in a while you have to step back and look at what you've built, not to admire it, but to look for new...",
-      "hash": "4c8283262d643c2f"
     }
   ],
   "contributions": [
