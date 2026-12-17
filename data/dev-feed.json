@@ -1,8 +1,98 @@
 {
-  "updated_at": "2026-12-17 00:00 UTC",
+  "updated_at": "2026-12-17 22:00 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "How we built a composable clinical data layer at Merck & Co., Inc.",
+      "url": "https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1797532673.0,
+      "published_iso": "2026-12-17 18:37 UTC",
+      "summary": "Merck and AWS Professional Services built the Clinical Data Layer, a serverless platform that separates reusable clinical data-processing capabilities from the...",
+      "hash": "4bd5d71d018c38a6"
+    },
+    {
+      "title": "Reliability and Security Share More Signals Than We Think",
+      "url": "https://opentelemetry.io/blog/2026/reliability-and-security-share-more-signals/",
+      "source": "OpenTelemetry",
+      "category": "plataforma",
+      "published_ts": 1797522774.0,
+      "published_iso": "2026-12-17 15:52 UTC",
+      "summary": "This is the second post in a series on observing the same system with OpenTelemetry. The first post, When Missing Telemetry Is the Signal , covers how to tell...",
+      "hash": "d104e8d1eb8e9f53"
+    },
+    {
+      "title": "Your workstation, wherever your laptop is: Rune's Tailscale integration",
+      "url": "https://tailscale.com/blog/rune-remote-workspace-tsnet",
+      "source": "Tailscale",
+      "category": "seguranca",
+      "published_ts": 1797522300.0,
+      "published_iso": "2026-12-17 15:45 UTC",
+      "summary": "Rune 1.4 opens workspaces over your tailnet, so you can close that laptop.",
+      "hash": "94c775f87c7d750c"
+    },
+    {
+      "title": "Owning the story and outsourcing visuals to AI",
+      "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
+      "source": "Martin Fowler",
+      "category": "sistemas",
+      "published_ts": 1797518160.0,
+      "published_iso": "2026-12-17 14:36 UTC",
+      "summary": "AI can generate your slides and videos, but it does best after you've nailed your narrative. Writing your narrative as a speech or script gives AI a tight...",
+      "hash": "08f5432b8e44e3d0"
+    },
+    {
+      "title": "The jalopy developer",
+      "url": "https://www.allthingsdistributed.com/2026/12/the-jalopy-developer.html?utm_campaign=inbound&utm_source=rss",
+      "source": "All Things Distributed",
+      "category": "sistemas",
+      "published_ts": 1797516000.0,
+      "published_iso": "2026-12-17 14:00 UTC",
+      "summary": "In this guest post, Andy Warfield writes about learning to fix things himself. A skill he learned from his father, and honed working on old cars, where getting...",
+      "hash": "3591e1b13a476cf1"
+    },
+    {
+      "title": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer",
+      "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797510600.0,
+      "published_iso": "2026-12-17 12:30 UTC",
+      "summary": "Key takeaways Spring Boot’s spring-boot-starter-opentelemetry and the OpenTelemetry community’s opentelemetry-spring-boot-starter configure different...",
+      "hash": "1dbb463733fe5afd"
+    },
+    {
+      "title": "The 10-year Stripe Atlas census: How AI is reshaping startups",
+      "url": "https://stripe.com/blog/atlas-10-year-census",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1797465600.0,
+      "published_iso": "2026-12-17 00:00 UTC",
+      "summary": "We asked more than 1,000 Stripe Atlas founders who started companies over the past decade how AI has affected their decisions across hiring, fundraising, and...",
+      "hash": "769717414997ef19"
+    },
+    {
+      "title": "Spring Batch 6.1.1 and 6.0.7 available now!",
+      "url": "https://spring.io/blog/2026/12/17/spring-batch-6",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797465600.0,
+      "published_iso": "2026-12-17 00:00 UTC",
+      "summary": "On behalf of the team and all contributors, I am pleased to announce that Spring Batch 6.1.1 and 6.0.7 are available now from Maven Central! What's new in Spring...",
+      "hash": "b24b2a00dc69b691"
+    },
+    {
+      "title": "The X-Forwarded-* vs Forwarded Header Conundrum",
+      "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797465600.0,
+      "published_iso": "2026-12-17 00:00 UTC",
+      "summary": "Proxies use \"forwarded\"-type headers to indicate where the request came from. There are two alternatives they could use. X-Forwarded-* headers is the original...",
+      "hash": "54de1d2fd5d4db18"
+    },
     {
       "title": "Secret Agent Men: How three friends vibe-coded \"Attic\"",
       "url": "https://tailscale.com/blog/vibe-coding-app-tailscale-sharing",
@@ -392,96 +482,6 @@
       "published_iso": "2026-12-09 00:00 UTC",
       "summary": "In the announcement , we showed a ModelGraphAgent : a research agent made of a tool-calling loop, a compliance guardrail and a human approval step. We promised a...",
       "hash": "eaa3adf52afd3c85"
-    },
-    {
-      "title": "Signed OpenTelemetry packages for Linux, now at packages.opentelemetry.io",
-      "url": "https://opentelemetry.io/blog/2026/packages-opentelemetry-io/",
-      "source": "OpenTelemetry",
-      "category": "plataforma",
-      "published_ts": 1796771908.0,
-      "published_iso": "2026-12-08 23:18 UTC",
-      "summary": "In July, we announced the first OpenTelemetry system packages for Linux hosts: install one package, restart your Java, .NET, Node.js, or Python applications, and...",
-      "hash": "ff3262e32a993b21"
-    },
-    {
-      "title": "Making sites using Cloudflare easier to find",
-      "url": "https://blog.cloudflare.com/ai-discovery/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796756768.0,
-      "published_iso": "2026-12-08 19:06 UTC",
-      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
-      "hash": "f90405b8c3619b86"
-    },
-    {
-      "title": "Kueue Now Works with Karpenter: Capacity-Aware Admission with CapacityBuffers",
-      "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/",
-      "source": "Kubernetes Blog",
-      "category": "plataforma",
-      "published_ts": 1796752800.0,
-      "published_iso": "2026-12-08 18:00 UTC",
-      "summary": "Many teams run batch and AI/ML workloads on clusters that grow and shrink with demand. Kueue decides when those workloads can start, and an autoscaler such as...",
-      "hash": "2f270d1802324921"
-    },
-    {
-      "title": "Is your language runtime part of the app or part of the platform?",
-      "url": "https://www.cncf.io/blog/2026/12/08/is-your-language-runtime-part-of-the-app-or-part-of-the-platform/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796733000.0,
-      "published_iso": "2026-12-08 12:30 UTC",
-      "summary": "Most of us never question the first line of a Dockerfile. FROM python:3.13 or FROM eclipse-temurin:25 feels like part of the application. But that line quietly...",
-      "hash": "2260742e2399c7ff"
-    },
-    {
-      "title": "A patching playbook built from 500+ merged fixes",
-      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
-      "source": "Trail of Bits",
-      "category": "seguranca",
-      "published_ts": 1796731200.0,
-      "published_iso": "2026-12-08 12:00 UTC",
-      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test...",
-      "hash": "7abf36f24d983640"
-    },
-    {
-      "title": "What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026",
-      "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1796688000.0,
-      "published_iso": "2026-12-08 00:00 UTC",
-      "summary": "OpenRouter analyzed quadrillions of tokens used across 209 billion requests from December 2025 through November 30, 2026 to track which models people used, what...",
-      "hash": "2e5b69692c7cf4f5"
-    },
-    {
-      "title": "Fullstack rendering with Spring and Compose HTML",
-      "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796688000.0,
-      "published_iso": "2026-12-08 00:00 UTC",
-      "summary": "In the last few months, I have been exploring a new way to render web pages in Spring applications with Compose HTML in collaboration with JetBrains, who...",
-      "hash": "96a1fb55184a9381"
-    },
-    {
-      "title": "Correct Software II: What Went Wrong",
-      "url": "http://brooker.co.za/blog/2026/12/08/incorrectness.html",
-      "source": "Marc Brooker",
-      "category": "sistemas",
-      "published_ts": 1796688000.0,
-      "published_iso": "2026-12-08 00:00 UTC",
-      "summary": "Liveness. In my last post on Building Correct Systems Software I described the work I’d done on testing and verifying lease client , a time-based lock client for...",
-      "hash": "0b71532f6f0de323"
-    },
-    {
-      "title": "This Week in Spring - December 8th, 2026",
-      "url": "https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796688000.0,
-      "published_iso": "2026-12-08 00:00 UTC",
-      "summary": "Hi, Spring fans! I’m in beautiful Brisbane for the amazing YOW! show. It’s summertime here in the southern hemisphere, so the experience is doubly great...",
-      "hash": "c806667fd94cc23d"
     }
   ],
   "contributions": [
