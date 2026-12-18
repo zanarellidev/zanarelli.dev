@@ -1,8 +1,48 @@
 {
-  "updated_at": "2026-12-17 22:00 UTC",
+  "updated_at": "2026-12-18 21:55 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Observing BGP during an RPKI outage",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797612308.0,
+      "published_iso": "2026-12-18 16:45 UTC",
+      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how...",
+      "hash": "fbdbf84a44f17930"
+    },
+    {
+      "title": "Istio PQC Update",
+      "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797597000.0,
+      "published_iso": "2026-12-18 12:30 UTC",
+      "summary": "Discussion regarding the recent NSA advisory on post-quantum cryptography and its implications for Istio. The Istio Product Security Working Group (PSWG)...",
+      "hash": "d94191697cfedcb5"
+    },
+    {
+      "title": "Spring AI 2.1.1 and 2.0.4 Available Now",
+      "url": "https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797552000.0,
+      "published_iso": "2026-12-18 00:00 UTC",
+      "summary": "On behalf of the Spring AI team and everyone who has contributed, I'm happy to announce that Spring AI 2.1.1 and 2.0.4 have been released and are now available...",
+      "hash": "9456d9cce8c07774"
+    },
+    {
+      "title": "Spring Cloud 2025.1.6 (aka Oakwood) Has Been Released",
+      "url": "https://spring.io/blog/2026/12/18/spring-cloud-2025-1-6-has-been-released",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797552000.0,
+      "published_iso": "2026-12-18 00:00 UTC",
+      "summary": "On behalf of the community, I am pleased to announce that the General Availability (RELEASE) of the Spring Cloud 2025.1.6 Release Train is available today. The...",
+      "hash": "6a99e21162e3c872"
+    },
     {
       "title": "How we built a composable clinical data layer at Merck & Co., Inc.",
       "url": "https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc/",
@@ -12,6 +52,16 @@
       "published_iso": "2026-12-17 18:37 UTC",
       "summary": "Merck and AWS Professional Services built the Clinical Data Layer, a serverless platform that separates reusable clinical data-processing capabilities from the...",
       "hash": "4bd5d71d018c38a6"
+    },
+    {
+      "title": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta",
+      "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1797532200.0,
+      "published_iso": "2026-12-17 18:30 UTC",
+      "summary": "AI/ML training, batch processing and other distributed workloads need the scheduler to treat a group of Pods as one unit: place all of it or none of it, keep it...",
+      "hash": "2644f8c0adac15a6"
     },
     {
       "title": "Reliability and Security Share More Signals Than We Think",
@@ -432,56 +482,6 @@
       "published_iso": "2026-12-10 00:00 UTC",
       "summary": "To see which products and business models are outpacing the market, we ranked AI companies on Stripe using a composite score that combines year-over-year payment...",
       "hash": "cf2fc399bf395393"
-    },
-    {
-      "title": "Managed Certificates with Spring Vault",
-      "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796860800.0,
-      "published_iso": "2026-12-10 00:00 UTC",
-      "summary": "This is the second part of our two-part series on managed secrets and managed certificates, a topic that looked rather innocent when we started writing. This...",
-      "hash": "c807bdc01ff12c82"
-    },
-    {
-      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796848044.0,
-      "published_iso": "2026-12-09 20:27 UTC",
-      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from...",
-      "hash": "ea35b30b4cf06622"
-    },
-    {
-      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
-      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796824800.0,
-      "published_iso": "2026-12-09 14:00 UTC",
-      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the...",
-      "hash": "1ebf4f7345ee5c38"
-    },
-    {
-      "title": "Spring Tools 5.5.0 released",
-      "url": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796774400.0,
-      "published_iso": "2026-12-09 00:00 UTC",
-      "summary": "On behalf of the team and everyone who has contributed, I am pleased to announce the 5.5.0 release of the Spring Tools for Visual Studio Code, Claude Code...",
-      "hash": "73895ca195efacc2"
-    },
-    {
-      "title": "Inside ModelGraphAgent: your agent as a graph",
-      "url": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1796774400.0,
-      "published_iso": "2026-12-09 00:00 UTC",
-      "summary": "In the announcement , we showed a ModelGraphAgent : a research agent made of a tool-calling loop, a compliance guardrail and a human approval step. We promised a...",
-      "hash": "eaa3adf52afd3c85"
     }
   ],
   "contributions": [
