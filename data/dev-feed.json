@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-18 21:55 UTC",
+  "updated_at": "2026-12-19 21:13 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Generative Recommendation at Netflix with Semantic IDs",
+      "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1797678991.0,
+      "published_iso": "2026-12-19 11:16 UTC",
+      "summary": "By Sejoon Oh, Fernando Amat Gil, Evan Smothers, Dan Iter, Mark Thornburg, Dawit Mureja Argaw, Sourabh Medapati, Thea Wang, Ria Verma, Qiuling Xu, Harshit Syal...",
+      "hash": "a1516fd9cce365d8"
+    },
+    {
+      "title": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files",
+      "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1797618600.0,
+      "published_iso": "2026-12-18 18:30 UTC",
+      "summary": "With the recent release Kubernetes v1.38, file user ownership (UID) fields for configMap , secret , downwardAPI and projected volumes were promoted to beta. This...",
+      "hash": "7ccde7e8bd96c4c3"
+    },
     {
       "title": "Observing BGP during an RPKI outage",
       "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
@@ -22,6 +42,16 @@
       "published_iso": "2026-12-18 12:30 UTC",
       "summary": "Discussion regarding the recent NSA advisory on post-quantum cryptography and its implications for Istio. The Istio Product Security Working Group (PSWG)...",
       "hash": "d94191697cfedcb5"
+    },
+    {
+      "title": "Store and protect payment credentials with Stripe Vault",
+      "url": "https://stripe.com/blog/introducing-stripe-vault",
+      "source": "Stripe Engineering",
+      "category": "backend",
+      "published_ts": 1797552000.0,
+      "published_iso": "2026-12-18 00:00 UTC",
+      "summary": "Stripe has run a vault for over a decade, helping you reduce the PCI burden by keeping sensitive card credentials in Stripe. Today, we’re introducing Stripe...",
+      "hash": "aee209b1bdd62ddd"
     },
     {
       "title": "Spring AI 2.1.1 and 2.0.4 Available Now",
@@ -452,36 +482,6 @@
       "published_iso": "2026-12-10 00:30 UTC",
       "summary": "At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, we explored an often-overlooked aspect of cloud native security: the integrity of our...",
       "hash": "36d1428aaa7dd209"
-    },
-    {
-      "title": "A Note from our Executive Director",
-      "url": "https://letsencrypt.org/2026/12/10/eoy-letter-2026.html",
-      "source": "Let's Encrypt",
-      "category": "seguranca",
-      "published_ts": 1796860800.0,
-      "published_iso": "2026-12-10 00:00 UTC",
-      "summary": "This letter was originally published in our 2026 Annual Report . This has been a year full of change for everyone, particularly in security, cryptography, and...",
-      "hash": "e5ff91f4b4b5adef"
-    },
-    {
-      "title": "Launch and grow your business faster with Stripe in Claude Duet",
-      "url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1796860800.0,
-      "published_iso": "2026-12-10 00:00 UTC",
-      "summary": "Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to...",
-      "hash": "e1232047b479e722"
-    },
-    {
-      "title": "Inside the 100 fastest-growing AI companies on Stripe: Insights from our data",
-      "url": "https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1796860800.0,
-      "published_iso": "2026-12-10 00:00 UTC",
-      "summary": "To see which products and business models are outpacing the market, we ranked AI companies on Stripe using a composite score that combines year-over-year payment...",
-      "hash": "cf2fc399bf395393"
     }
   ],
   "contributions": [
