@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-22 00:30 UTC",
+  "updated_at": "2026-12-22 23:00 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1797973643.0,
+      "published_iso": "2026-12-22 21:07 UTC",
+      "summary": "QyrusAI built AI Session on Amazon Bedrock AgentCore and AWS Device Farm and estimates it lowers mobile testing costs by 79%, with reviewable evidence from real...",
+      "hash": "a645f684c098c280"
+    },
+    {
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797972657.0,
+      "published_iso": "2026-12-22 20:50 UTC",
+      "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack...",
+      "hash": "d3de2dde974b082d"
+    },
+    {
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797964096.0,
+      "published_iso": "2026-12-22 18:28 UTC",
+      "summary": "Cloudflare Realtime powers global, high-performance real-time products. After a traffic burst caused an incident in 2025, we built our own anti-DoS protection...",
+      "hash": "183ab94cf7e30ed4"
+    },
+    {
+      "title": "KubeCon + CloudNativeCon North America 2026: Observability notes from a 13,000-Kilometer journey to Salt Lake City",
+      "url": "https://www.cncf.io/blog/2026/12/22/kubecon-cloudnativecon-north-america-2026-observability-notes-from-a-13000-kilometer-journey-to-salt-lake-city/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797940800.0,
+      "published_iso": "2026-12-22 12:00 UTC",
+      "summary": "Team tracks to Salt Lake City KubeCon + CloudNativeCon North America 2026 brought the community back to Salt Lake City. It was my first trip to North America...",
+      "hash": "5b45cdaef5ced5da"
+    },
+    {
+      "title": "Escaping the Lean web editor's sandbox",
+      "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+      "source": "Trail of Bits",
+      "category": "seguranca",
+      "published_ts": 1797940800.0,
+      "published_iso": "2026-12-22 12:00 UTC",
+      "summary": "We found a sandbox escape bug in Lean’s web editor that allows one user’s session to read messages created in another user’s session, breaking the editor’s...",
+      "hash": "9dd94e8b7f52832b"
+    },
     {
       "title": "CNCF Celebrates Successful Mentees from LFX Mentorship 2026 Term 3",
       "url": "https://www.cncf.io/blog/2026/12/21/cncf-celebrates-successful-mentees-from-lfx-mentorship-2026-term-3/",
@@ -432,56 +482,6 @@
       "published_iso": "2026-12-14 14:00 UTC",
       "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally...",
       "hash": "afa3a6258494d33b"
-    },
-    {
-      "title": "Expanding Stripe Radar to protect AI companies from token abuse",
-      "url": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1797206400.0,
-      "published_iso": "2026-12-14 00:00 UTC",
-      "summary": "You can now more easily add abuse checks to your sign-up and login flows and block abuse across more payment methods and checkout surfaces. You can also evaluate...",
-      "hash": "42a5e3704e0e08d7"
-    },
-    {
-      "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
-      "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
-      "source": "Netflix TechBlog",
-      "category": "backend",
-      "published_ts": 1797008463.0,
-      "published_iso": "2026-12-11 17:01 UTC",
-      "summary": "How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol By Rajat Shah , Fan Yang , Daneo Zhang...",
-      "hash": "e6ab9f2d1d093c94"
-    },
-    {
-      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-      "url": "https://blog.cloudflare.com/pq-your-domain/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1797004781.0,
-      "published_iso": "2026-12-11 15:59 UTC",
-      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting...",
-      "hash": "965607b760f5598d"
-    },
-    {
-      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
-      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796997600.0,
-      "published_iso": "2026-12-11 14:00 UTC",
-      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re...",
-      "hash": "a31a550b7fe080ec"
-    },
-    {
-      "title": "Terraform Enterprise 2.1: Advancing governance, automation, and infrastructure operations",
-      "url": "https://www.hashicorp.com/blog/terraform-enterprise-21-advancing-governance-automation-and-infrastructure-operat",
-      "source": "HashiCorp",
-      "category": "plataforma",
-      "published_ts": 1796997600.0,
-      "published_iso": "2026-12-11 14:00 UTC",
-      "summary": "Terraform Enterprise 2.1 introduces new capabilities to strengthen infrastructure governance, streamline automation, and simplify enterprise infrastructure...",
-      "hash": "156b61ace7782fc8"
     }
   ],
   "contributions": [
