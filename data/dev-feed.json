@@ -1,8 +1,68 @@
 {
-  "updated_at": "2026-12-20 21:32 UTC",
+  "updated_at": "2026-12-22 00:30 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "CNCF Celebrates Successful Mentees from LFX Mentorship 2026 Term 3",
+      "url": "https://www.cncf.io/blog/2026/12/21/cncf-celebrates-successful-mentees-from-lfx-mentorship-2026-term-3/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797891986.0,
+      "published_iso": "2026-12-21 22:26 UTC",
+      "summary": "The Cloud Native Computing Foundation is thrilled to congratulate the 2026 Term 3 (September – November) CNCF LFX Mentorship Program mentees who have...",
+      "hash": "a49956588cec6a28"
+    },
+    {
+      "title": "Fragments: December 21",
+      "url": "https://martinfowler.com/fragments/2026-12-21.html",
+      "source": "Martin Fowler",
+      "category": "sistemas",
+      "published_ts": 1797885480.0,
+      "published_iso": "2026-12-21 20:38 UTC",
+      "summary": "Here’s a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh. In one conversation about AI my interlocutor observed...",
+      "hash": "d8489b1ca6c31f74"
+    },
+    {
+      "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable",
+      "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1797877800.0,
+      "published_iso": "2026-12-21 18:30 UTC",
+      "summary": "Kubernetes has always been rather strict when it comes to backwards compatibility. You can read about it in the version skew policy or in the deprecation policy...",
+      "hash": "62ad306eda92783b"
+    },
+    {
+      "title": "Building a Real-Time Ads Entity Graph",
+      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1797877237.0,
+      "published_iso": "2026-12-21 18:20 UTC",
+      "summary": "By: Gerard Taylor , George Pesmazoglou , Alejandro Quesada and Nathaniel Navarro Everything in Netflix Ads today hangs off a chain of ~100M relationships between...",
+      "hash": "15cb6fac93953b2e"
+    },
+    {
+      "title": "Beyond one Pod per Agent: Inside Agent Substrate on Kubernetes",
+      "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1797875987.0,
+      "published_iso": "2026-12-21 17:59 UTC",
+      "summary": "Platform teams know how to run stateless microservices and long-lived stateful databases on Kubernetes. Autonomous AI agents behave like neither. An AI agent...",
+      "hash": "35026873dc62d14e"
+    },
+    {
+      "title": "Introducing global rate limiting",
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1797861600.0,
+      "published_iso": "2026-12-21 14:00 UTC",
+      "summary": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to...",
+      "hash": "835ed1ac5710d42a"
+    },
     {
       "title": "Generative Recommendation at Netflix with Semantic IDs",
       "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
@@ -42,6 +102,16 @@
       "published_iso": "2026-12-18 12:30 UTC",
       "summary": "Discussion regarding the recent NSA advisory on post-quantum cryptography and its implications for Istio. The Istio Product Security Working Group (PSWG)...",
       "hash": "d94191697cfedcb5"
+    },
+    {
+      "title": "Spring Cloud 2026.0.1 (aka Paddington) Has Been Released",
+      "url": "https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797552000.0,
+      "published_iso": "2026-12-18 00:00 UTC",
+      "summary": "On behalf of the community, I am pleased to announce that the General Availability (RELEASE) of the Spring Cloud 2026.0.1 Release Train is available today. The...",
+      "hash": "05e3ec6501526cc8"
     },
     {
       "title": "Store and protect payment credentials with Stripe Vault",
@@ -412,76 +482,6 @@
       "published_iso": "2026-12-11 14:00 UTC",
       "summary": "Terraform Enterprise 2.1 introduces new capabilities to strengthen infrastructure governance, streamline automation, and simplify enterprise infrastructure...",
       "hash": "156b61ace7782fc8"
-    },
-    {
-      "title": "How to trace multi-stage AI agent workflows with OpenTelemetry",
-      "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796990400.0,
-      "published_iso": "2026-12-11 12:00 UTC",
-      "summary": "A coding workflow can finish successfully after doing the same work twice. The first implementation reaches review, the reviewer asks for changes, and the agent...",
-      "hash": "85a6d93624001d0d"
-    },
-    {
-      "title": "What we learned from scaling Git to 40 million repos in 3 months",
-      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796911377.0,
-      "published_iso": "2026-12-10 14:02 UTC",
-      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
-      "hash": "58d7fa41be5817fe"
-    },
-    {
-      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
-      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1796911200.0,
-      "published_iso": "2026-12-10 14:00 UTC",
-      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls...",
-      "hash": "87d64e08ad9e1ac6"
-    },
-    {
-      "title": "More than fake nodes: Who uses KWOK and how",
-      "url": "https://www.cncf.io/blog/2026/12/10/more-than-fake-nodes-who-uses-kwok-and-how/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796911200.0,
-      "published_iso": "2026-12-10 14:00 UTC",
-      "summary": "It started with a poster At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Dibyo Mukherjee, Lead Software Engineer at Adobe, presented a poster...",
-      "hash": "b966c4ff111bad54"
-    },
-    {
-      "title": "Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation",
-      "url": "https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796904000.0,
-      "published_iso": "2026-12-10 12:00 UTC",
-      "summary": "Trust is the beating heart of Linkerd. OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set...",
-      "hash": "1eb316b6d5ceac8e"
-    },
-    {
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "source": "Trail of Bits",
-      "category": "seguranca",
-      "published_ts": 1796904000.0,
-      "published_iso": "2026-12-10 12:00 UTC",
-      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow...",
-      "hash": "a2b0ca01c051fb1d"
-    },
-    {
-      "title": "Zero-Trust Telemetry: Stopping AI-powered poisoning attacks on observability pipelines",
-      "url": "https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1796862600.0,
-      "published_iso": "2026-12-10 00:30 UTC",
-      "summary": "At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, we explored an often-overlooked aspect of cloud native security: the integrity of our...",
-      "hash": "36d1428aaa7dd209"
     }
   ],
   "contributions": [
