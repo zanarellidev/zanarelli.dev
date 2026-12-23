@@ -1,8 +1,68 @@
 {
-  "updated_at": "2026-12-22 23:00 UTC",
+  "updated_at": "2026-12-23 22:52 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
+      "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1798062583.0,
+      "published_iso": "2026-12-23 21:49 UTC",
+      "summary": "Build one CDK or Terraform codebase and one pipeline that deploy the same workload to AWS Regions and to the AWS European Sovereign Cloud. This post covers four...",
+      "hash": "858879852062bfd3"
+    },
+    {
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source": "Cloudflare",
+      "category": "seguranca",
+      "published_ts": 1798056664.0,
+      "published_iso": "2026-12-23 20:11 UTC",
+      "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable...",
+      "hash": "cc7e7e3933abac72"
+    },
+    {
+      "title": "Fighting maintainer fatigue in Kyverno: Automation first, AI second, and an OpenShell sandbox around it all",
+      "url": "https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798038711.0,
+      "published_iso": "2026-12-23 15:11 UTC",
+      "summary": "AI made writing code cheap, and open source is feeling it: anyone can turn an issue into a pull request in minutes, and projects are seeing a flood of PRs...",
+      "hash": "4a71a2741aad9b16"
+    },
+    {
+      "title": "Hack Week 2026: a Windows 98 client, jars for bugs, and Slack “RSS”",
+      "url": "https://tailscale.com/blog/hack-week-2026",
+      "source": "Tailscale",
+      "category": "seguranca",
+      "published_ts": 1798038000.0,
+      "published_iso": "2026-12-23 15:00 UTC",
+      "summary": "What Tailscalars build when you hand them a week and no roadmap.",
+      "hash": "ea9ea2e0adc9f235"
+    },
+    {
+      "title": "Remediating CVEs across the stack",
+      "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798027200.0,
+      "published_iso": "2026-12-23 12:00 UTC",
+      "summary": "Back-to-back CVE announcements bring a stack of work: identify affected components, test the fixes, track upstream releases, and get patches into production...",
+      "hash": "974099df6c5107d7"
+    },
+    {
+      "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+      "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+      "source": "Trail of Bits",
+      "category": "seguranca",
+      "published_ts": 1798027200.0,
+      "published_iso": "2026-12-23 12:00 UTC",
+      "summary": "Before you can migrate to post-quantum cryptography, you need to know which cryptographic algorithms your code uses. Today we’re releasing Cryptogrep , a static...",
+      "hash": "eb22077788b6fc40"
+    },
     {
       "title": "How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore",
       "url": "https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore/",
@@ -22,6 +82,16 @@
       "published_iso": "2026-12-22 20:50 UTC",
       "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack...",
       "hash": "d3de2dde974b082d"
+    },
+    {
+      "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+      "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1797964200.0,
+      "published_iso": "2026-12-22 18:30 UTC",
+      "summary": "A seccomp profile restricts which system calls a container can make. Kubernetes v1.38 lets a Pod pull its seccomp profile from an OCI registry, the same way it...",
+      "hash": "b7535667cc3d5072"
     },
     {
       "title": "How we built UDP flood protection for Cloudflare Realtime",
@@ -52,6 +122,16 @@
       "published_iso": "2026-12-22 12:00 UTC",
       "summary": "We found a sandbox escape bug in Lean’s web editor that allows one user’s session to read messages created in another user’s session, breaking the editor’s...",
       "hash": "9dd94e8b7f52832b"
+    },
+    {
+      "title": "This Week in Spring - December 22nd, 2026",
+      "url": "https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1797897600.0,
+      "published_iso": "2026-12-22 00:00 UTC",
+      "summary": "Hi, Spring fans! Happy holidays to you! It's the last installment of This Week in Spring before Christmas arrives, and I am so looking forward to spending the...",
+      "hash": "ce4b2d6a105f0710"
     },
     {
       "title": "CNCF Celebrates Successful Mentees from LFX Mentorship 2026 Term 3",
@@ -402,86 +482,6 @@
       "published_iso": "2026-12-15 14:29 UTC",
       "summary": "Last week, we held another Thoughtworks Future of Software Development Retreat event, this time in Rishikesh, India. I was particularly happy to attend an event...",
       "hash": "69aac4126eb02abd"
-    },
-    {
-      "title": "The platform must account for what its agents do",
-      "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1797337800.0,
-      "published_iso": "2026-12-15 12:30 UTC",
-      "summary": "Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we...",
-      "hash": "5e4fed3aa03589e2"
-    },
-    {
-      "title": "This Week in Spring - December 15th, 2026",
-      "url": "https://spring.io/blog/2026/12/15/this-week-in-spring-december-15th-2026",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1797292800.0,
-      "published_iso": "2026-12-15 00:00 UTC",
-      "summary": "Hi, Spring fans! Welcome to another installment of This Week in Spring ! As I write this, I am in an Uber bound for the airport, where I'll take off for sweet...",
-      "hash": "37e991831578b06b"
-    },
-    {
-      "title": "Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027",
-      "url": "https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1797292800.0,
-      "published_iso": "2026-12-15 00:00 UTC",
-      "summary": "More than 3.5 million donors gave to 157,000 organizations on Stripe this Giving Tuesday. We’ve also added new features to help nonprofits accept agentic...",
-      "hash": "0239fec954fb1a79"
-    },
-    {
-      "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures",
-      "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
-      "source": "Kubernetes Blog",
-      "category": "plataforma",
-      "published_ts": 1797292800.0,
-      "published_iso": "2026-12-15 00:00 UTC",
-      "summary": "What Happened On December 10, we learned that a website called sorona.xyz was presenting itself as a channel for the disclosure of Kubernetes and etcd...",
-      "hash": "d4f45a687246b543"
-    },
-    {
-      "title": "What carries over from NGINX to Gateway API, and what comes next",
-      "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1797285277.0,
-      "published_iso": "2026-12-14 21:54 UTC",
-      "summary": "For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring...",
-      "hash": "9bd8c5d3d39f27fc"
-    },
-    {
-      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1797268585.0,
-      "published_iso": "2026-12-14 17:16 UTC",
-      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy...",
-      "hash": "5ef51183e5f1d46c"
-    },
-    {
-      "title": "The AI that logged in as me",
-      "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
-      "source": "Tailscale",
-      "category": "seguranca",
-      "published_ts": 1797260400.0,
-      "published_iso": "2026-12-14 15:00 UTC",
-      "summary": "Some AI agents sign in as you by default. Here’s how to stop that.",
-      "hash": "71e0385aae032fbe"
-    },
-    {
-      "title": "Programmable Flow Protection is now generally available",
-      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1797256800.0,
-      "published_iso": "2026-12-14 14:00 UTC",
-      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally...",
-      "hash": "afa3a6258494d33b"
     }
   ],
   "contributions": [
