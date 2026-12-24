@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-23 22:52 UTC",
+  "updated_at": "2026-12-24 22:49 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "How to build your own DBaaS",
+      "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798143881.0,
+      "published_iso": "2026-12-24 20:24 UTC",
+      "summary": "First of all, we need to understand why users decide to use fully managed databases delivered by hyperscalers or managed service providers. There are a lot of...",
+      "hash": "9abdf70ee6ec97c7"
+    },
+    {
+      "title": "Spring for Apache Kafka 4.2.1, 4.1.4, and 4.0.10 Available",
+      "url": "https://spring.io/blog/2026/12/24/spring-kafka-4",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1798070400.0,
+      "published_iso": "2026-12-24 00:00 UTC",
+      "summary": "On behalf of the team and everyone who contributed, I'm happy to announce that Spring for Apache Kafka 4.2.1 , 4.1.4 and 4.0.10 are available in Maven Central...",
+      "hash": "65dc5e2d194556a4"
+    },
     {
       "title": "Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
       "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
@@ -22,6 +42,16 @@
       "published_iso": "2026-12-23 20:11 UTC",
       "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable...",
       "hash": "cc7e7e3933abac72"
+    },
+    {
+      "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+      "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1798050600.0,
+      "published_iso": "2026-12-23 18:30 UTC",
+      "summary": "Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their own process ID (PID) limits. This builds on the node-level PID limiting that has...",
+      "hash": "2af648a9c09cc5d2"
     },
     {
       "title": "Fighting maintainer fatigue in Kyverno: Automation first, AI second, and an OpenShell sandbox around it all",
@@ -54,7 +84,7 @@
       "hash": "974099df6c5107d7"
     },
     {
-      "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+      "title": "Build a cryptographic inventory with Cryptogrep",
       "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
       "source": "Trail of Bits",
       "category": "seguranca",
@@ -452,36 +482,6 @@
       "published_iso": "2026-12-15 18:05 UTC",
       "summary": "How Netflix sandboxed agents without slowing developers down Alex Burnos , Ian Haken , Josh Leder , Justice Cassel , Scott Behrens At Netflix we embrace AI...",
       "hash": "1b3d0f1bfefb929c"
-    },
-    {
-      "title": "How Netflix Sees Inside GenAI Requests",
-      "url": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
-      "source": "Netflix TechBlog",
-      "category": "backend",
-      "published_ts": 1797357943.0,
-      "published_iso": "2026-12-15 18:05 UTC",
-      "summary": "By Dharamendra Kumar , Luis Pollo and David Leen . Introduction At Netflix, understanding a GenAI interaction requires more than its latency or status code...",
-      "hash": "c418425cb7566b54"
-    },
-    {
-      "title": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
-      "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1797352048.0,
-      "published_iso": "2026-12-15 16:27 UTC",
-      "summary": "What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of...",
-      "hash": "4ff36e12dea00eee"
-    },
-    {
-      "title": "Fragments: December 15",
-      "url": "https://martinfowler.com/fragments/2026-12-15.html",
-      "source": "Martin Fowler",
-      "category": "sistemas",
-      "published_ts": 1797344940.0,
-      "published_iso": "2026-12-15 14:29 UTC",
-      "summary": "Last week, we held another Thoughtworks Future of Software Development Retreat event, this time in Rishikesh, India. I was particularly happy to attend an event...",
-      "hash": "69aac4126eb02abd"
     }
   ],
   "contributions": [
