@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-24 22:49 UTC",
+  "updated_at": "2026-12-25 22:49 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "When can you retire a signing algorithm?",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798201800.0,
+      "published_iso": "2026-12-25 12:30 UTC",
+      "summary": "A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when...",
+      "hash": "268d7cd4a5e04815"
+    },
+    {
+      "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798200000.0,
+      "published_iso": "2026-12-25 12:00 UTC",
+      "summary": "A request comes in over HTTP, a service publishes a message to Kafka, and another service picks it up. Both services create spans and nothing logs an error. But...",
+      "hash": "595e07d77872a717"
+    },
     {
       "title": "How to build your own DBaaS",
       "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
@@ -462,26 +482,6 @@
       "published_iso": "2026-12-16 00:00 UTC",
       "summary": "Editors: Aaron Braundmeier, Arsh Sharma, Kirti Goyal, Omar Nasser, Sayan Chowdhury, Urvashi Choubey Similar to previous releases, the release of Kubernetes v1.38...",
       "hash": "91d7dfd472065985"
-    },
-    {
-      "title": "Transform processor reaches v1",
-      "url": "https://opentelemetry.io/blog/2026/transform-processor-v1/",
-      "source": "OpenTelemetry",
-      "category": "plataforma",
-      "published_ts": 1797358272.0,
-      "published_iso": "2026-12-15 18:11 UTC",
-      "summary": "The Transform Processor is now v1. Starting with opentelemetry-collector-contrib v1.6.0, the Transform Processor is stable for traces, metrics, and logs. The...",
-      "hash": "10079a67fea969ba"
-    },
-    {
-      "title": "Isolating, observing and controlling AI agents",
-      "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
-      "source": "Netflix TechBlog",
-      "category": "backend",
-      "published_ts": 1797357953.0,
-      "published_iso": "2026-12-15 18:05 UTC",
-      "summary": "How Netflix sandboxed agents without slowing developers down Alex Burnos , Ian Haken , Josh Leder , Justice Cassel , Scott Behrens At Netflix we embrace AI...",
-      "hash": "1b3d0f1bfefb929c"
     }
   ],
   "contributions": [
