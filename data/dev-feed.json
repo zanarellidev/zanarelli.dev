@@ -1,8 +1,18 @@
 {
-  "updated_at": "2026-12-29 01:50 UTC",
+  "updated_at": "2026-12-29 23:31 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
+      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798545600.0,
+      "published_iso": "2026-12-29 12:00 UTC",
+      "summary": "Most teams start with AI coding agents the same way: a local markdown file in the repo, or a single-container Model Context Protocol (MCP) server on a laptop...",
+      "hash": "2188d424b14399a7"
+    },
     {
       "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
       "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
@@ -472,16 +482,6 @@
       "published_iso": "2026-12-16 14:01 UTC",
       "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure...",
       "hash": "152f965aeb235bb3"
-    },
-    {
-      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
-      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1797429600.0,
-      "published_iso": "2026-12-16 14:00 UTC",
-      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code...",
-      "hash": "e0b820f12fcf6e8d"
     }
   ],
   "contributions": [
