@@ -1,8 +1,28 @@
 {
-  "updated_at": "2026-12-27 22:12 UTC",
+  "updated_at": "2026-12-29 01:50 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "backend",
+      "published_ts": 1798476465.0,
+      "published_iso": "2026-12-28 16:47 UTC",
+      "summary": "How we rebuilt the platform that runs machine learning over every title Netflix receives — creating assets like artwork, clips and synopses, and extracting...",
+      "hash": "fde14f4281f8e378"
+    },
+    {
+      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798459200.0,
+      "published_iso": "2026-12-28 12:00 UTC",
+      "summary": "Platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes...",
+      "hash": "c7c3a3f9dd3e9f76"
+    },
     {
       "title": "When can you retire a signing algorithm?",
       "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
@@ -462,26 +482,6 @@
       "published_iso": "2026-12-16 14:00 UTC",
       "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code...",
       "hash": "e0b820f12fcf6e8d"
-    },
-    {
-      "title": "The neuroinclusive social contract: One year of neurodiversity in the cloud native ecosystem",
-      "url": "https://www.cncf.io/blog/2026/12/16/the-neuroinclusive-social-contract-one-year-of-neurodiversity-in-the-cloud-native-ecosystem/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1797424200.0,
-      "published_iso": "2026-12-16 12:30 UTC",
-      "summary": "KubeCon + CloudNativeCon North America 2026 in Salt Lake City marked an important milestone for the CNCF Neurodiversity community: one year of building...",
-      "hash": "003ad1a05d5fbd17"
-    },
-    {
-      "title": "Kubernetes v1.38: The Lotus of the Heart",
-      "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-      "source": "Kubernetes Blog",
-      "category": "plataforma",
-      "published_ts": 1797379200.0,
-      "published_iso": "2026-12-16 00:00 UTC",
-      "summary": "Editors: Aaron Braundmeier, Arsh Sharma, Kirti Goyal, Omar Nasser, Sayan Chowdhury, Urvashi Choubey Similar to previous releases, the release of Kubernetes v1.38...",
-      "hash": "91d7dfd472065985"
     }
   ],
   "contributions": [
