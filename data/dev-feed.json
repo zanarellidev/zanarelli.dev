@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-29 23:31 UTC",
+  "updated_at": "2026-12-30 23:35 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Pull once, serve every replica: faster vLLM model loading with MatrixHub",
+      "url": "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/",
+      "source": "CNCF Blog",
+      "category": "plataforma",
+      "published_ts": 1798667128.0,
+      "published_iso": "2026-12-30 21:45 UTC",
+      "summary": "When a vLLM cluster scales out, every new GPU node downloads the same model from the public Hugging Face Hub. It is one of the most common startup bottlenecks in...",
+      "hash": "839b0620ebb16323"
+    },
+    {
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 3",
+      "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1798654618.0,
+      "published_iso": "2026-12-30 18:16 UTC",
+      "summary": "In the final post of the series, put your Well-Architected optimization recommendations to work with AWS Ops Agent: ask the agent about them, apply fixes through...",
+      "hash": "f93dc8fd0efcf48a"
+    },
+    {
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 2",
+      "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-2/",
+      "source": "AWS Architecture",
+      "category": "plataforma",
+      "published_ts": 1798654603.0,
+      "published_iso": "2026-12-30 18:16 UTC",
+      "summary": "Part 2 of the series goes deeper into tuning Well-Architected optimization in AWS Ops Agent: define application context and boundaries, choose Well-Architected...",
+      "hash": "e24713a6597a1b69"
+    },
+    {
+      "title": "Thank you, 780 Million Times",
+      "url": "https://letsencrypt.org/2026/12/30/community-gratitude.html",
+      "source": "Let's Encrypt",
+      "category": "seguranca",
+      "published_ts": 1798588800.0,
+      "published_iso": "2026-12-30 00:00 UTC",
+      "summary": "As another year comes to a close, we’re pausing to celebrate the millions of people who made the web more secure this year. There are a lot of people behind each...",
+      "hash": "ceae045835632893"
+    },
+    {
+      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1798569000.0,
+      "published_iso": "2026-12-29 18:30 UTC",
+      "summary": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting...",
+      "hash": "9436e1416a69b4a0"
+    },
     {
       "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
       "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
@@ -432,56 +482,6 @@
       "published_iso": "2026-12-17 00:00 UTC",
       "summary": "We asked more than 1,000 Stripe Atlas founders who started companies over the past decade how AI has affected their decisions across hiring, fundraising, and...",
       "hash": "769717414997ef19"
-    },
-    {
-      "title": "Spring Batch 6.1.1 and 6.0.7 available now!",
-      "url": "https://spring.io/blog/2026/12/17/spring-batch-6",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1797465600.0,
-      "published_iso": "2026-12-17 00:00 UTC",
-      "summary": "On behalf of the team and all contributors, I am pleased to announce that Spring Batch 6.1.1 and 6.0.7 are available now from Maven Central! What's new in Spring...",
-      "hash": "b24b2a00dc69b691"
-    },
-    {
-      "title": "The X-Forwarded-* vs Forwarded Header Conundrum",
-      "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults",
-      "source": "Spring Blog",
-      "category": "backend",
-      "published_ts": 1797465600.0,
-      "published_iso": "2026-12-17 00:00 UTC",
-      "summary": "Proxies use \"forwarded\"-type headers to indicate where the request came from. There are two alternatives they could use. X-Forwarded-* headers is the original...",
-      "hash": "54de1d2fd5d4db18"
-    },
-    {
-      "title": "Secret Agent Men: How three friends vibe-coded \"Attic\"",
-      "url": "https://tailscale.com/blog/vibe-coding-app-tailscale-sharing",
-      "source": "Tailscale",
-      "category": "seguranca",
-      "published_ts": 1797433200.0,
-      "published_iso": "2026-12-16 15:00 UTC",
-      "summary": "Three non-programmers, a coding agent, and an app we hope not many people use.",
-      "hash": "f94526a66b7d6caa"
-    },
-    {
-      "title": "Secret Agent Men: How I vibe-coded \"Bankee Doodle\" on local models",
-      "url": "https://tailscale.com/blog/vibe-coding-lm-studio-local-models",
-      "source": "Tailscale",
-      "category": "seguranca",
-      "published_ts": 1797433200.0,
-      "published_iso": "2026-12-16 15:00 UTC",
-      "summary": "Local AI models, a Mac Studio, and a Tailscale-fenced sandbox.",
-      "hash": "50971ee8aaddd633"
-    },
-    {
-      "title": "A year in milliseconds: 2026 Radar Year in Review",
-      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
-      "source": "Cloudflare",
-      "category": "seguranca",
-      "published_ts": 1797429667.0,
-      "published_iso": "2026-12-16 14:01 UTC",
-      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure...",
-      "hash": "152f965aeb235bb3"
     }
   ],
   "contributions": [
