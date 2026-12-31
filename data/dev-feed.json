@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 23:35 UTC",
+  "updated_at": "2026-12-31 23:31 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
@@ -62,6 +62,16 @@
       "published_iso": "2026-12-29 12:00 UTC",
       "summary": "Most teams start with AI coding agents the same way: a local markdown file in the repo, or a single-container Model Context Protocol (MCP) server on a laptop...",
       "hash": "2188d424b14399a7"
+    },
+    {
+      "title": "This Year in Spring - December 29th, 2026",
+      "url": "https://spring.io/blog/2026/12/29/this-year-in-spring-december-29th-2026",
+      "source": "Spring Blog",
+      "category": "backend",
+      "published_ts": 1798502400.0,
+      "published_iso": "2026-12-29 00:00 UTC",
+      "summary": "Hi, Spring fans! Welcome to another installment of This Year in Spring ! Yes, it's that yearly roundup covering some of the highlights and memorable news from...",
+      "hash": "a807926df6ffa2ae"
     },
     {
       "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
@@ -472,16 +482,6 @@
       "published_iso": "2026-12-17 12:30 UTC",
       "summary": "Key takeaways Spring Boot’s spring-boot-starter-opentelemetry and the OpenTelemetry community’s opentelemetry-spring-boot-starter configure different...",
       "hash": "1dbb463733fe5afd"
-    },
-    {
-      "title": "The 10-year Stripe Atlas census: How AI is reshaping startups",
-      "url": "https://stripe.com/blog/atlas-10-year-census",
-      "source": "Stripe Engineering",
-      "category": "backend",
-      "published_ts": 1797465600.0,
-      "published_iso": "2026-12-17 00:00 UTC",
-      "summary": "We asked more than 1,000 Stripe Atlas founders who started companies over the past decade how AI has affected their decisions across hiring, fundraising, and...",
-      "hash": "769717414997ef19"
     }
   ],
   "contributions": [
