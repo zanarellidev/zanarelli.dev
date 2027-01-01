@@ -1,8 +1,18 @@
 {
-  "updated_at": "2026-12-31 23:31 UTC",
+  "updated_at": "2027-01-01 23:32 UTC",
   "feeds_ok": 17,
   "feeds_total": 17,
   "items": [
+    {
+      "title": "Kubernetes v1.38: Reporting Node Drain Progress",
+      "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+      "source": "Kubernetes Blog",
+      "category": "plataforma",
+      "published_ts": 1798741800.0,
+      "published_iso": "2026-12-31 18:30 UTC",
+      "summary": "When a Kubernetes administrator runs kubectl drain on a Node, the operation is visible through the command's output. There are also signs that the Node is...",
+      "hash": "96d2bf0f8692ad9a"
+    },
     {
       "title": "Pull once, serve every replica: faster vLLM model loading with MatrixHub",
       "url": "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/",
@@ -472,16 +482,6 @@
       "published_iso": "2026-12-17 14:00 UTC",
       "summary": "In this guest post, Andy Warfield writes about learning to fix things himself. A skill he learned from his father, and honed working on old cars, where getting...",
       "hash": "3591e1b13a476cf1"
-    },
-    {
-      "title": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer",
-      "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/",
-      "source": "CNCF Blog",
-      "category": "plataforma",
-      "published_ts": 1797510600.0,
-      "published_iso": "2026-12-17 12:30 UTC",
-      "summary": "Key takeaways Spring Boot’s spring-boot-starter-opentelemetry and the OpenTelemetry community’s opentelemetry-spring-boot-starter configure different...",
-      "hash": "1dbb463733fe5afd"
     }
   ],
   "contributions": [
